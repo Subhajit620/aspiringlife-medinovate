@@ -1,0 +1,623 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Neurology treatments at Aspiring Medinovate - Brain Surgery, Spine Treatment, Neurological Care">
+    <title>Neurology - Aspiring Medinovate Healthcare</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+        <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/neurology.css">
+    <!-- Google Translate Script (Placed in head to prevent flash of English) -->
+    <script src="js/translate.js"></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar bg-gradient-teal text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex gap-4 flex-wrap">
+                        <a href="tel:+919051773700" class="text-white text-decoration-none hover-scale">
+                            <i class="fas fa-phone-alt me-1"></i> +91 90517 73700
+                        </a>
+                        <a href="mailto:aspiring.designing@gmail.com" class="text-white text-decoration-none hover-scale d-none d-md-inline">
+                            <i class="fas fa-envelope me-1"></i> aspiring.designing@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                                                            <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium login-trigger">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium register-trigger">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                        <a href="#" class="btn btn-sm rounded-pill px-3 py-1 fw-bold hover-scale lang-toggle-btn" style="background-color: var(--accent, #f59e0b); color: white; border: none;">
+                            à¦¬à¦¾à¦‚à¦²à¦¾
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <div class="logo-container">
+                    <div class="logo-icon bg-gradient-teal text-white rounded-3 me-3">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
+                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="../index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <!-- <a class="nav-link nav-link-modern" href="../hospital.html">Hospitals</a> -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="../doctors.html">Doctors on board</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                            Procedures
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="cardiology.html"><i class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
+                            <li><a class="dropdown-item" href="orthopedics.html"><i class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
+                            <li><a class="dropdown-item" href="oncology.html"><i class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
+                            <li><a class="dropdown-item" href="organ-transplant.html"><i class="fas fa-heart text-success me-2"></i>Organ Transplant</a></li>
+                            <li><a class="dropdown-item active" href="neurology.html"><i class="fas fa-brain text-info me-2"></i>Neurology</a></li>
+                            <li><a class="dropdown-item" href="Cosmetic-Surgery.html"><i class="fas fa-cut text-pink me-2"></i>Cosmetic Surgery</a></li>
+                            <li><a class="dropdown-item" href="IVF-Treatment.html"><i class="fas fa-baby text-purple me-2"></i>IVF Treatment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item fw-semibold text-primary" href="../procedures.html">View All Procedures <i class="fas fa-arrow-right ms-2"></i></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="accommodation.html">Accommodation Facilities</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Amenities
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="tourist.html"><i class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-users text-success me-2"></i>Team Members</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="about-us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Treatment Hero Section -->
+    <section class="treatment-hero neurology-hero">
+        <div class="container">
+            <div class="row align-items-center min-vh-80">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="hero-content">
+                        <span class="treatment-badge">Neurology</span>
+                        <h1 class="display-3 fw-bold text-white mb-4">Advanced Brain & Spine Care</h1>
+                        <p class="lead text-white mb-5">Comprehensive neurological treatments with cutting-edge technology and expert specialists for brain and spine conditions.</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <div class="stat-number">92%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">3500+</div>
+                                <div class="stat-label">Procedures Done</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">Neuro Care</div>
+                            </div>
+                        </div>
+                        <div class="hero-actions mt-4">
+                            <a href="#treatments" class="btn btn-light btn-lg rounded-pill px-5 py-3 me-3">
+                                <i class="fas fa-procedures me-2"></i>View Treatments
+                            </a>
+                            <a href="../contact.html" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3">
+                                <i class="fas fa-calendar me-2"></i>Free Consultation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="hero-image">
+                        <img src="image/Neurology Treatment.jpg" alt="Neurology Treatment" class="img-fluid rounded-3">
+                        <div class="floating-elements">
+                            <div class="floating-element element-1">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="floating-element element-2">
+                                <i class="fas fa-spine"></i>
+                            </div>
+                            <div class="floating-element element-3">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Treatments Overview -->
+    <section id="treatments" class="treatments-overview py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-brain me-2"></i>Our Treatments
+                </span>
+                <h2 class="display-5 fw-bold mb-3">Comprehensive Neurological Care</h2>
+                <p class="lead text-muted">Advanced treatments for brain and spine conditions with precision and expertise</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="treatment-type-card text-center">
+                        <div class="treatment-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h5>Brain Surgery</h5>
+                        <p class="text-muted">Tumor Removal & Aneurysm</p>
+                        <span class="treatment-price">From $12,000</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="treatment-type-card text-center">
+                        <div class="treatment-icon">
+                            <i class="fas fa-spine"></i>
+                        </div>
+                        <h5>Spine Treatment</h5>
+                        <p class="text-muted">Disc Replacement & Fusion</p>
+                        <span class="treatment-price">From $8,500</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="treatment-type-card text-center">
+                        <div class="treatment-icon">
+                            <i class="fas fa-head-side-virus"></i>
+                        </div>
+                        <h5>Stroke Treatment</h5>
+                        <p class="text-muted">Emergency & Rehabilitation</p>
+                        <span class="treatment-price">From $6,000</span>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="treatment-type-card text-center">
+                        <div class="treatment-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
+                        <h5>Epilepsy Surgery</h5>
+                        <p class="text-muted">Seizure Control Procedures</p>
+                        <span class="treatment-price">From $10,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Treatments -->
+    <section class="detailed-treatments py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-8">
+                    <!-- Brain Surgery Treatment -->
+                    <div class="treatment-detail-card" data-aos="fade-up">
+                        <div class="treatment-header">
+                            <h3>Brain Surgery</h3>
+                            <span class="price-badge">$12,000 - $35,000</span>
+                        </div>
+                        <div class="treatment-content">
+                            <div class="treatment-image">
+                                <img src="image/Brain Surgery.jpg" alt="Brain Surgery" class="img-fluid rounded-3">
+                            </div>
+                            <p class="treatment-description">
+                                Advanced brain surgery procedures including tumor removal, aneurysm repair, and deep brain stimulation using state-of-the-art navigation systems and minimally invasive techniques for optimal outcomes.
+                            </p>
+                            <div class="treatment-features">
+                                <h5>Key Features:</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Minimally invasive techniques</li>
+                                            <li>Neuronavigation systems</li>
+                                            <li>Brain tumor removal</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Aneurysm clipping</li>
+                                            <li>Deep brain stimulation</li>
+                                            <li>Intraoperative monitoring</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="treatment-stats">
+                                <div class="stat">
+                                    <div class="stat-number">4-8</div>
+                                    <div class="stat-label">Hours Surgery</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">7-14</div>
+                                    <div class="stat-label">Days Hospital Stay</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-number">92%</div>
+                                    <div class="stat-label">Success Rate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spine Treatment -->
+                    <div class="treatment-detail-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="treatment-header">
+                            <h3>Spine Treatment & Surgery</h3>
+                            <span class="price-badge">$8,500 - $25,000</span>
+                        </div>
+                        <div class="treatment-content">
+                            <div class="treatment-image">
+                                <img src="image/Spine Treatment.webp" alt="Spine Treatment" class="img-fluid rounded-3">
+                            </div>
+                            <p class="treatment-description">
+                                Comprehensive spine treatments including disc replacement, spinal fusion, and minimally invasive procedures for herniated discs, spinal stenosis, and degenerative conditions using advanced surgical techniques.
+                            </p>
+                            <div class="treatment-features">
+                                <h5>Procedure Benefits:</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Minimally invasive approach</li>
+                                            <li>Disc replacement surgery</li>
+                                            <li>Spinal fusion procedures</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul>
+                                            <li>Pain relief</li>
+                                            <li>Improved mobility</li>
+                                            <li>Faster recovery</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Quick Consultation -->
+                    <div class="consultation-sidebar" data-aos="fade-left">
+                        <div class="sidebar-header">
+                            <h4>Free Neurology Consultation</h4>
+                            <p>Get expert advice from our neurologists</p>
+                        </div>
+                        <div class="sidebar-content">
+                            <div class="consultation-feature">
+                                <i class="fas fa-video"></i>
+                                <div>
+                                    <h6>Virtual Consultation</h6>
+                                    <p>Expert opinion online</p>
+                                </div>
+                            </div>
+                            <div class="consultation-feature">
+                                <i class="fas fa-file-medical"></i>
+                                <div>
+                                    <h6>Scan Analysis</h6>
+                                    <p>Free MRI/CT review</p>
+                                </div>
+                            </div>
+                            <div class="consultation-feature">
+                                <i class="fas fa-rupee-sign"></i>
+                                <div>
+                                    <h6>Cost Estimation</h6>
+                                    <p>Transparent pricing</p>
+                                </div>
+                            </div>
+                            <a href="../contact.html" class="btn btn-gradient-teal w-100 mt-3">
+                                <i class="fas fa-calendar me-2"></i>Book Free Consultation
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Neurology Specialists -->
+                    <div class="specialists-sidebar" data-aos="fade-left" data-aos-delay="100">
+                        <div class="sidebar-header">
+                            <h4>Our Neurologists</h4>
+                        </div>
+                        <div class="specialists-list">
+                            <div class="specialist-card">
+                                <img src="https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Vikram Singh" class="img-fluid rounded-circle">
+                                <div class="specialist-info">
+                                    <h6>Dr. Vikram Singh</h6>
+                                    <p>Neurosurgeon</p>
+                                    <span class="experience">22+ years experience</span>
+                                </div>
+                            </div>
+                            <div class="specialist-card">
+                                <img src="https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Ananya Sharma" class="img-fluid rounded-circle">
+                                <div class="specialist-info">
+                                    <h6>Dr. Ananya Sharma</h6>
+                                    <p>Spine Specialist</p>
+                                    <span class="experience">18+ years experience</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="../doctors.html" class="btn btn-outline-danger w-100 mt-3">
+                            View All Neurologists
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section-modern py-5 position-relative overflow-hidden">
+        <div class="cta-overlay"></div>
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold text-white mb-3">Ready to Restore Your Neurological Health?</h2>
+                    <p class="lead text-white mb-4 mb-lg-0">Get world-class neurology care with India's best brain and spine specialists.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                    <a href="../contact.html" class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-cta-modern">
+                        <i class="fas fa-brain me-2"></i>Start Treatment
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="cta-shapes">
+            <div class="cta-shape shape-1"></div>
+            <div class="cta-shape shape-2"></div>
+            <div class="cta-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="logo-icon bg-gradient-teal text-white rounded-3 me-3">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0 text-white">Aspiring Medinovate</h5>
+                                <small class="text-muted">Healthcare Pvt Ltd</small>
+                            </div>
+                        </div>
+                        <p class="text-white mb-4">Your trusted partner for world-class medical treatments in India with comprehensive support and affordable pricing.</p>
+                        <div class="social-links d-flex gap-2">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="../index.html"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="about-us.html"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                        <li><a href="../hospital.html"><i class="fas fa-chevron-right me-2"></i>Hospitals</a></li>
+                        <li><a href="../doctors.html"><i class="fas fa-chevron-right me-2"></i>Doctors</a></li>
+                        <li><a href="../procedures.html"><i class="fas fa-chevron-right me-2"></i>Procedures</a></li>
+                        <li><a href="accommodation.html"><i class="fas fa-chevron-right me-2"></i>Accommodation</a></li>
+                        <li><a href="../contact.html"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Popular Treatments</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="cardiology.html"><i class="fas fa-chevron-right me-2"></i>Cardiology</a></li>
+                        <li><a href="orthopedics.html"><i class="fas fa-chevron-right me-2"></i>Orthopedics</a></li>
+                        <li><a href="oncology.html"><i class="fas fa-chevron-right me-2"></i>Oncology</a></li>
+                        <li><a href="organ-transplant.html"><i class="fas fa-chevron-right me-2"></i>Organ Transplant</a></li>
+                        <li><a href="neurology.html"><i class="fas fa-chevron-right me-2"></i>Neurology</a></li>
+                        <li><a href="Cosmetic-Surgery.html"><i class="fas fa-chevron-right me-2"></i>Cosmetic Surgery</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="footer-contact list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <a href="tel:+919051773700">+91 90517 73700</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope text-primary me-2"></i>
+                            <a href="mailto:aspiring.designing@gmail.com">aspiring.designing@gmail.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-globe text-primary me-2"></i>
+                            <span>www.aspiringmedinovate.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-white small">&copy; <span id="currentYear"></span> Aspiring Medinovate Healthcare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white small">Made with <i class="fas fa-heart text-danger pulse"></i> for Better Healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919051773700" class="whatsapp-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1000">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-pulse"></span>
+    </a>
+
+    <!-- Call Float Button -->
+    <a href="tel:+919051773700" class="call-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1200">
+        <i class="fas fa-phone-alt"></i>
+        <span class="call-pulse"></span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top-modern" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Embedded JavaScript -->
+    <script src="js/neurology.js"></script>
+                <!-- Auth Modal -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="close-auth" id="closeAuth"><i class="fas fa-times"></i></div>
+            
+            <!-- Login Card -->
+            <div class="auth-card form-main" id="loginCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to login</p>
+                    </div>
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Mobile number</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                            <input type="password" class="form-control-modern" id="loginPassword" autocomplete="off" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberLogin">
+                                <label class="form-check-label small" for="rememberLogin">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">Login</button>
+                        <div class="security-text">
+                            <i class="fas fa-shield-alt me-1"></i> Your data is 100% secure & encrypted
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Card -->
+            <div class="auth-card form-tiny" id="registerCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us for better healthcare journey</p>
+                    </div>
+                    <form id="registerForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone no.</label>
+                            <input type="tel" class="form-control-modern" autocomplete="off" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="registerPassword" placeholder="Min 8 chars, upper, number & symbol" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-target="registerPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="strength-wrapper" id="strengthWrapper" style="display:none;">
+                                <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="promoRegister">
+                            <label class="form-check-label small" for="promoRegister">Receive relevant offers and promotional communication from Aspiringmedinovate</label>
+                        </div>
+                        <p class="small text-muted mb-3 text-center" style="font-size: 0.8rem;">By signing up, I agree to <a href="terms.html" style="color: #0d6efd; text-decoration: underline;">terms</a>.</p>
+                        <button type="submit" class="btn-auth">Register</button>
+                        <div class="security-text">
+                            <i class="fas fa-lock me-1"></i> SECURE 256-bit SSL connection
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your profile at Aspiring Medinovate Healthcare to get personalized medical tourism services.">
+    <title>My Account – Aspiring Medinovate Healthcare</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Top Bar ── */
+        .account-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+        }
+
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .topbar-brand img { height: 38px; }
+
+        .topbar-brand-text .name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .topbar-brand-text .sub {
+            font-size: 0.72rem;
+            color: #64748b;
+        }
+
+        .topbar-right { display: flex; align-items: center; gap: 14px; }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .topbar-user .avatar-sm {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 24px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(20,184,166,0.35);
+        }
+
+        .btn-save:disabled { opacity: 0.65; transform: none; cursor: not-allowed; }
+
+        /* ── Layout ── */
+        .account-layout {
+            max-width: 960px;
+            margin: 32px auto;
+            padding: 0 16px 60px;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 24px;
+        }
+
+        /* ── Cards ── */
+        .form-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #14b8a6;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        /* ── Profile Photo ── */
+        .photo-section {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .avatar-wrap {
+            position: relative;
+            width: 90px;
+            height: 90px;
+            flex-shrink: 0;
+        }
+
+        .avatar-wrap img,
+        .avatar-placeholder {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.4rem;
+            color: #94a3b8;
+            border: 3px solid #e2e8f0;
+        }
+
+        .avatar-placeholder { border: 3px solid #e2e8f0; }
+
+        .photo-info .pick-label {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .btn-add-photo {
+            background: none;
+            border: none;
+            color: #14b8a6;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .btn-add-photo:hover { color: #0d9488; text-decoration: underline; }
+
+        /* ── Form Controls ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px 24px;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px 24px;
+        }
+
+        .form-grid > div,
+        .form-grid-2 > div {
+            min-width: 0;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid, .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .form-card { padding: 20px 16px; margin-bottom: 16px; }
+            .account-topbar { padding: 12px 16px; }
+            .account-layout { margin: 16px auto; padding: 0 16px 60px; }
+            
+            .photo-section { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+            .photo-info { text-align: center; margin-bottom: 8px; }
+            .photo-section > div:last-child { width: 100%; text-align: left; }
+        }
+
+        @media (min-width: 576px) and (max-width: 768px) {
+            .form-grid { grid-template-columns: repeat(2, 1fr); }
+            .photo-section { flex-direction: row; text-align: left; align-items: center; }
+            .photo-info { text-align: left; margin-bottom: 0; }
+        }
+        
+        @media (max-width: 576px) {
+            .topbar-brand-text { display: none; }
+            .topbar-brand img { height: 32px; }
+            #navName { display: none; }
+            .topbar-right { gap: 10px; }
+            .btn-save { padding: 8px 12px; font-size: 0.8rem; }
+            #saveBtnBottom { width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; }
+            .page-title { font-size: 1.25rem; margin-bottom: 16px; text-align: center; }
+            .account-layout { padding: 0 12px 60px; }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .field-label .required { color: #ef4444; margin-left: 2px; }
+
+        .form-input,
+        .form-select-custom {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: 'Poppins', sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        .form-input:focus,
+        .form-select-custom:focus {
+            border-color: #14b8a6;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
+        }
+
+        .form-input.invalid,
+        .form-select-custom.invalid {
+            border-color: #ef4444 !important;
+            background: #fef2f2 !important;
+        }
+
+        .form-input.prefilled { background: #f1f5f9; color: #475569; }
+
+        /* ── Alert ── */
+        .save-alert {
+            display: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .save-alert.success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+        .save-alert.error   { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ── Photo hidden input ── */
+        #photoInput { display: none; }
+
+        /* ── Divider ── */
+        .form-divider { height: 1px; background: #f1f5f9; margin: 4px 0 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="account-topbar">
+        <a href="index.html" class="topbar-brand">
+            <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo">
+            <div class="topbar-brand-text">
+                <div class="name">Aspiring Medinovate</div>
+                <div class="sub">Healthcare Pvt Ltd</div>
+            </div>
+        </a>
+
+        <div class="topbar-right">
+            <div class="topbar-user">
+                <div class="avatar-sm" id="navInitial">U</div>
+                <span id="navName">My Account</span>
+            </div>
+            <button class="btn-save" id="saveBtn" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Save Changes
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="account-layout">
+        <div class="page-title">Accounts</div>
+
+        <!-- Alert Box -->
+        <div class="save-alert" id="saveAlert"></div>
+
+        <!-- Profile Photo + Name -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-user-circle me-2"></i>Profile Information</div>
+            <div class="photo-section mb-4">
+                <div class="avatar-wrap">
+                    <div class="avatar-placeholder" id="avatarPlaceholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <img id="avatarPreview" src="" alt="Profile" style="display:none; width:90px; height:90px; border-radius:50%; object-fit:cover; border:3px solid #14b8a6;">
+                </div>
+                <div class="photo-info">
+                    <div class="pick-label">Profile photo</div>
+                    <div class="pick-label">Pick a photo from your computer</div>
+                    <button class="btn-add-photo" onclick="document.getElementById('photoInput').click()">
+                        <i class="fas fa-camera me-1"></i>Add Photo
+                    </button>
+                    <input type="file" id="photoInput" name="photoInput" accept="image/*" onchange="previewPhoto(event)">
+                </div>
+
+                <!-- Name beside photo -->
+                <div style="flex:1; min-width:220px;">
+                    <label class="field-label">Name <span class="required">*</span></label>
+                    <input type="text" class="form-input prefilled" id="fieldName" name="fieldName" placeholder="Your full name" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- Personal Details -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-id-card me-2"></i>Personal Details</div>
+            <div class="form-grid">
+                <div>
+                    <label class="field-label">Phone number</label>
+                    <input type="tel" class="form-input prefilled" id="fieldPhone" name="fieldPhone" placeholder="+91XXXXXXXXXX" autocomplete="off" readonly>
+                </div>
+                <div>
+                    <label class="field-label">Email Address</label>
+                    <input type="email" class="form-input" id="fieldEmail" name="fieldEmail" placeholder="your@email.com" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Gender</label>
+                    <select class="form-select-custom" id="fieldGender" name="fieldGender">
+                        <option value="">Select an option</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Date of Birth</label>
+                    <input type="date" class="form-input" id="fieldDob" name="fieldDob">
+                </div>
+                <div>
+                    <label class="field-label">Blood Group</label>
+                    <select class="form-select-custom" id="fieldBloodGroup" name="fieldBloodGroup">
+                        <option value="">Select an option</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Timezone</label>
+                    <select class="form-select-custom" id="fieldTimezone" name="fieldTimezone">
+                        <option value="(UTC+05:30) Asia/Kolkata">(UTC+05:30) Asia/Kolkata</option>
+                        <option value="(UTC+00:00) UTC">(UTC+00:00) UTC</option>
+                        <option value="(UTC+01:00) Europe/London">(UTC+01:00) Europe/London</option>
+                        <option value="(UTC+02:00) Europe/Paris">(UTC+02:00) Europe/Paris</option>
+                        <option value="(UTC+03:00) Asia/Riyadh">(UTC+03:00) Asia/Riyadh</option>
+                        <option value="(UTC+04:00) Asia/Dubai">(UTC+04:00) Asia/Dubai</option>
+                        <option value="(UTC+06:00) Asia/Dhaka">(UTC+06:00) Asia/Dhaka</option>
+                        <option value="(UTC+07:00) Asia/Bangkok">(UTC+07:00) Asia/Bangkok</option>
+                        <option value="(UTC+08:00) Asia/Singapore">(UTC+08:00) Asia/Singapore</option>
+                        <option value="(UTC-05:00) America/New_York">(UTC-05:00) America/New_York</option>
+                        <option value="(UTC-08:00) America/Los_Angeles">(UTC-08:00) America/Los_Angeles</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Passport Number</label>
+                    <input type="text" class="form-input" id="fieldPassport" name="fieldPassport" placeholder="e.g. A1234567" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Passport Expiry</label>
+                    <input type="date" class="form-input" id="fieldPassportExpiry" name="fieldPassportExpiry">
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Address -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-map-marker-alt me-2"></i>Current Address</div>
+            <div class="form-grid mb-4">
+                <div>
+                    <label class="field-label">House No. / Street Name / Area</label>
+                    <input type="text" class="form-input" id="fieldCurrentHouseNo" name="fieldCurrentHouseNo" placeholder="e.g. 12, MG Road" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Colony / Street / Locality</label>
+                    <input type="text" class="form-input" id="fieldCurrentColony" name="fieldCurrentColony" placeholder="e.g. Sector 15" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">City</label>
+                    <input type="text" class="form-input" id="fieldCurrentCity" name="fieldCurrentCity" placeholder="e.g. New Delhi" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">State</label>
+                    <input type="text" class="form-input" id="fieldCurrentState" name="fieldCurrentState" placeholder="e.g. Delhi" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Country <span class="required">*</span></label>
+                    <select class="form-select-custom" id="fieldCurrentCountry" name="fieldCurrentCountry">
+                        <option value="India">India</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Tanzania">Tanzania</option>
+                        <option value="Uganda">Uganda</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="UAE">UAE</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Pincode</label>
+                    <input type="text" class="form-input" id="fieldCurrentPincode" name="fieldCurrentPincode" placeholder="e.g. 110001" autocomplete="off" maxlength="10">
+                </div>
+            </div>
+        </div>
+
+        <!-- Permanent Address -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-home me-2"></i>Permanent Address</div>
+            <div class="form-grid mb-4">
+                <div>
+                    <label class="field-label">House No. / Street Name / Area</label>
+                    <input type="text" class="form-input" id="fieldHouseNo" name="fieldHouseNo" placeholder="e.g. 12, MG Road" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Colony / Street / Locality</label>
+                    <input type="text" class="form-input" id="fieldColony" name="fieldColony" placeholder="e.g. Sector 15" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">City</label>
+                    <input type="text" class="form-input" id="fieldCity" name="fieldCity" placeholder="e.g. New Delhi" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">State</label>
+                    <input type="text" class="form-input" id="fieldState" name="fieldState" placeholder="e.g. Delhi" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Country <span class="required">*</span></label>
+                    <select class="form-select-custom" id="fieldCountry" name="fieldCountry">
+                        <option value="India">India</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Tanzania">Tanzania</option>
+                        <option value="Uganda">Uganda</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="UAE">UAE</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Pincode</label>
+                    <input type="text" class="form-input" id="fieldPincode" name="fieldPincode" placeholder="e.g. 110001" autocomplete="off" maxlength="10">
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Details -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-notes-medical me-2"></i>Medical Details</div>
+            
+            <div class="form-grid mb-4">
+                <div>
+                    <label class="field-label">Department</label>
+                    <select class="form-select-custom" id="fieldDepartment" name="fieldDepartment">
+                        <option value="">Select Department</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Oncology">Oncology</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Cosmetic Surgery">Cosmetic Surgery</option>
+                        <option value="IVF Treatment">IVF Treatment</option>
+                        <option value="Organ Transplant">Organ Transplant</option>
+                        <option value="Ophthalmology">Ophthalmology</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">History of Disease</label>
+                    <input type="text" class="form-input" id="fieldDiseaseHistory" name="fieldDiseaseHistory" placeholder="e.g. Diabetes, Hypertension" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Male or Female for OBJ and GYNAC</label>
+                    <select class="form-select-custom" id="fieldObgynGender" name="fieldObgynGender">
+                        <option value="">Select Option</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                        <option value="Not Applicable">Not Applicable</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Your Treatment Budget</label>
+                    <input type="text" class="form-input" id="fieldBudget" name="fieldBudget" placeholder="e.g. $5000" autocomplete="off">
+                </div>
+                <div style="grid-column: span 2;">
+                    <label class="field-label">Preferred Date & Time For Online Consultation <br><span style="font-size: 0.7rem; color: #14b8a6; text-transform: none;">(Note: 5 Days free Trial For Online Consultation)</span></label>
+                    <input type="datetime-local" class="form-input" id="fieldConsultationTime" name="fieldConsultationTime">
+                </div>
+            </div>
+
+            <div class="form-grid-2 mb-4">
+                <div>
+                    <label class="field-label">Short History</label>
+                    <textarea class="form-input" id="fieldShortHistory" name="fieldShortHistory" rows="3" placeholder="Brief overview of your condition..."></textarea>
+                </div>
+                <div>
+                    <label class="field-label">Long History</label>
+                    <textarea class="form-input" id="fieldLongHistory" name="fieldLongHistory" rows="3" placeholder="Detailed medical history..."></textarea>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div>
+                    <label class="field-label">Upload History Report Image</label>
+                    <input type="file" class="form-input" id="fieldHistoryReport" name="fieldHistoryReport" accept="image/*,application/pdf" onchange="handleFileUpload(event, 'historyReportBase64')">
+                    <input type="hidden" id="historyReportBase64" name="historyReportBase64">
+                    <div id="historyReportLinkWrap" style="display:none; margin-top:8px; font-size:0.85rem;">
+                        <a href="#" id="historyReportLink" target="_blank" style="color:#14b8a6; text-decoration:none;"><i class="fas fa-external-link-alt"></i> View Uploaded Report</a>
+                    </div>
+                </div>
+                <div>
+                    <label class="field-label">Post Surgery Report Image Upload</label>
+                    <input type="file" class="form-input" id="fieldPostSurgeryReport" name="fieldPostSurgeryReport" accept="image/*,application/pdf" onchange="handleFileUpload(event, 'postSurgeryReportBase64')">
+                    <input type="hidden" id="postSurgeryReportBase64" name="postSurgeryReportBase64">
+                    <div id="postSurgeryReportLinkWrap" style="display:none; margin-top:8px; font-size:0.85rem;">
+                        <a href="#" id="postSurgeryReportLink" target="_blank" style="color:#14b8a6; text-decoration:none;"><i class="fas fa-external-link-alt"></i> View Uploaded Report</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Information -->
+        <div class="form-card">
+            <div class="section-title"><i class="fas fa-info-circle me-2"></i>Other Information</div>
+            <div class="form-grid-2">
+                <div>
+                    <label class="field-label">Extra Phone Number</label>
+                    <input type="tel" class="form-input" id="fieldExtraPhone" name="fieldExtraPhone" placeholder="e.g. +91XXXXXXXXXX" autocomplete="off">
+                </div>
+                <div>
+                    <label class="field-label">Preferred Language</label>
+                    <select class="form-select-custom" id="fieldLanguage" name="fieldLanguage">
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Arabic">Arabic</option>
+                        <option value="French">French</option>
+                        <option value="Swahili">Swahili</option>
+                        <option value="Nepali">Nepali</option>
+                        <option value="Sinhala">Sinhala</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label">Location For Treatment You Preferred</label>
+                    <input type="text" class="form-input" id="fieldTreatmentLocation" name="fieldTreatmentLocation" placeholder="e.g. Delhi, India" autocomplete="off">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Save -->
+        <div class="text-end">
+            <button class="btn-save" style="display:inline-flex;" id="saveBtnBottom" onclick="saveProfile()">
+                <i class="fas fa-save me-1"></i> Save Changes & Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCEEu9gd3fm51-FdwLPz3u15XLpoTaqd2D-EVnlmMsixGcfA6yFDKIcblJIz3JcS37Ow/exec';
+
+        // ── Load session user ────────────────────────────────────────────────
+        let currentUser = null;
+        let avatarChanged = false;
+        try {
+            currentUser = JSON.parse(sessionStorage.getItem('amh_user') || 'null');
+        } catch(e) {}
+
+        if (!currentUser || !currentUser.mobile) {
+            // Not logged in – send back to home
+            window.location.replace('index.html');
+            throw new Error('Not logged in'); // Stop further script execution
+        }
+
+        // ── Populate nav & name field ────────────────────────────────────────
+        document.getElementById('navName').textContent    = currentUser.name || 'My Account';
+        document.getElementById('navInitial').textContent = (currentUser.name || 'U')[0].toUpperCase();
+        document.getElementById('fieldName').value        = currentUser.name  || '';
+        document.getElementById('fieldPhone').value       = currentUser.mobile || '';
+
+        // ── Photo preview ────────────────────────────────────────────────────
+        function previewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('avatarPlaceholder').style.display = 'none';
+                const img = document.getElementById('avatarPreview');
+                img.src = e.target.result;
+                img.style.display = 'block';
+                sessionStorage.setItem('amh_avatar', e.target.result);
+                avatarChanged = true;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Restore avatar from session
+        const savedAvatar = sessionStorage.getItem('amh_avatar');
+        if (savedAvatar) {
+            document.getElementById('avatarPlaceholder').style.display = 'none';
+            const img = document.getElementById('avatarPreview');
+            img.src   = savedAvatar;
+            img.style.display = 'block';
+        }
+
+        // ── File Upload Handler ──────────────────────────────────────────────
+        function handleFileUpload(event, targetId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById(targetId).value = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ── Load existing profile ────────────────────────────────────────────
+        async function loadProfile() {
+            try {
+                const res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify({ action: 'getProfile', mobile: currentUser.mobile })
+                });
+                const data = await res.json();
+                if (data.success && data.profile) {
+                    const p = data.profile;
+                    if (p.Name)        document.getElementById('fieldName').value        = p.Name;
+                    if (p.Email)       document.getElementById('fieldEmail').value       = p.Email;
+                    if (p.Gender)      document.getElementById('fieldGender').value      = p.Gender;
+                    if (p.DOB)         document.getElementById('fieldDob').value         = p.DOB;
+                    if (p.BloodGroup)  document.getElementById('fieldBloodGroup').value  = p.BloodGroup;
+                    if (p.Timezone)    document.getElementById('fieldTimezone').value    = p.Timezone;
+                    if (p.Passport)    document.getElementById('fieldPassport').value    = p.Passport;
+                    if (p.PassportExpiry) document.getElementById('fieldPassportExpiry').value = p.PassportExpiry;
+                    if (p.Department) document.getElementById('fieldDepartment').value = p.Department;
+                    if (p.DiseaseHistory) document.getElementById('fieldDiseaseHistory').value = p.DiseaseHistory;
+                    if (p.ObgynGender) document.getElementById('fieldObgynGender').value = p.ObgynGender;
+                    if (p.Budget) document.getElementById('fieldBudget').value = p.Budget;
+                    if (p.ConsultationTime) document.getElementById('fieldConsultationTime').value = p.ConsultationTime;
+                    if (p.ShortHistory) document.getElementById('fieldShortHistory').value = p.ShortHistory;
+                    if (p.LongHistory) document.getElementById('fieldLongHistory').value = p.LongHistory;
+                    if (p.CurrentHouseNo) document.getElementById('fieldCurrentHouseNo').value = p.CurrentHouseNo;
+                    if (p.CurrentColony)  document.getElementById('fieldCurrentColony').value  = p.CurrentColony;
+                    if (p.CurrentCity)    document.getElementById('fieldCurrentCity').value    = p.CurrentCity;
+                    if (p.CurrentState)   document.getElementById('fieldCurrentState').value   = p.CurrentState;
+                    if (p.CurrentCountry) document.getElementById('fieldCurrentCountry').value = p.CurrentCountry;
+                    if (p.CurrentPincode) document.getElementById('fieldCurrentPincode').value = p.CurrentPincode;
+                    if (p.HouseNo)     document.getElementById('fieldHouseNo').value     = p.HouseNo;
+                    if (p.Colony)      document.getElementById('fieldColony').value      = p.Colony;
+                    if (p.City)        document.getElementById('fieldCity').value        = p.City;
+                    if (p.State)       document.getElementById('fieldState').value       = p.State;
+                    if (p.Country)     document.getElementById('fieldCountry').value     = p.Country;
+                    if (p.Pincode)     document.getElementById('fieldPincode').value     = p.Pincode;
+                    if (p.ExtraPhone)  document.getElementById('fieldExtraPhone').value  = p.ExtraPhone;
+                    if (p.Language)    document.getElementById('fieldLanguage').value    = p.Language;
+                    if (p.TreatmentLocation) document.getElementById('fieldTreatmentLocation').value = p.TreatmentLocation;
+
+                    if (p.HistoryReportLink) {
+                        document.getElementById('historyReportLinkWrap').style.display = 'block';
+                        document.getElementById('historyReportLink').href = p.HistoryReportLink;
+                    }
+                    if (p.PostSurgeryReportLink) {
+                        document.getElementById('postSurgeryReportLinkWrap').style.display = 'block';
+                        document.getElementById('postSurgeryReportLink').href = p.PostSurgeryReportLink;
+                    }
+                    
+                    // Note: AvatarLink is returned by getProfile but we might not load it directly 
+                    // into img.src due to Google Drive viewer CORS limits. 
+                    // Session storage still holds the local cache if previously selected.
+                }
+            } catch (err) { console.warn('Could not load profile:', err); }
+        }
+        loadProfile();
+
+        // ── Form Validation ──────────────────────────────────────────────────
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validateForm() {
+            let isValid = true;
+            let firstInvalid = null;
+
+            // Reset previous invalid styles
+            document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+
+            function setInvalid(id) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.add('invalid');
+                    isValid = false;
+                    if (!firstInvalid) firstInvalid = el;
+                }
+            }
+
+            const name = document.getElementById('fieldName').value.trim();
+            if (!name) setInvalid('fieldName');
+
+            const email = document.getElementById('fieldEmail').value.trim();
+            if (email && !validateEmail(email)) setInvalid('fieldEmail');
+
+            const curCountry = document.getElementById('fieldCurrentCountry').value;
+            if (!curCountry || curCountry === '') setInvalid('fieldCurrentCountry');
+
+            const permCountry = document.getElementById('fieldCountry').value;
+            if (!permCountry || permCountry === '') setInvalid('fieldCountry');
+
+            if (!isValid && firstInvalid) {
+                firstInvalid.focus();
+                showAlert('⚠ Please fill all required fields correctly (marked in red).', false);
+            }
+            return isValid;
+        }
+
+        // ── Save Profile ─────────────────────────────────────────────────────
+        async function saveProfile() {
+            if (!validateForm()) return;
+
+            setButtons(true);
+
+            const name = document.getElementById('fieldName').value.trim();
+
+            const payload = {
+                action:     'saveProfile',
+                mobile:     currentUser.mobile,
+                name:       name,
+                email:      document.getElementById('fieldEmail').value.trim(),
+                gender:     document.getElementById('fieldGender').value,
+                dob:        document.getElementById('fieldDob').value,
+                bloodGroup: document.getElementById('fieldBloodGroup').value,
+                timezone:   document.getElementById('fieldTimezone').value,
+                passport:   document.getElementById('fieldPassport').value.trim(),
+                passportExpiry: document.getElementById('fieldPassportExpiry').value,
+                currentHouseNo: document.getElementById('fieldCurrentHouseNo').value.trim(),
+                currentColony:  document.getElementById('fieldCurrentColony').value.trim(),
+                currentCity:    document.getElementById('fieldCurrentCity').value.trim(),
+                currentState:   document.getElementById('fieldCurrentState').value.trim(),
+                currentCountry: document.getElementById('fieldCurrentCountry').value,
+                currentPincode: document.getElementById('fieldCurrentPincode').value.trim(),
+                houseNo:    document.getElementById('fieldHouseNo').value.trim(),
+                colony:     document.getElementById('fieldColony').value.trim(),
+                city:       document.getElementById('fieldCity').value.trim(),
+                state:      document.getElementById('fieldState').value.trim(),
+                country:    document.getElementById('fieldCountry').value,
+                pincode:    document.getElementById('fieldPincode').value.trim(),
+                extraPhone: document.getElementById('fieldExtraPhone').value.trim(),
+                language:   document.getElementById('fieldLanguage').value,
+                treatmentLocation: document.getElementById('fieldTreatmentLocation').value.trim(),
+                department: document.getElementById('fieldDepartment').value,
+                diseaseHistory: document.getElementById('fieldDiseaseHistory').value.trim(),
+                obgynGender: document.getElementById('fieldObgynGender').value,
+                budget: document.getElementById('fieldBudget').value.trim(),
+                consultationTime: document.getElementById('fieldConsultationTime').value,
+                shortHistory: document.getElementById('fieldShortHistory').value.trim(),
+                longHistory: document.getElementById('fieldLongHistory').value.trim(),
+                historyReportBase64: document.getElementById('historyReportBase64').value,
+                postSurgeryReportBase64: document.getElementById('postSurgeryReportBase64').value,
+                avatarBase64: avatarChanged ? sessionStorage.getItem('amh_avatar') : '',
+            };
+
+            // Update session name immediately
+            currentUser.name = name;
+            currentUser.hasProfile = true;
+            sessionStorage.setItem('amh_user', JSON.stringify(currentUser));
+
+            try {
+                const res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showAlert('✅ Profile saved! Redirecting to your dashboard...', true);
+                } else {
+                    showAlert('⚠ Could not sync to server, but redirecting to dashboard...', true);
+                }
+            } catch (err) {
+                // Even if server fails, we still go to dashboard
+                showAlert('✅ Profile saved locally! Redirecting to your dashboard...', true);
+            }
+
+            // Always redirect to dashboard after 1.5s
+            setTimeout(() => {
+                window.location.replace('dashboard.html');
+            }, 1500);
+        }
+
+        function setButtons(loading) {
+            const btns = [document.getElementById('saveBtn'), document.getElementById('saveBtnBottom')];
+            btns.forEach(btn => {
+                btn.disabled  = loading;
+                btn.innerHTML = loading
+                    ? '<i class="fas fa-spinner fa-spin me-1"></i> Saving...'
+                    : '<i class="fas fa-save me-1"></i> Save Changes';
+            });
+        }
+
+        function showAlert(msg, success) {
+            const el = document.getElementById('saveAlert');
+            el.className = 'save-alert ' + (success ? 'success' : 'error');
+            el.textContent = msg;
+            el.style.display = 'block';
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>

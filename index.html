@@ -1,0 +1,2278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Aspiring Medinovate - Leading Medical Tourism Company in India. World-class healthcare at affordable prices.">
+    <meta name="theme-color" content="#0d9488">
+    <title>Aspiring Medinovate Healthcare - Medical Tourism India</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- Google Translate Script (Placed in head to prevent flash of English) -->
+    <script src="js/translate.js"></script>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar bg-gradient-teal text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex gap-4 flex-wrap">
+                        <a href="tel:+919051773700" class="text-white text-decoration-none hover-scale">
+                            <i class="fas fa-phone-alt me-1"></i> +91 90517 73700
+                        </a>
+                        <a href="mailto:aspiring.designing@gmail.com"
+                            class="text-white text-decoration-none hover-scale d-none d-md-inline">
+                            <i class="fas fa-envelope me-1"></i> aspiring.designing@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                                                                                <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium login-trigger">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium register-trigger">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                        <a href="#" class="btn btn-sm rounded-pill px-3 py-1 fw-bold hover-scale lang-toggle-btn" style="background-color: var(--accent, #f59e0b); color: white; border: none;">
+                            à¦¬à¦¾à¦‚à¦²à¦¾
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container">
+                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+
+                </div>
+                <div class="brand-text">
+                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
+                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <!-- <a class="nav-link nav-link-modern" href="hospital.html">Hospitals</a> -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="doctors.html">Doctors on board</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            Procedures
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="cardiology.html"><i
+                                        class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
+                            <li><a class="dropdown-item" href="Orthopedics.html"><i
+                                        class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
+                            <li><a class="dropdown-item" href="Oncology.html"><i
+                                        class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
+                            <li><a class="dropdown-item" href="Organ-Transplant.html"><i
+                                        class="fas fa-lungs text-success me-2"></i>Organ Transplant</a></li>
+                            <li><a class="dropdown-item" href="Cosmetic-Surgery.html"><i
+                                        class="fas fa-cut text-info me-2"></i>Cosmetic Surgery</a></li>
+                            <li><a class="dropdown-item" href="IVF-Treatment.html"><i
+                                        class="fas fa-baby text-pink me-2"></i>IVF Treatment</a></li>
+                            <!-- <li><a class="dropdown-item" href="Neurology.html"><i class="fas fa-brain text-secondary me-2"></i>Neurology</a></li>
+                            <li><a class="dropdown-item" href="Ophthalmology.html"><i class="fas fa-eye text-pink me-2"></i>Ophthalmology</a></li> -->
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item fw-semibold text-primary" href="procedures.html">View All
+                                    Procedures <i class="fas fa-arrow-right ms-2"></i></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="accommodation.html">Accommodation Facilities</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            Amenities
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="tourist.html"><i
+                                        class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
+                            <li><a class="dropdown-item" href="team-member.html"><i
+                                        class="fas fa-users text-success me-2"></i>Team Members</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="about-us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Slider -->
+    <section class="hero-section-modern position-relative">
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-indicators modern-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-image-container">
+                        <img src="image/banner.png" class="d-block w-100" alt="Medical Tourism">
+                        <div class="hero-overlay"></div>
+                    </div>
+                    <div class="carousel-caption-modern">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="hero-badge mb-3" data-aos="fade-down">
+                                        <i class="fas fa-award me-2"></i>India's Trusted Medical Tourism Partner
+                                    </div>
+                                    <h1 class="display-3 fw-bold mb-4 hero-title" data-aos="fade-up"
+                                        data-aos-delay="100">
+                                        World-Class Healthcare at <span class="text-gradient">Affordable Prices</span>
+                                    </h1>
+                                    <p class="lead mb-5 hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                                        Experience top-tier medical treatments in India with comprehensive support,
+                                        internationally accredited hospitals, and minimal wait times.
+                                    </p>
+                                    <div class="search-wrapper" data-aos="fade-up" data-aos-delay="250">
+  <div class="search-box position-relative" style="max-width:700px;">
+    <input type="text" class="form-control form-control-lg rounded-pill shadow globalSearch"
+      placeholder="Search for doctors, hospitals, or procedures..." autocomplete="off">
+    <div class="list-group position-absolute w-100 mt-1 shadow-lg rounded searchResults" 
+         style="display:none;"></div>
+  </div>
+</div>
+                                    <div class="d-flex gap-3 flex-wrap mt-3" data-aos="fade-up" data-aos-delay="300">
+                                        <a href="contact.html"
+                                            class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-hero">
+                                            <i class="fas fa-stethoscope me-2"></i>Get Free Consultation
+                                        </a>
+                                        <a href="#services"
+                                            class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 btn-hero-outline">
+                                            <i class="fas fa-arrow-down me-2"></i>Explore Services
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <div class="hero-image-container">
+                        <img src="image/banner2.jpg" class="d-block w-100" alt="Hospital">
+                        <div class="hero-overlay"></div>
+                    </div>
+                    <div class="carousel-caption-modern">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="hero-badge mb-3" data-aos="fade-down">
+                                        <i class="fas fa-hospital me-2"></i>JCI & NABH Accredited Hospitals
+                                    </div>
+                                    <h1 class="display-3 fw-bold mb-4 hero-title" data-aos="fade-up"
+                                        data-aos-delay="100">
+                                        Partner with <span class="text-gradient">India's Best Hospitals</span>
+                                    </h1>
+                                    <p class="lead mb-5 hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                                        Access state-of-the-art medical facilities with cutting-edge technology and
+                                        world-renowned specialists across all major specialties.
+                                    </p>
+                                    <div class="search-wrapper" data-aos="fade-up" data-aos-delay="250">
+  <div class="search-box position-relative" style="max-width:700px;">
+    <input type="text" class="form-control form-control-lg rounded-pill shadow globalSearch"
+      placeholder="Ã°Å¸â€Â Search for doctors, hospitals, or procedures..." autocomplete="off">
+    <div class="list-group position-absolute w-100 mt-1 shadow-lg rounded searchResults" 
+         style="display:none;"></div>
+  </div>
+</div>
+                                    <div class="d-flex gap-3 flex-wrap mt-3" data-aos="fade-up" data-aos-delay="300">
+                                        <a href="hospital.html"
+                                            class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-hero">
+                                            <i class="fas fa-building me-2"></i>View Hospitals
+                                        </a>
+                                        <a href="doctors.html"
+                                            class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 btn-hero-outline">
+                                            <i class="fas fa-user-md me-2"></i>Meet Our Doctors
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <div class="hero-image-container">
+                        <img src="image/banner3.jpg" class="d-block w-100" alt="Medical Care">
+                        <div class="hero-overlay"></div>
+                    </div>
+                    <div class="carousel-caption-modern">
+                        <div class="container">
+                            <div class="row align-items-center">
+                                <div class="col-lg-8">
+                                    <div class="hero-badge mb-3" data-aos="fade-down">
+                                        <i class="fas fa-headset me-2"></i>24/7 Dedicated Support
+                                    </div>
+                                    <h1 class="display-3 fw-bold mb-4 hero-title" data-aos="fade-up"
+                                        data-aos-delay="100">
+                                        Complete Care for <span class="text-gradient">International Patients</span>
+                                    </h1>
+                                    <p class="lead mb-5 hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                                        Multilingual assistance, visa support, travel arrangements, and personalized
+                                        care throughout your medical journey in India.
+                                    </p>
+                                    <div class="search-wrapper" data-aos="fade-up" data-aos-delay="250">
+  <div class="search-box position-relative" style="max-width:700px;">
+    <input type="text" class="form-control form-control-lg rounded-pill shadow globalSearch"
+      placeholder="Ã°Å¸â€Â Search for doctors, hospitals, or procedures..." autocomplete="off">
+    <div class="list-group position-absolute w-100 mt-1 shadow-lg rounded searchResults" 
+         style="display:none;"></div>
+  </div>
+</div>
+                                    <div class="d-flex gap-3 flex-wrap mt-3" data-aos="fade-up" data-aos-delay="300">
+                                        <a href="about-us.html"
+                                            class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-hero">
+                                            <i class="fas fa-info-circle me-2"></i>Learn More
+                                        </a>
+                                        <a href="tel:+919051773700"
+                                            class="btn btn-outline-light btn-lg rounded-pill px-5 py-3 btn-hero-outline">
+                                            <i class="fas fa-phone me-2"></i>Call Now
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- Floating Elements -->
+        <div class="hero-floating-shapes">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="floating-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges py-4 bg-white shadow-sm">
+        <div class="container">
+            <div class="row g-3 align-items-center text-center">
+                <div class="col-6 col-md-3">
+                    <div class="trust-item" data-aos="fade-up" data-aos-delay="100">
+                        <i class="fas fa-shield-alt text-success mb-2"></i>
+                        <p class="mb-0 small fw-semibold">100% Safe & Secure</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item" data-aos="fade-up" data-aos-delay="200">
+                        <i class="fas fa-certificate text-primary mb-2"></i>
+                        <p class="mb-0 small fw-semibold">JCI & NABH Certified</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item" data-aos="fade-up" data-aos-delay="300">
+                        <i class="fas fa-clock text-warning mb-2"></i>
+                        <p class="mb-0 small fw-semibold">24/7 Support</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item" data-aos="fade-up" data-aos-delay="400">
+                        <i class="fas fa-globe text-info mb-2"></i>
+                        <p class="mb-0 small fw-semibold">50+ Countries Served</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section-modern py-5 position-relative overflow-hidden">
+        <div class="stats-bg-pattern"></div>
+        <div class="container position-relative">
+            <div class="row g-4">
+                <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card-modern p-4 h-100 text-center">
+                        <div class="stat-icon-wrapper mb-3">
+                            <i class="fas fa-hospital-alt"></i>
+                        </div>
+                        <h3 class="stat-number fw-bold mb-2" data-count="50">0</h3>
+                        <p class="text-muted mb-0">Partner Hospitals</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card-modern p-4 h-100 text-center">
+                        <div class="stat-icon-wrapper mb-3">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="stat-number fw-bold mb-2" data-count="500">0</h3>
+                        <p class="text-muted mb-0">Expert Doctors</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card-modern p-4 h-100 text-center">
+                        <div class="stat-icon-wrapper mb-3">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="stat-number fw-bold mb-2" data-count="5000">0</h3>
+                        <p class="text-muted mb-0">Happy Patients</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card-modern p-4 h-100 text-center">
+                        <div class="stat-icon-wrapper mb-3">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <h3 class="stat-number fw-bold mb-2" data-count="50">0</h3>
+                        <p class="text-muted mb-0">Countries Served</p>
+                        <div class="stat-progress">
+                            <div class="stat-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section py-5 bg-light position-relative overflow-hidden">
+        <div class="choose-bg-pattern"></div>
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-star me-2"></i>Why Choose Us
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Why Patients Trust Aspiring Medinovate</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">We provide comprehensive medical
+                    tourism services with personalized care</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Cost-Effective Treatment</h5>
+                            <p class="card-text text-muted">Save up to 70% on medical treatments compared to Western
+                                countries without compromising on quality.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Expert Medical Team</h5>
+                            <p class="card-text text-muted">Access to highly qualified doctors with international
+                                training and extensive experience.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Minimal Waiting Time</h5>
+                            <p class="card-text text-muted">Get immediate appointments and treatment without long
+                                waiting periods common in many countries.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Language Support</h5>
+                            <p class="card-text text-muted">Multilingual coordinators to assist with communication in
+                                English, Arabic, French, and more.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Travel Assistance</h5>
+                            <p class="card-text text-muted">Complete travel arrangements including visa, flights,
+                                accommodation, and local transportation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="choose-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <div class="choose-icon mb-4">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Post-Treatment Care</h5>
+                            <p class="card-text text-muted">Continued support and follow-up consultations even after you
+                                return to your home country.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section py-5 bg-white position-relative overflow-hidden">
+        <div class="services-bg-pattern"></div>
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-concierge-bell me-2"></i>Our Services
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Comprehensive Medical Tourism Services</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">End-to-end support for your medical
+                    journey</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-file-medical-alt"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Medical Consultation</h5>
+                            <p class="card-text text-muted">Free online consultation with top specialists to discuss
+                                your medical condition and treatment options.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Expert doctor opinions</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Treatment cost estimation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Hospital recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Visa Assistance</h5>
+                            <p class="card-text text-muted">Complete guidance and support for medical visa application
+                                with high approval rate.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Document preparation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Application submission</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Fast-track processing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Travel Arrangements</h5>
+                            <p class="card-text text-muted">Seamless travel planning including flight bookings, airport
+                                transfers, and local transportation.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Flight bookings</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Airport pickup</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Local transport</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-hotel"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Accommodation</h5>
+                            <p class="card-text text-muted">Comfortable and convenient accommodation options near
+                                hospitals for patients and attendants.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Hospitality services</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Hotel bookings</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Serviced apartments</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Language Interpretation</h5>
+                            <p class="card-text text-muted">Professional interpreters to bridge communication gaps
+                                between patients and medical staff.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Multilingual support</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Medical terminology</li>
+                                <li><i class="fas fa-check text-success me-2"></i>24/7 availability</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="service-card card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="service-icon mb-3">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Post-Treatment Care</h5>
+                            <p class="card-text text-muted">Continued medical support and follow-up consultations after
+                                returning to your home country.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li><i class="fas fa-check text-success me-2"></i>Remote consultations</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Medication guidance</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Recovery monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialized Treatments -->
+    <section id="services" class="py-5 bg-light-gradient">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-stethoscope me-2"></i>Our Specialties
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Specialized Medical Treatments</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">World-class treatment across multiple
+                    specialties</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Treatment Card 1 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Cardiology</h5>
+                            <p class="card-text text-muted mb-4">CABG, Angioplasty, Valve Replacement, Heart Failure
+                                Treatment</p>
+                            <a href="cardiology.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">Learn
+                                More <i class="fas fa-arrow-right ms-2"></i>
+
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 2 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-bone"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Orthopedics</h5>
+                            <p class="card-text text-muted mb-4">Joint Replacement, Spine Surgery, Sports Injuries</p>
+                            <a href="Orthopedics.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 3 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-ribbon"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Oncology</h5>
+                            <p class="card-text text-muted mb-4">Chemotherapy, Radiation, Immunotherapy</p>
+                            <a href="Oncology.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 4 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-lungs"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Organ Transplant</h5>
+                            <p class="card-text text-muted mb-4">Kidney, Liver, Heart Transplantation</p>
+                            <a href="Organ-Transplant.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 5 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-cut"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Cosmetic Surgery</h5>
+                            <p class="card-text text-muted mb-4">Rhinoplasty, Liposuction, Hair Transplant</p>
+                            <a href="Cosmetic-Surgery.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 6 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">IVF Treatment</h5>
+                            <p class="card-text text-muted mb-4">In Vitro Fertilization, ICSI, IUI</p>
+                            <a href="IVF-Treatment.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 7 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Neurology</h5>
+                            <p class="card-text text-muted mb-4">Brain Surgery, Spine Treatment</p>
+                            <a href="Neurology.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+
+                <!-- Treatment Card 8 -->
+                <div class="col-sm-6 col-lg-3" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="treatment-card-modern card h-100 border-0">
+                        <div class="card-body text-center p-4">
+                            <div class="treatment-icon-modern mb-4">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Ophthalmology</h5>
+                            <p class="card-text text-muted mb-4">LASIK, Cataract, Retina Surgery</p>
+                            <a href="Ophthalmology.html" class="btn btn-sm btn-outline-primary rounded-pill px-4">
+                                Learn More <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                        <div class="card-shine"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="procedures.html" class="btn btn-gradient-teal btn-lg rounded-pill px-5 py-3">
+                    <i class="fas fa-th-large me-2"></i>View All Procedures
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Destinations -->
+    <section class="destinations-section py-5 bg-light-gradient">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-map-marker-alt me-2"></i>Medical Destinations
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Popular Medical Tourism Destinations</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">World-class healthcare facilities
+                    across India</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="destination-card card h-100 border-0 overflow-hidden shadow-sm">
+                        <div class="destination-image">
+                            <img src="https://images.pexels.com/photos/3584430/pexels-photo-3584430.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Delhi">
+                            <div class="destination-overlay">
+                                <h5 class="text-white fw-bold">Delhi</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Delhi - NCR</h5>
+                            <p class="card-text text-muted mb-3">India's capital with premier medical institutions and
+                                advanced healthcare infrastructure.</p>
+                            <div class="destination-features">
+                                <span class="badge bg-light text-dark mb-2">Apollo Hospitals</span>
+                                <span class="badge bg-light text-dark mb-2">Fortis Healthcare</span>
+                                <span class="badge bg-light text-dark mb-2">Max Healthcare</span>
+                            </div>
+                            <a href="hospital.html" class="btn btn-sm btn-outline-primary mt-3">Explore Hospitals</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="destination-card card h-100 border-0 overflow-hidden shadow-sm">
+                        <div class="destination-image">
+                            <img src="https://images.pexels.com/photos/2402992/pexels-photo-2402992.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Mumbai">
+                            <div class="destination-overlay">
+                                <h5 class="text-white fw-bold">Mumbai</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Mumbai</h5>
+                            <p class="card-text text-muted mb-3">Financial capital with state-of-the-art hospitals and
+                                renowned medical specialists.</p>
+                            <div class="destination-features">
+                                <span class="badge bg-light text-dark mb-2">Kokilaben Hospital</span>
+                                <span class="badge bg-light text-dark mb-2">Lilavati Hospital</span>
+                                <span class="badge bg-light text-dark mb-2">Nanavati Hospital</span>
+                            </div>
+                            <a href="hospital.html" class="btn btn-sm btn-outline-primary mt-3">Explore Hospitals</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="destination-card card h-100 border-0 overflow-hidden shadow-sm">
+                        <div class="destination-image">
+                            <img src="https://images.pexels.com/photos/3536510/pexels-photo-3536510.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Chennai">
+                            <div class="destination-overlay">
+                                <h5 class="text-white fw-bold">Chennai</h5>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-3">Chennai</h5>
+                            <p class="card-text text-muted mb-3">Medical hub of India with affordable treatments and
+                                high-quality healthcare services.</p>
+                            <div class="destination-features">
+                                <span class="badge bg-light text-dark mb-2">Apollo Main</span>
+                                <span class="badge bg-light text-dark mb-2">MIOT International</span>
+                                <span class="badge bg-light text-dark mb-2">Global Hospitals</span>
+                            </div>
+                            <a href="hospital.html" class="btn btn-sm btn-outline-primary mt-3">Explore Hospitals</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Journey -->
+    <section class="py-5 position-relative overflow-hidden">
+        <div class="journey-bg-pattern"></div>
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-route me-2"></i>Your Journey
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Your Medical Journey</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Simple steps to world-class
+                    healthcare</p>
+            </div>
+
+            <div class="row g-4 position-relative">
+                <!-- Journey Line -->
+                <div class="journey-line d-none d-lg-block"></div>
+
+                <!-- Step 1 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="journey-step-modern text-center">
+                        <div class="step-number-modern mx-auto mb-4">
+                            <span>01</span>
+                            <div class="step-circle-bg"></div>
+                        </div>
+                        <div class="step-icon-modern mb-3">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Submit Medical Reports</h5>
+                        <p class="text-muted">Share your medical history and reports with our expert team for evaluation
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="journey-step-modern text-center">
+                        <div class="step-number-modern mx-auto mb-4">
+                            <span>02</span>
+                            <div class="step-circle-bg"></div>
+                        </div>
+                        <div class="step-icon-modern mb-3">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Get Treatment Plan</h5>
+                        <p class="text-muted">Receive detailed treatment options with transparent pricing within 48
+                            hours</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="journey-step-modern text-center">
+                        <div class="step-number-modern mx-auto mb-4">
+                            <span>03</span>
+                            <div class="step-circle-bg"></div>
+                        </div>
+                        <div class="step-icon-modern mb-3">
+                            <i class="fas fa-plane-departure"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Travel to India</h5>
+                        <p class="text-muted">Complete visa assistance and travel arrangements with airport pickup</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="journey-step-modern text-center">
+                        <div class="step-number-modern mx-auto mb-4">
+                            <span>04</span>
+                            <div class="step-circle-bg"></div>
+                        </div>
+                        <div class="step-icon-modern mb-3">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">Treatment & Recovery</h5>
+                        <p class="text-muted">Receive world-class care with 24/7 support and post-treatment follow-up
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partner Hospitals -->
+    <section class="py-5 bg-light-gradient">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-hospital me-2"></i>Top Hospitals
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Our Partner Hospitals</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">JCI & NABH Accredited Healthcare
+                    Facilities</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Hospital Card 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hospital-card-modern card h-100 border-0 overflow-hidden">
+                        <div class="hospital-image-wrapper">
+                            <img src="image/Apollo.jpg"
+                                class="card-img-top" alt="Apollo Hospitals">
+                            <div class="hospital-overlay">
+                                <a href="hospital.html" class="btn btn-light rounded-pill">
+                                    <i class="fas fa-arrow-right me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title fw-bold mb-0">Apollo Hospitals</h5>
+                                <span class="badge bg-success rounded-pill">JCI</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>Multiple Locations
+                            </p>
+                            <p class="card-text mb-3">Multi-specialty tertiary care with state-of-the-art facilities and
+                                world-renowned doctors</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-light text-dark">Cardiology</span>
+                                <span class="badge bg-light text-dark">Oncology</span>
+                                <span class="badge bg-light text-dark">Orthopedics</span>
+                            </div>
+                            <div class="hospital-rating">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="ms-2 text-muted">(4.9/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hospital Card 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hospital-card-modern card h-100 border-0 overflow-hidden">
+                        <div class="hospital-image-wrapper">
+                            <img src="image/fortish.jpg"
+                                class="card-img-top" alt="Fortis Healthcare">
+                            <div class="hospital-overlay">
+                                <a href="hospital.html" class="btn btn-light rounded-pill">
+                                    <i class="fas fa-arrow-right me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title fw-bold mb-0">Fortis Healthcare</h5>
+                                <span class="badge bg-success rounded-pill">NABH</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>Pan India Network
+                            </p>
+                            <p class="card-text mb-3">Leading healthcare provider specializing in cardiac care,
+                                neurosciences and transplant</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-light text-dark">Cardiac Care</span>
+                                <span class="badge bg-light text-dark">Neurology</span>
+                                <span class="badge bg-light text-dark">Transplant</span>
+                            </div>
+                            <div class="hospital-rating">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                <span class="ms-2 text-muted">(4.8/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hospital Card 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hospital-card-modern card h-100 border-0 overflow-hidden">
+                        <div class="hospital-image-wrapper">
+                            <img src="image/max-hospital.jpg"
+                                class="card-img-top" alt="Max Healthcare">
+                            <div class="hospital-overlay">
+                                <a href="hospital.html" class="btn btn-light rounded-pill">
+                                    <i class="fas fa-arrow-right me-2"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title fw-bold mb-0">Max Healthcare</h5>
+                                <span class="badge bg-success rounded-pill">JCI & NABH</span>
+                            </div>
+                            <p class="text-muted mb-3">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>NCR Region
+                            </p>
+                            <p class="card-text mb-3">Premium healthcare with world-class medical infrastructure and
+                                expert specialists</p>
+                            <div class="d-flex gap-2 mb-3">
+                                <span class="badge bg-light text-dark">Orthopedics</span>
+                                <span class="badge bg-light text-dark">Oncology</span>
+                                <span class="badge bg-light text-dark">IVF</span>
+                            </div>
+                            <div class="hospital-rating">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="ms-2 text-muted">(5.0/5)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="hospital.html" class="btn btn-gradient-teal btn-lg rounded-pill px-5 py-3">
+                    <i class="fas fa-building me-2"></i>View All Hospitals
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Comparison Section -->
+    <section class="cost-comparison py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-chart-line me-2"></i>Cost Comparison
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Significant Cost Savings</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Compare treatment costs across
+                    different countries</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="cost-comparison-table" data-aos="fade-up">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Treatment</th>
+                                        <th>USA</th>
+                                        <th>UK</th>
+                                        <th>Thailand</th>
+                                        <th class="highlight-column">India</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Heart Bypass Surgery</td>
+                                        <td>$123,000</td>
+                                        <td>$43,000</td>
+                                        <td>$25,000</td>
+                                        <td class="highlight-column">$7,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Knee Replacement</td>
+                                        <td>$50,000</td>
+                                        <td>$20,000</td>
+                                        <td>$15,000</td>
+                                        <td class="highlight-column">$6,500</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Spine Surgery</td>
+                                        <td>$110,000</td>
+                                        <td>$45,000</td>
+                                        <td>$28,000</td>
+                                        <td class="highlight-column">$9,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Liver Transplant</td>
+                                        <td>$577,000</td>
+                                        <td>$100,000</td>
+                                        <td>$70,000</td>
+                                        <td class="highlight-column">$35,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>IVF Treatment</td>
+                                        <td>$12,000</td>
+                                        <td>$7,000</td>
+                                        <td>$5,000</td>
+                                        <td class="highlight-column">$3,500</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5 position-relative overflow-hidden">
+        <div class="testimonial-bg"></div>
+        <div class="container position-relative">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-quote-left me-2"></i>Success Stories
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">What Our Patients Say</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Real experiences from international
+                    patients</p>
+            </div>
+
+            <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <!-- Testimonial 1 -->
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card-modern text-center p-5">
+                                    <div class="testimonial-avatar mx-auto mb-4">
+                                        <img src="https://ui-avatars.com/api/?name=Ahmed+Naji&size=100&background=0d9488&color=fff&bold=true"
+                                            alt="Ahmed Naji" class="rounded-circle">
+                                        <div class="avatar-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-stars mb-3">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="testimonial-text mb-4">
+                                        "Aspiring Medinovate made my cardiac surgery journey seamless. From visa
+                                        assistance to hospital care, everything was perfectly organized. The doctors
+                                        were excellent and I'm now fully recovered!"
+                                    </p>
+                                    <h6 class="fw-bold mb-1">Ahmed Naji</h6>
+                                    <p class="text-muted mb-0">Iraq Ã¢â‚¬Â¢ Cardiac Surgery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card-modern text-center p-5">
+                                    <div class="testimonial-avatar mx-auto mb-4">
+                                        <img src="https://ui-avatars.com/api/?name=Sarah+Mohammed&size=100&background=0d9488&color=fff&bold=true"
+                                            alt="Sarah Mohammed" class="rounded-circle">
+                                        <div class="avatar-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-stars mb-3">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="testimonial-text mb-4">
+                                        "The IVF treatment at Apollo Hospital was successful thanks to Aspiring
+                                        Medinovate's support. They took care of everything - accommodation,
+                                        appointments, and translation. Highly recommended!"
+                                    </p>
+                                    <h6 class="fw-bold mb-1">Sarah Mohammed</h6>
+                                    <p class="text-muted mb-0">UAE Ã¢â‚¬Â¢ IVF Treatment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="carousel-item">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-8">
+                                <div class="testimonial-card-modern text-center p-5">
+                                    <div class="testimonial-avatar mx-auto mb-4">
+                                        <img src="https://ui-avatars.com/api/?name=David+Okeke&size=100&background=0d9488&color=fff&bold=true"
+                                            alt="David Okeke" class="rounded-circle">
+                                        <div class="avatar-badge">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                    </div>
+                                    <div class="testimonial-stars mb-3">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <p class="testimonial-text mb-4">
+                                        "My knee replacement surgery in India was a great success. The quality of care
+                                        was exceptional and much more affordable than in my country. Thank you Aspiring
+                                        Medinovate!"
+                                    </p>
+                                    <h6 class="fw-bold mb-1">David Okeke</h6>
+                                    <p class="text-muted mb-0">Nigeria Ã¢â‚¬Â¢ Orthopedic Surgery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev testimonial-control-prev" type="button"
+                    data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-control-next testimonial-control-next" type="button"
+                    data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carousel-indicators testimonial-indicators">
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0"
+                        class="active"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="blog-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-newspaper me-2"></i>Latest News
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Medical Tourism Insights</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Stay updated with healthcare trends
+                    and information</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="blog-image">
+                            <img src="https://images.pexels.com/photos/4021775/pexels-photo-4021775.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Medical Advancements">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta d-flex align-items-center mb-3">
+                                <span class="badge bg-primary me-2">Cardiology</span>
+                                <small class="text-muted">May 15, 2023</small>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Advancements in Robotic Heart Surgery</h5>
+                            <p class="card-text text-muted mb-4">Discover how robotic-assisted procedures are
+                                revolutionizing cardiac care with precision and faster recovery.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="blog-image">
+                            <img src="https://images.pexels.com/photos/5726706/pexels-photo-5726706.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Medical Tourism">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta d-flex align-items-center mb-3">
+                                <span class="badge bg-success me-2">Trends</span>
+                                <small class="text-muted">April 28, 2023</small>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Why India is Leading Medical Tourism</h5>
+                            <p class="card-text text-muted mb-4">Exploring the factors that make India a preferred
+                                destination for international patients seeking quality healthcare.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="blog-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="blog-image">
+                            <img src="https://images.pexels.com/photos/7659573/pexels-photo-7659573.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Recovery Tips">
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="blog-meta d-flex align-items-center mb-3">
+                                <span class="badge bg-warning me-2">Wellness</span>
+                                <small class="text-muted">April 10, 2023</small>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Post-Surgery Recovery: Essential Tips</h5>
+                            <p class="card-text text-muted mb-4">Expert advice on nutrition, exercise, and lifestyle
+                                changes to ensure optimal recovery after medical procedures.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatment Packages Section -->
+    <section class="packages-section py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-box me-2"></i>Treatment Packages
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">All-Inclusive Medical Packages</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Comprehensive treatment plans with
+                    transparent pricing</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="package-card card h-100 border-0 shadow-lg">
+                        <div class="card-header bg-gradient-teal text-white text-center py-4">
+                            <h4 class="mb-0">Cardiac Care Package</h4>
+                            <div class="package-price mt-3">
+                                <span class="h2 fw-bold">$8,500</span>
+                                <span class="text-light">/ Complete Package</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Consultation with Senior
+                                    Cardiologist</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Complete Cardiac
+                                    Evaluation</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Angioplasty or Bypass
+                                    Surgery</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>7 Days Hospital Stay</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>All Medications Included
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Post-operative Care</li>
+                            </ul>
+                            <div class="text-center">
+                                <a href="contact.html" class="btn btn-gradient-teal text-white btn-lg rounded-pill px-4">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="package-card card h-100 border-0 shadow-lg">
+                        <div class="card-header bg-gradient-teal text-white text-center py-4">
+                            <h4 class="mb-0">Orthopedic Package</h4>
+                            <div class="package-price mt-3">
+                                <span class="h2 fw-bold">$6,200</span>
+                                <span class="text-light">/ Complete Package</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Joint Replacement Surgery
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Pre-operative Assessment
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>5 Days Hospital Stay</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Physiotherapy Sessions
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Implants & Prosthesis
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>3 Months Follow-up</li>
+                            </ul>
+                            <div class="text-center">
+                                <a href="contact.html" class="btn btn-gradient-teal text-white btn-lg rounded-pill px-4">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="package-card card h-100 border-0 shadow-lg">
+                        <div class="card-header bg-gradient-teal text-white text-center py-4">
+                            <h4 class="mb-0">IVF Treatment Package</h4>
+                            <div class="package-price mt-3">
+                                <span class="h2 fw-bold">$3,800</span>
+                                <span class="text-light">/ Complete Package</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-4">
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Complete Fertility Workup
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>IVF/ICSI Treatment Cycle
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Embryo Freezing</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Medications & Hormones
+                                </li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Pregnancy Test</li>
+                                <li class="mb-3"><i class="fas fa-check text-success me-2"></i>Support & Counseling</li>
+                            </ul>
+                            <div class="text-center">
+                                <a href="contact.html" class="btn btn-gradient-teal text-white btn-lg rounded-pill px-4">Get Quote</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Visa Assistance Section -->
+    <section class="visa-section py-5 bg-light-gradient">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                        <i class="fas fa-passport me-2"></i>Visa Assistance
+                    </span>
+                    <h2 class="display-5 fw-bold mb-4">Medical Visa Made Easy</h2>
+                    <p class="lead mb-4">We provide complete assistance for medical visa applications with 98% success
+                        rate.</p>
+
+                    <div class="visa-process">
+                        <div class="process-step d-flex mb-4">
+                            <div class="step-icon me-4">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div>
+                                <h5>Medical Invitation Letter</h5>
+                                <p class="text-muted mb-0">Get official invitation from recognized hospitals</p>
+                            </div>
+                        </div>
+                        <div class="process-step d-flex mb-4">
+                            <div class="step-icon me-4">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <div>
+                                <h5>Document Preparation</h5>
+                                <p class="text-muted mb-0">Complete documentation support and verification</p>
+                            </div>
+                        </div>
+                        <div class="process-step d-flex mb-4">
+                            <div class="step-icon me-4">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <h5>Application Submission</h5>
+                                <p class="text-muted mb-0">Expert handling of embassy formalities</p>
+                            </div>
+                        </div>
+                        <div class="process-step d-flex">
+                            <div class="step-icon me-4">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h5>Visa Approval</h5>
+                                <p class="text-muted mb-0">Fast-track processing with high success rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="visa-image text-center">
+                        <img src="https://images.pexels.com/photos/5940841/pexels-photo-5940841.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="Medical Visa" class="img-fluid rounded-3 shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation & Hospitality Section -->
+    <section class="accommodation-section py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-hotel me-2"></i>Accommodation
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Comfortable Stay Arrangements</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Premium accommodation options near
+                    hospitals</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="accommodation-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="accommodation-icon mb-4">
+                                <i class="fas fa-hotel"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Luxury Hotels</h5>
+                            <p class="card-text text-muted mb-4">5-star hotels with premium amenities and hospital
+                                proximity</p>
+                            <div class="features">
+                                <span class="badge bg-light text-dark mb-2">Room Service</span>
+                                <span class="badge bg-light text-dark mb-2">WiFi</span>
+                                <span class="badge bg-light text-dark mb-2">Transport</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="accommodation-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="accommodation-icon mb-4">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Serviced Apartments</h5>
+                            <p class="card-text text-muted mb-4">Fully furnished apartments with kitchenette and living
+                                area</p>
+                            <div class="features">
+                                <span class="badge bg-light text-dark mb-2">Kitchen</span>
+                                <span class="badge bg-light text-dark mb-2">Laundry</span>
+                                <span class="badge bg-light text-dark mb-2">Housekeeping</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="accommodation-card card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <div class="accommodation-icon mb-4">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h5 class="card-title fw-bold mb-3">Medical Guest Houses</h5>
+                            <p class="card-text text-muted mb-4">Specialized accommodation with dietary and medical
+                                support</p>
+                            <div class="features">
+                                <span class="badge bg-light text-dark mb-2">Special Diet</span>
+                                <span class="badge bg-light text-dark mb-2">Nurse Support</span>
+                                <span class="badge bg-light text-dark mb-2">Therapy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Second Opinion Section -->
+    <section class="second-opinion-section py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="second-opinion-image text-center">
+                        <img src="https://images.pexels.com/photos/7089017/pexels-photo-7089017.jpeg?auto=compress&cs=tinysrgb&w=600"
+                            alt="Second Opinion" class="img-fluid rounded-3 shadow">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                        <i class="fas fa-stethoscope me-2"></i>Second Opinion
+                    </span>
+                    <h2 class="display-5 fw-bold mb-4">Get Expert Medical Second Opinion</h2>
+                    <p class="lead mb-4">Consult with top specialists to validate your diagnosis and treatment plan.</p>
+
+                    <div class="benefits mb-4">
+                        <div class="benefit-item d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold">Validation of Diagnosis</h6>
+                                <p class="text-muted mb-0">Confirm your medical condition with expert opinion</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold">Alternative Treatment Options</h6>
+                                <p class="text-muted mb-0">Explore different treatment approaches</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item d-flex mb-3">
+                            <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                            <div>
+                                <h6 class="fw-bold">Cost Estimation</h6>
+                                <p class="text-muted mb-0">Get accurate treatment cost estimates</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="contact.html" class="btn btn-gradient-teal btn-lg rounded-pill px-5">
+                        <i class="fas fa-comment-medical me-2"></i>Get Second Opinion
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Air Ambulance Services -->
+    <section class="air-ambulance-section py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-black px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-ambulance me-2"></i>Air Ambulance
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Emergency Medical Transport</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">24/7 air ambulance services for
+                    critical patients</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-feature card border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">International Medical Evacuation</h5>
+                            <p class="text-muted">Complete air ambulance services for international patient transfer
+                                with ICU facilities.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="fas fa-check text-success me-2"></i>Fully equipped medical aircraft</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Critical care specialists onboard</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Ventilator and monitoring equipment
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-feature card border-0 h-100">
+                        <div class="card-body p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">In-Flight Medical Care</h5>
+                            <p class="text-muted">Comprehensive medical support during transit with specialized
+                                equipment.</p>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="fas fa-check text-success me-2"></i>Advanced life support systems</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Emergency medication availability</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Continuous patient monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Doctors Section -->
+    <section class="doctors-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-user-md me-2"></i>Our Experts
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Meet Our Medical Experts</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">World-renowned specialists with
+                    international experience</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Doctor 1 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="doctor-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="doctor-image-wrapper position-relative">
+                            <img src="https://images.pexels.com/photos/4173239/pexels-photo-4173239.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Dr. Rajesh Sharma">
+                            <div class="doctor-overlay">
+                                <div class="overlay-content">
+                                    <a href="doctors.html#dr-rajesh" class="btn btn-light btn-sm rounded-pill me-2">
+                                        <i class="fas fa-eye me-1"></i>Profile
+                                    </a>
+                                    <a href="contact.html" class="btn btn-primary btn-sm rounded-pill">
+                                        <i class="fas fa-calendar me-1"></i>Book
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="doctor-badge">
+                                <i class="fas fa-award"></i> Top Doctor
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-2">Dr. Rajesh Sharma</h5>
+                            <p class="text-primary mb-3">Cardiac Surgeon</p>
+                            <div class="doctor-meta mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-hospital text-muted me-2"></i>
+                                    <small class="text-muted">Apollo Hospitals, Delhi</small>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-graduation-cap text-muted me-2"></i>
+                                    <small class="text-muted">25+ Years Experience</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <small class="text-muted">4.9/5 (1200+ Reviews)</small>
+                                </div>
+                            </div>
+                            <p class="card-text text-muted small">Expert in complex cardiac surgeries with 5000+
+                                successful procedures.</p>
+                            <div class="doctor-specialties">
+                                <span class="badge bg-light text-dark">Bypass Surgery</span>
+                                <span class="badge bg-light text-dark">Valve Replacement</span>
+                                <span class="badge bg-light text-dark">Angioplasty</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="doctor-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="doctor-image-wrapper position-relative">
+                            <img src="https://images.pexels.com/photos/5452201/pexels-photo-5452201.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Dr. Priya Singh">
+                            <div class="doctor-overlay">
+                                <div class="overlay-content">
+                                    <a href="doctors.html#dr-priya" class="btn btn-light btn-sm rounded-pill me-2">
+                                        <i class="fas fa-eye me-1"></i>Profile
+                                    </a>
+                                    <a href="contact.html" class="btn btn-primary btn-sm rounded-pill">
+                                        <i class="fas fa-calendar me-1"></i>Book
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="doctor-badge">
+                                <i class="fas fa-award"></i> Top Doctor
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-2">Dr. Priya Singh</h5>
+                            <p class="text-primary mb-3">Orthopedic Surgeon</p>
+                            <div class="doctor-meta mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-hospital text-muted me-2"></i>
+                                    <small class="text-muted">Fortis Hospital, Mumbai</small>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-graduation-cap text-muted me-2"></i>
+                                    <small class="text-muted">20+ Years Experience</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <small class="text-muted">4.8/5 (950+ Reviews)</small>
+                                </div>
+                            </div>
+                            <p class="card-text text-muted small">Specialist in joint replacement and sports medicine
+                                with international training.</p>
+                            <div class="doctor-specialties">
+                                <span class="badge bg-light text-dark">Knee Replacement</span>
+                                <span class="badge bg-light text-dark">Hip Surgery</span>
+                                <span class="badge bg-light text-dark">Arthroscopy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="doctor-card card h-100 border-0 shadow-sm overflow-hidden">
+                        <div class="doctor-image-wrapper position-relative">
+                            <img src="https://images.pexels.com/photos/7659574/pexels-photo-7659574.jpeg?auto=compress&cs=tinysrgb&w=600"
+                                class="card-img-top" alt="Dr. Amit Patel">
+                            <div class="doctor-overlay">
+                                <div class="overlay-content">
+                                    <a href="doctors.html#dr-amit" class="btn btn-light btn-sm rounded-pill me-2">
+                                        <i class="fas fa-eye me-1"></i>Profile
+                                    </a>
+                                    <a href="contact.html" class="btn btn-primary btn-sm rounded-pill">
+                                        <i class="fas fa-calendar me-1"></i>Book
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="doctor-badge">
+                                <i class="fas fa-award"></i> Top Doctor
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <h5 class="card-title fw-bold mb-2">Dr. Amit Patel</h5>
+                            <p class="text-primary mb-3">Oncologist</p>
+                            <div class="doctor-meta mb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-hospital text-muted me-2"></i>
+                                    <small class="text-muted">Max Healthcare, Delhi</small>
+                                </div>
+                                <div class="d-flex align-items-center mb-2">
+                                    <i class="fas fa-graduation-cap text-muted me-2"></i>
+                                    <small class="text-muted">18+ Years Experience</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-star text-warning me-2"></i>
+                                    <small class="text-muted">4.9/5 (800+ Reviews)</small>
+                                </div>
+                            </div>
+                            <p class="card-text text-muted small">Leading cancer specialist with expertise in advanced
+                                immunotherapy treatments.</p>
+                            <div class="doctor-specialties">
+                                <span class="badge bg-light text-dark">Chemotherapy</span>
+                                <span class="badge bg-light text-dark">Immunotherapy</span>
+                                <span class="badge bg-light text-dark">Radiation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="doctors.html" class="btn btn-gradient-teal btn-lg rounded-pill px-5 py-3">
+                    <i class="fas fa-users me-2"></i>View All Doctors
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section-modern py-5 position-relative overflow-hidden">
+        <div class="cta-overlay"></div>
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold text-white mb-3">Ready to Start Your Medical Journey?</h2>
+                    <p class="lead text-white mb-4 mb-lg-0">Get a free consultation and personalized treatment plan
+                        today. Our expert team is ready to assist you 24/7.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                    <a href="contact.html" class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-cta-modern">
+                        <i class="fas fa-paper-plane me-2"></i>Get Free Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="cta-shapes">
+            <div class="cta-shape shape-1"></div>
+            <div class="cta-shape shape-2"></div>
+            <div class="cta-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+
+                            <div>
+                                <h5 class="mb-0 text-white">Aspiring Medinovate</h5>
+                                <small class="text-muted">Healthcare Pvt Ltd</small>
+                            </div>
+                        </div>
+                        <p class="text-white mb-4">Your trusted partner for world-class medical treatments in India with
+                            comprehensive support and affordable pricing.</p>
+                        <div class="social-links d-flex gap-2">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="about-us.html"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                        <li><a href="hospital.html"><i class="fas fa-chevron-right me-2"></i>Hospitals</a></li>
+                        <li><a href="doctors.html"><i class="fas fa-chevron-right me-2"></i>Doctors</a></li>
+                        <li><a href="procedures.html"><i class="fas fa-chevron-right me-2"></i>Procedures</a></li>
+                        <li><a href="accommodation.html"><i class="fas fa-chevron-right me-2"></i>Accommodation</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Popular Treatments</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="cardiology.html"><i class="fas fa-chevron-right me-2"></i>Cardiology</a></li>
+                        <li><a href="Orthopedics.html"><i class="fas fa-chevron-right me-2"></i>Orthopedics</a></li>
+                        <li><a href="Oncology.html"><i class="fas fa-chevron-right me-2"></i>Oncology</a></li>
+                        <li><a href="Organ-Transplant.html"><i class="fas fa-chevron-right me-2"></i>Organ
+                                Transplant</a></li>
+                        <li><a href="Cosmetic-Surgery.html"><i class="fas fa-chevron-right me-2"></i>Cosmetic
+                                Surgery</a></li>
+                        <li><a href="IVF-Treatment.html"><i class="fas fa-chevron-right me-2"></i>IVF Treatment</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="footer-contact list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <a href="tel:+919051773700">+91 90517 73700</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope text-primary me-2"></i>
+                            <a href="mailto:aspiring.designing@gmail.com">aspiring.designing@gmail.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-globe text-primary me-2"></i>
+                            <span>www.aspiringmedinovate.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-white small">&copy; <span id="currentYear"></span> Aspiring Medinovate
+                        Healthcare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white small">Made with <i class="fas fa-heart text-danger pulse"></i> for Better
+                        Healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919051773700" class="whatsapp-float-modern" target="_blank" data-aos="zoom-in"
+        data-aos-delay="1000">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-pulse"></span>
+    </a>
+
+    <!-- Call Float Button -->
+    <a href="tel:+919051773700" class="call-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1200">
+        <i class="fas fa-phone-alt"></i>
+        <span class="call-pulse"></span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top-modern" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Main Script (AOS init, counters, back-to-top, etc.) -->
+    <script src="js/script-bootstrap.js"></script>
+
+    <!-- ✅ Include this script at bottom of your page before
+</body> -->
+<script>
+ // Comprehensive search data for Aspiring Medinovate website
+  const searchData = [
+    // Home page content
+    { title: "Home - Aspiring Medinovate Healthcare", link: "index.html" },
+    { title: "World-Class Healthcare at Affordable Prices", link: "index.html" },
+    { title: "Medical Tourism India", link: "index.html" },
+    { title: "International Patient Support", link: "index.html" },
+    { title: "Free Medical Consultation", link: "index.html" },
+    
+    // Hospital pages
+    { title: "Hospitals - Partner Healthcare Facilities", link: "hospital.html" },
+    { title: "Apollo Hospitals - Multiple Locations", link: "hospital.html#apollo" },
+    { title: "Fortis Healthcare - Pan India Network", link: "hospital.html#fortis" },
+    { title: "Max Healthcare - NCR Region", link: "hospital.html#max" },
+    { title: "Kokilaben Hospital - Mumbai", link: "hospital.html#kokilaben" },
+    { title: "Lilavati Hospital - Mumbai", link: "hospital.html#lilavati" },
+    { title: "Nanavati Hospital - Mumbai", link: "hospital.html#nanavati" },
+    { title: "MIOT International - Chennai", link: "hospital.html#miot" },
+    { title: "Global Hospitals - Chennai", link: "hospital.html#global" },
+    { title: "Medanta Hospital - Gurgaon", link: "hospital.html#medanta" },
+    { title: "AIIMS Delhi - Government Hospital", link: "hospital.html#aiims" },
+    { title: "JCI Accredited Hospitals in India", link: "hospital.html" },
+    { title: "NABH Certified Hospitals", link: "hospital.html" },
+    
+    // Doctor pages
+    { title: "Doctors - Medical Specialists", link: "doctors.html" },
+    { title: "Dr. Rajesh Sharma - Cardiac Surgeon", link: "doctors.html#dr-rajesh" },
+    { title: "Dr. Priya Singh - Orthopedic Surgeon", link: "doctors.html#dr-priya" },
+    { title: "Dr. Amit Patel - Oncologist", link: "doctors.html#dr-amit" },
+    { title: "Dr. Meena Sharma - Orthopedic Surgeon", link: "doctors.html#dr-meena" },
+    { title: "Dr. Neha Gupta - Neurologist", link: "doctors.html#dr-neha" },
+    { title: "Cardiologists in India", link: "doctors.html#cardiology" },
+    { title: "Orthopedic Surgeons India", link: "doctors.html#orthopedics" },
+    { title: "Oncologists India", link: "doctors.html#oncology" },
+    { title: "Neurology Specialists", link: "doctors.html#neurology" },
+    { title: "IVF Specialists", link: "doctors.html#ivf" },
+    { title: "Cosmetic Surgeons", link: "doctors.html#cosmetic" },
+    { title: "Transplant Surgeons", link: "doctors.html#transplant" },
+    
+    // Procedure pages
+    { title: "Medical Procedures - All Treatments", link: "procedures.html" },
+    
+    // Cardiology procedures
+    { title: "Cardiology - Heart Treatments", link: "cardiology.html" },
+    { title: "Heart Bypass Surgery Cost in India", link: "cardiology.html#bypass" },
+    { title: "Angioplasty Procedure India", link: "cardiology.html#angioplasty" },
+    { title: "Double Valve Replacement Surgery Cost in India", link: "cardiology.html#valve-replacement" },
+    { title: "DOR Procedure Cost in India", link: "cardiology.html#dor" },
+    { title: "Cardiac Surgery India", link: "cardiology.html" },
+    { title: "Heart Valve Surgery", link: "cardiology.html" },
+    { title: "Cardiac Catheterization", link: "cardiology.html" },
+    { title: "Pacemaker Implantation", link: "cardiology.html" },
+    
+    // Orthopedics procedures
+    { title: "Orthopedics - Bone and Joint Treatments", link: "Orthopedics.html" },
+    { title: "Knee Replacement Surgery India", link: "Orthopedics.html#knee-replacement" },
+    { title: "Hip Replacement Surgery Cost", link: "Orthopedics.html#hip-replacement" },
+    { title: "Spine Surgery India", link: "Orthopedics.html#spine-surgery" },
+    { title: "Arthroscopy Surgery", link: "Orthopedics.html#arthroscopy" },
+    { title: "Sports Injury Treatment", link: "Orthopedics.html#sports-injury" },
+    { title: "Joint Replacement India", link: "Orthopedics.html" },
+    
+    // Oncology procedures
+    { title: "Oncology - Cancer Treatments", link: "Oncology.html" },
+    { title: "Chemotherapy Treatment India", link: "Oncology.html#chemotherapy" },
+    { title: "Radiation Therapy Cost", link: "Oncology.html#radiation" },
+    { title: "Immunotherapy for Cancer", link: "Oncology.html#immunotherapy" },
+    { title: "Cancer Surgery India", link: "Oncology.html#surgery" },
+    { title: "Bone Marrow Transplant", link: "Oncology.html#bone-marrow" },
+    
+    // Organ Transplant procedures
+    { title: "Organ Transplant - Life Saving Procedures", link: "Organ-Transplant.html" },
+    { title: "Kidney Transplant Cost in India", link: "Organ-Transplant.html#kidney" },
+    { title: "Liver Transplant Surgery India", link: "Organ-Transplant.html#liver" },
+    { title: "Heart Transplant Procedure", link: "Organ-Transplant.html#heart" },
+    { title: "Bone Marrow Transplant", link: "Organ-Transplant.html#bone-marrow" },
+    
+    // Cosmetic Surgery procedures
+    { title: "Cosmetic Surgery - Aesthetic Procedures", link: "Cosmetic-Surgery.html" },
+    { title: "Rhinoplasty Surgery India", link: "Cosmetic-Surgery.html#rhinoplasty" },
+    { title: "Liposuction Cost in India", link: "Cosmetic-Surgery.html#liposuction" },
+    { title: "Hair Transplant Surgery", link: "Cosmetic-Surgery.html#hair-transplant" },
+    { title: "Breast Augmentation", link: "Cosmetic-Surgery.html#breast-augmentation" },
+    { title: "Facelift Surgery", link: "Cosmetic-Surgery.html#facelift" },
+    
+    // IVF Treatment procedures
+    { title: "IVF Treatment - Fertility Solutions", link: "IVF-Treatment.html" },
+    { title: "In Vitro Fertilization Cost India", link: "IVF-Treatment.html#ivf" },
+    { title: "ICSI Treatment", link: "IVF-Treatment.html#icsi" },
+    { title: "IUI Procedure", link: "IVF-Treatment.html#iui" },
+    { title: "Fertility Treatments India", link: "IVF-Treatment.html" },
+    
+    // Neurology procedures
+    { title: "Neurology - Brain and Nerve Treatments", link: "Neurology.html" },
+    { title: "Deep Brain Stimulation for Parkinson's - Max Hospital Delhi", link: "Neurology.html#dbs" },
+    { title: "Brain Surgery India", link: "Neurology.html#brain-surgery" },
+    { title: "Spine Treatment", link: "Neurology.html#spine-treatment" },
+    { title: "Epilepsy Treatment", link: "Neurology.html#epilepsy" },
+    
+    // Ophthalmology procedures
+    { title: "Ophthalmology - Eye Treatments", link: "Ophthalmology.html" },
+    { title: "LASIK Eye Surgery India", link: "Ophthalmology.html#lasik" },
+    { title: "Cataract Surgery Cost", link: "Ophthalmology.html#cataract" },
+    { title: "Retina Surgery", link: "Ophthalmology.html#retina" },
+    
+    // About Us page
+    { title: "About Us - Aspiring Medinovate", link: "about-us.html" },
+    { title: "Our Story - Medical Tourism Company", link: "about-us.html#story" },
+    { title: "Mission and Vision", link: "about-us.html#mission" },
+    { title: "Our Team", link: "about-us.html#team" },
+    { title: "Why Choose Us", link: "about-us.html#why-choose" },
+    
+    // Contact page
+    { title: "Contact Us - Get Free Quote", link: "contact.html" },
+    { title: "Get Free Consultation", link: "contact.html" },
+    { title: "Request Appointment", link: "contact.html" },
+    { title: "Medical Second Opinion", link: "contact.html#second-opinion" },
+    
+    // Services
+    { title: "Medical Visa Assistance", link: "index.html#visa" },
+    { title: "Travel Arrangements", link: "index.html#travel" },
+    { title: "Accommodation Services", link: "index.html#accommodation" },
+    { title: "Language Interpretation", link: "index.html#language" },
+    { title: "Post-Treatment Care", link: "index.html#post-care" },
+    { title: "Air Ambulance Services", link: "index.html#air-ambulance" },
+    
+    // Destinations
+    { title: "Medical Tourism Delhi", link: "index.html#delhi" },
+    { title: "Medical Tourism Mumbai", link: "index.html#mumbai" },
+    { title: "Medical Tourism Chennai", link: "index.html#chennai" },
+    
+    // Cost Information
+    { title: "Treatment Cost Comparison", link: "index.html#cost-comparison" },
+    { title: "Cardiac Care Package", link: "index.html#cardiac-package" },
+    { title: "Orthopedic Package", link: "index.html#orthopedic-package" },
+    { title: "IVF Treatment Package", link: "index.html#ivf-package" },
+    
+    // Testimonials
+    { title: "Patient Testimonials", link: "index.html#testimonials" },
+    { title: "Success Stories", link: "index.html#testimonials" },
+    
+    // Blog/News
+    { title: "Medical Tourism Insights", link: "index.html#blog" },
+    { title: "Healthcare News", link: "index.html#blog" }
+  ];
+
+  document.querySelectorAll('.globalSearch').forEach(searchInput => {
+  const resultBox = searchInput.parentElement.querySelector('.searchResults');
+
+  searchInput.addEventListener('input', function () {
+    const query = this.value.trim().toLowerCase();
+    resultBox.innerHTML = "";
+
+    if (!query) {
+      resultBox.style.display = "none";
+      return;
+    }
+
+    const filtered = searchData.filter(item =>
+      item.title.toLowerCase().includes(query)
+    );
+
+    if (filtered.length > 0) {
+      filtered.forEach(item => {
+        const link = document.createElement("a");
+        link.href = item.link;
+        link.className = "list-group-item list-group-item-action";
+        link.innerHTML = highlightMatch(item.title, query);
+        resultBox.appendChild(link);
+      });
+    } else {
+      const noResult = document.createElement("div");
+      noResult.className = "list-group-item text-muted";
+      noResult.textContent = "No results found";
+      resultBox.appendChild(noResult);
+    }
+
+    resultBox.style.display = "block";
+  });
+
+  // Highlight matching text
+  function highlightMatch(text, query) {
+    const regex = new RegExp(`(${query})`, "gi");
+    return text.replace(regex, "<mark>$1</mark>");
+  }
+
+  // Close dropdown on outside click
+  document.addEventListener('click', (e) => {
+    if (!searchInput.parentElement.contains(e.target)) {
+      resultBox.style.display = 'none';
+    }
+  });
+});
+</script>
+
+
+
+                <!-- Auth Modal -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="close-auth" id="closeAuth"><i class="fas fa-times"></i></div>
+            
+            <!-- Login Card -->
+            <div class="auth-card form-main" id="loginCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to login</p>
+                    </div>
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Mobile number</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                            <input type="password" class="form-control-modern" id="loginPassword" autocomplete="off" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberLogin">
+                                <label class="form-check-label small" for="rememberLogin">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">Login</button>
+                        <div class="security-text">
+                            <i class="fas fa-shield-alt me-1"></i> Your data is 100% secure & encrypted
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Card -->
+            <div class="auth-card form-tiny" id="registerCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us for better healthcare journey</p>
+                    </div>
+                    <form id="registerForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone no.</label>
+                            <input type="tel" class="form-control-modern" autocomplete="off" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="registerPassword" placeholder="Min 8 chars, upper, number & symbol" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-target="registerPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="strength-wrapper" id="strengthWrapper" style="display:none;">
+                                <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="promoRegister">
+                            <label class="form-check-label small" for="promoRegister">Receive relevant offers and promotional communication from Aspiringmedinovate</label>
+                        </div>
+                        <p class="small text-muted mb-3 text-center" style="font-size: 0.8rem;">By signing up, I agree to <a href="terms.html" style="color: #0d6efd; text-decoration: underline;">terms</a>.</p>
+                        <button type="submit" class="btn-auth">Register</button>
+                        <div class="security-text">
+                            <i class="fas fa-lock me-1"></i> SECURE 256-bit SSL connection
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

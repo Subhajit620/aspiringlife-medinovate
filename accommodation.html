@@ -1,0 +1,887 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Comfortable and affordable patient-friendly hotel accommodations in Kolkata and Bangalore. Stay at Aspiring Inn near top hospitals in Kolkata with professional medical attendant support.">
+    <meta name="theme-color" content="#0d9488">
+    <title>Accommodation Facilities - Aspiring Medinovate Healthcare</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/accommodation.css">
+    
+    <!-- Google Translate Script -->
+    <script src="js/translate.js"></script>
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar bg-gradient-teal text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex gap-4 flex-wrap">
+                        <a href="tel:+919051773700" class="text-white text-decoration-none hover-scale">
+                            <i class="fas fa-phone-alt me-1"></i> +91 90517 73700
+                        </a>
+                        <a href="mailto:aspiring.designing@gmail.com"
+                            class="text-white text-decoration-none hover-scale d-none d-md-inline">
+                            <i class="fas fa-envelope me-1"></i> aspiring.designing@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                                                            <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium login-trigger">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium register-trigger">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                        <a href="#" class="btn btn-sm rounded-pill px-3 py-1 fw-bold hover-scale lang-toggle-btn" style="background-color: var(--accent, #f59e0b); color: white; border: none;">
+                            à¦¬à¦¾à¦‚à¦²à¦¾
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container">
+                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+                </div>
+                <div class="brand-text">
+                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
+                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="doctors.html">Doctors on board</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            Procedures
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="cardiology.html"><i
+                                        class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
+                            <li><a class="dropdown-item" href="Orthopedics.html"><i
+                                        class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
+                            <li><a class="dropdown-item" href="Oncology.html"><i
+                                        class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
+                            <li><a class="dropdown-item" href="Organ-Transplant.html"><i
+                                        class="fas fa-lungs text-success me-2"></i>Organ Transplant</a></li>
+                            <li><a class="dropdown-item" href="Cosmetic-Surgery.html"><i
+                                        class="fas fa-cut text-info me-2"></i>Cosmetic Surgery</a></li>
+                            <li><a class="dropdown-item" href="IVF-Treatment.html"><i
+                                        class="fas fa-baby text-pink me-2"></i>IVF Treatment</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item fw-semibold text-primary" href="procedures.html">View All
+                                    Procedures <i class="fas fa-arrow-right ms-2"></i></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern active" href="accommodation.html">Accommodation Facilities</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Amenities
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="tourist.html"><i class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-users text-success me-2"></i>Team Members</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="about-us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section -->
+    <section class="accommodation-hero">
+        <div class="container text-center text-lg-start position-relative" style="z-index: 5;">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="hero-badge mb-3">
+                        <i class="fas fa-hotel me-2"></i>Safe, Sanitized & Stress-Free Stays
+                    </div>
+                    <h1 class="display-4 fw-bold mb-4 text-white">
+                        Comfortable Stays for <span class="text-gradient-teal" style="background: linear-gradient(135deg, #fef08a, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Patients & Attendants</span>
+                    </h1>
+                    <p class="lead hero-subtitle mb-4">
+                        We offer handpicked, premium, yet pocket-friendly hotel options near major hospitals in Kolkata (Nayabad/Mukundapur) and Bangalore (Kadugodi/Whitefield). Enjoy personalized care, custom dietary menus, and seamless hospital transfers.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start flex-wrap mt-2">
+                        <a href="#featured-inn" class="btn btn-light rounded-pill px-4 py-3 fw-bold shadow-sm">
+                            <i class="fas fa-star text-warning me-2"></i>Explore Aspiring Inn
+                        </a>
+                        <a href="#booking-form-sec" class="btn btn-outline-light rounded-pill px-4 py-3 fw-medium">
+                            <i class="fas fa-calendar-alt me-2"></i>Request Booking Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </section>
+
+    <!-- Search/Filter Bar Container Overlap -->
+    <div class="container search-container-wrap">
+        <div class="search-box-elegant" data-aos="zoom-in" data-aos-delay="100">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-0 text-primary"><i class="fas fa-search"></i></span>
+                        <input type="text" id="hotelSearchInput" class="form-control border-0 bg-transparent fs-5" placeholder="Search hotels by name or location (e.g. Kadugodi)...">
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end ms-auto">
+                    <span class="text-muted small fw-medium d-block d-md-inline mb-2 mb-md-0"><i class="fas fa-info-circle me-1"></i> Showing accommodations in Bangalore</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <section class="py-5 bg-light" id="accommodations-list">
+        <div class="container py-4">
+            
+            <!-- Section Title -->
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-map-marker-alt me-2"></i>Kolkata & Bangalore Hotels
+                </span>
+                <h2 class="display-5 fw-bold text-dark">Our Recommended Hotels</h2>
+                <p class="lead text-muted max-width-600 mx-auto">Explore handpicked spaces near top multispecialty medical centers in Kolkata and Bangalore, curated to support long-term patient healing.</p>
+            </div>
+
+            <!-- Dynamic Category Filters -->
+            <div class="filter-tabs" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all">All Stays</button>
+                <button class="filter-btn" data-filter="featured">Featured Partners</button>
+                <button class="filter-btn" data-filter="luxury">Luxury 5-Star</button>
+                <button class="filter-btn" data-filter="midrange">Comfort Mid-Range</button>
+                <button class="filter-btn" data-filter="budget">Budget-Friendly</button>
+            </div>
+
+            <div class="row g-4">
+                
+                <!-- Left Side: Hotel Listings Grid (8 Columns) -->
+                <div class="col-lg-8">
+                    
+                    <!-- 1. FEATURED PARTNER SPOTLIGHT CARD: ASPIRING INN -->
+                    <div class="hotel-item-wrapper filter-item featured" data-name="aspiring inn" data-aos="fade-up">
+                        <div class="aspiring-inn-banner position-relative p-4 mb-4" id="featured-inn">
+                            <span class="featured-label"><i class="fas fa-crown me-1"></i> Highly Recommended Stay</span>
+                            <span class="price-indicator-badge"><i class="fas fa-tag me-1"></i> Best Rate Guaranteed</span>
+                            
+                            <div class="row g-4 align-items-center">
+                                <div class="col-md-5">
+                                     <div class="gallery-wrapper rounded-4 shadow-sm">
+                                         <img src="image/aspiring-inn-room.jpg" alt="Aspiring Inn Kolkata Deluxe Room" class="gallery-img">
+                                     </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="d-flex align-items-center gap-2 mb-2">
+                                        <h3 class="fw-bold mb-0 text-dark">Aspiring Inn</h3>
+                                        <div class="hotel-star-rating">
+                                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                                        </div>
+                                    </div>
+                                    <p class="text-primary small fw-semibold mb-2"><i class="fas fa-map-marked-alt me-1"></i> 939, Nayabad Main Road, Kolkata, West Bengal 700099</p>
+                                    <p class="text-muted small mb-2">
+                                        A premium hospitality hub in Kolkata designed specifically for medical travelers, corporate executives, and patient attendants. Offering luxury AC Deluxe Rooms, Executive Suites, and Presidential Suites with smart TVs, elegant decors, 24/7 room service, dynamic event hosting, valet parking, power backup, and modern elevator access.
+                                    </p>
+                                    
+                                    <!-- Proximity Indicators for Kolkata Hospitals -->
+                                    <div class="distance-list mb-3">
+                                        <div class="distance-item">
+                                            <span class="hosp-name"><i class="fas fa-hospital text-danger me-1"></i> AMRI Hospital Mukundapur / RN Tagore Hospital</span>
+                                            <span class="dist">0.8 km (3 min drive)</span>
+                                        </div>
+                                        <div class="distance-item">
+                                            <span class="hosp-name"><i class="fas fa-hospital text-danger me-1"></i> Peerless Hospital Kolkata</span>
+                                            <span class="dist">1.2 km (4 min drive)</span>
+                                        </div>
+                                        <div class="distance-item">
+                                            <span class="hosp-name"><i class="fas fa-hospital text-danger me-1"></i> Ruby General & Fortis Hospital</span>
+                                            <span class="dist">3.5 km (8 min drive)</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <span class="hotel-amenity-tag">AC Rooms & Suites</span>
+                                        <span class="hotel-amenity-tag">Multi-Cuisine Dining</span>
+                                        <span class="hotel-amenity-tag">24/7 Room Service & Front Desk</span>
+                                        <span class="hotel-amenity-tag">Free high-speed WiFi</span>
+                                        <span class="hotel-amenity-tag">Valet Parking</span>
+                                        <span class="hotel-amenity-tag">Event Hosting</span>
+                                    </div>
+
+                                    <div class="d-flex gap-2 flex-wrap">
+                                        <a href="https://www.aspiringinn.com/" target="_blank" class="btn btn-teal rounded-pill px-4 py-2 fw-bold text-white shadow-sm">
+                                            <i class="fas fa-external-link-alt me-1"></i> Visit Website
+                                        </a>
+                                        <a href="javascript:void(0)" onclick="prefillBooking('Aspiring Inn')" class="btn btn-outline-teal rounded-pill px-4 py-2 fw-medium text-decoration-none">
+                                            Book This Stay
+                                        </a>
+                                        <a href="tel:+919051848979" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2 fw-medium d-flex align-items-center gap-1">
+                                            <i class="fas fa-phone-alt text-primary"></i> +91 90518 48979
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OTHER HOTELS IN KADUGODI / WHITEFIELD BENGALURU -->
+                    <div class="row g-4" id="hotels-grid">
+                        
+                        <!-- Hotel 2: Marriott Hotel Whitefield -->
+                        <div class="col-md-6 hotel-item-wrapper filter-item luxury" data-name="marriott hotel whitefield">
+                            <div class="hotel-card">
+                                <div class="hotel-img-container">
+                                    <span class="hotel-badge-category bg-gradient-teal">Luxury 5-Star</span>
+                                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=compress&cs=tinysrgb&w=600" alt="Marriott Hotel Whitefield" class="hotel-img">
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="fw-bold mb-0">The Marriott Hotel</h5>
+                                        <div class="hotel-star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt text-danger me-1"></i> Whitefield/Kadugodi, Bangalore</p>
+                                    <p class="text-muted small flex-grow-1">
+                                        A luxurious 5-star oasis offering spacious suites, wellness therapies, multi-cuisine dining, and unmatched comfort. Ideal for premium recovery stays.
+                                    </p>
+                                    <div class="mb-3">
+                                        <span class="hotel-amenity-tag">5-Star Spa</span>
+                                        <span class="hotel-amenity-tag">24/7 Room Service</span>
+                                        <span class="hotel-amenity-tag">Doctor On Call</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                        <span class="text-muted small"><i class="fas fa-hospital text-danger me-1"></i> 3.0 km to Vydehi</span>
+                                        <a href="javascript:void(0)" onclick="prefillBooking('Marriott Hotel Whitefield')" class="btn btn-sm btn-outline-teal rounded-pill px-3 text-decoration-none">Book Stay</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel 3: Vivanta Bangalore Whitefield -->
+                        <div class="col-md-6 hotel-item-wrapper filter-item luxury" data-name="vivanta bengaluru whitefield">
+                            <div class="hotel-card">
+                                <div class="hotel-img-container">
+                                    <span class="hotel-badge-category bg-gradient-teal">Premium Luxury</span>
+                                    <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=compress&cs=tinysrgb&w=600" alt="Vivanta Bangalore Whitefield" class="hotel-img">
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="fw-bold mb-0">Vivanta Bengaluru</h5>
+                                        <div class="hotel-star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                    </div>
+                                    <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt text-danger me-1"></i> ITPL Main Road, Bangalore</p>
+                                    <p class="text-muted small flex-grow-1">
+                                        A chic, contemporary high-end luxury hotel from the Taj Group. Features beautiful aesthetic designs, high levels of sanitation, and proximity to shopping centers.
+                                    </p>
+                                    <div class="mb-3">
+                                        <span class="hotel-amenity-tag">Gym & Pool</span>
+                                        <span class="hotel-amenity-tag">Airport Transfer</span>
+                                        <span class="hotel-amenity-tag">Sterile Rooms</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                        <span class="text-muted small"><i class="fas fa-hospital text-danger me-1"></i> 2.8 km to Vydehi</span>
+                                        <a href="javascript:void(0)" onclick="prefillBooking('Vivanta Bangalore')" class="btn btn-sm btn-outline-teal rounded-pill px-3 text-decoration-none">Book Stay</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel 4: Lemon Tree Hotel Whitefield -->
+                        <div class="col-md-6 hotel-item-wrapper filter-item midrange" data-name="lemon tree hotel whitefield">
+                            <div class="hotel-card">
+                                <div class="hotel-img-container">
+                                    <span class="hotel-badge-category bg-warning text-dark">Mid-Range Cozy</span>
+                                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=compress&cs=tinysrgb&w=600" alt="Lemon Tree Hotel Whitefield" class="hotel-img">
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="fw-bold mb-0">Lemon Tree Hotel</h5>
+                                        <div class="hotel-star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div>
+                                    </div>
+                                    <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt text-danger me-1"></i> Whitefield Road, Bangalore</p>
+                                    <p class="text-muted small flex-grow-1">
+                                        Bright, cheerful, and secure. Lemon Tree is highly popular with budget-minded medical travelers who expect premium comfort, customized meals, and neat rooms.
+                                    </p>
+                                    <div class="mb-3">
+                                        <span class="hotel-amenity-tag">Friendly Staff</span>
+                                        <span class="hotel-amenity-tag">Wheelchair Access</span>
+                                        <span class="hotel-amenity-tag">Cafeteria</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                        <span class="text-muted small"><i class="fas fa-hospital text-danger me-1"></i> 3.2 km to Manipal</span>
+                                        <a href="javascript:void(0)" onclick="prefillBooking('Lemon Tree Hotel')" class="btn btn-sm btn-outline-teal rounded-pill px-3 text-decoration-none">Book Stay</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hotel 5: Ginger Bangalore Whitefield -->
+                        <div class="col-md-6 hotel-item-wrapper filter-item budget" data-name="ginger bangalore whitefield">
+                            <div class="hotel-card">
+                                <div class="hotel-img-container">
+                                    <span class="hotel-badge-category bg-info text-dark">Budget Friendly</span>
+                                    <img src="https://images.unsplash.com/photo-1517840901100-8179e982acb7?auto=compress&cs=tinysrgb&w=600" alt="Ginger Bangalore Whitefield" class="hotel-img">
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <h5 class="fw-bold mb-0">Ginger Bangalore</h5>
+                                        <div class="hotel-star-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></div>
+                                    </div>
+                                    <p class="text-muted small mb-3"><i class="fas fa-map-marker-alt text-danger me-1"></i> Kadugodi, Bangalore</p>
+                                    <p class="text-muted small flex-grow-1">
+                                        An award-winning budget hotel providing clean, smart, highly cost-effective living spaces near major transport loops. Excellent for companion-stays.
+                                    </p>
+                                    <div class="mb-3">
+                                        <span class="hotel-amenity-tag">Super Clean</span>
+                                        <span class="hotel-amenity-tag">Free Gym</span>
+                                        <span class="hotel-amenity-tag">Self-Service Laundry</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                        <span class="text-muted small"><i class="fas fa-hospital text-danger me-1"></i> 1.5 km to Vydehi</span>
+                                        <a href="javascript:void(0)" onclick="prefillBooking('Ginger Bangalore')" class="btn btn-sm btn-outline-teal rounded-pill px-3 text-decoration-none">Book Stay</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Side: Interactive Side Enquiry/Booking Form (4 Columns) -->
+                <div class="col-lg-4" id="booking-form-sec">
+                    <div class="enquiry-sticky-card position-sticky" style="top: 110px;" data-aos="fade-left">
+                        <h4 class="fw-bold text-white mb-3"><i class="fas fa-paper-plane text-warning me-2"></i> Stay Enquiry Support</h4>
+                        <p class="small text-white-50 mb-4">Have special medical requirements? Tell us your stay expectations. Our medical travel team will assist you with bookings and transport.</p>
+                        
+                        <form id="stayEnquiryForm" onsubmit="handleFormSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-white">Full Name</label>
+                                <input type="text" id="guestName" class="form-control" placeholder="Enter guest/patient name" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-white">Mobile Number</label>
+                                <input type="tel" id="guestPhone" class="form-control" placeholder="With country code (e.g. +880)" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold text-white">Select Destination Hotel</label>
+                                <select id="selectedHotel" class="form-select" required>
+                                    <option value="" disabled selected>Choose hotel stay</option>
+                                    <option value="Aspiring Inn">Aspiring Inn - Kolkata (Highly Recommended)</option>
+                                    <option value="Marriott Hotel Whitefield">The Marriott Hotel Whitefield</option>
+                                    <option value="Vivanta Bangalore">Vivanta Bengaluru Whitefield</option>
+                                    <option value="Lemon Tree Hotel">Lemon Tree Hotel Whitefield</option>
+                                    <option value="Ginger Bangalore">Ginger Bangalore Kadugodi</option>
+                                </select>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold text-white">Check-In</label>
+                                    <input type="date" id="checkInDate" class="form-control" required>
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small fw-semibold text-white">Check-Out</label>
+                                    <input type="date" id="checkOutDate" class="form-control" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small fw-semibold text-white">Special Needs / Hospital Target</label>
+                                <textarea id="specialNeeds" class="form-control" rows="3" placeholder="e.g., Near Vydehi, wheelchair access, low-sodium dietary meals..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-book-premium w-100 py-3 d-flex align-items-center justify-content-center gap-2">
+                                <i class="fas fa-check-circle"></i> Send Stay Request
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Attendant Facilities checklist (SEO Friendly explanation) -->
+    <section class="py-5 bg-white border-top">
+        <div class="container py-4">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                    <i class="fas fa-hand-holding-heart me-2"></i> Attendant Care Systems
+                </span>
+                <h2 class="display-5 fw-bold text-dark">Accommodations Built For Patient Healing</h2>
+                <p class="lead text-muted max-width-600 mx-auto">Staying abroad for medical treatment requires comfort, sanitation, and tailored companion facilities.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="amenity-card-round">
+                        <div class="amenity-round-icon">
+                            <i class="fas fa-wheelchair"></i>
+                        </div>
+                        <h5 class="fw-bold">100% Accessible Stays</h5>
+                        <p class="small text-muted mb-0">Ramps, automated sliding doors, elevator controls, and customized roll-in showers for post-surgical recovery.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="amenity-card-round">
+                        <div class="amenity-round-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <h5 class="fw-bold">Custom/Halal Meals</h5>
+                        <p class="small text-muted mb-0">Specially customized, hygienic dietary meal menus prepared for international patient cuisines and dietary needs.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="amenity-card-round">
+                        <div class="amenity-round-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h5 class="fw-bold">Multilingual Staff</h5>
+                        <p class="small text-muted mb-0">Coordinators and hotel attendants fluent in multiple languages to translate and bridge care conversations.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="amenity-card-round">
+                        <div class="amenity-round-icon">
+                            <i class="fas fa-shuttle-van"></i>
+                        </div>
+                        <h5 class="fw-bold">Free Hospital Shuttles</h5>
+                        <p class="small text-muted mb-0">Complimentary local pick-ups and daily loops to help attendants and patients reach medical targets hassle-free.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Great for SEO and SEO optimization) -->
+    <section class="py-5 bg-light border-top">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+                    <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3">
+                        <i class="fas fa-question-circle me-1"></i> Accommodation FAQ
+                    </span>
+                    <h2 class="display-5 fw-bold text-dark mb-4">Common Stay Queries for Patients</h2>
+                    <p class="text-muted mb-4">Everything you need to know about setting up and executing stay booking near Bangalore's top medical complexes. Our coordinators are always on hand to assist with custom queries.</p>
+                    <a href="contact.html" class="btn btn-teal rounded-pill px-4 py-2 text-white shadow-sm">
+                        <i class="fas fa-phone-alt me-1"></i> Speak to Coordinator
+                    </a>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        <div class="accordion-item mb-3 rounded-4 overflow-hidden border">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1">
+                                    Can I book serviced apartments with kitchen facilities?
+                                </button>
+                            </h2>
+                            <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Yes! Our featured stay **Aspiring Inn** provides direct in-room dining and on-site multi-cuisine restaurant services offering tailored meal options that meet the dietary needs of recovering patients.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 rounded-4 overflow-hidden border">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2">
+                                    How far are these hotels from Kadugodi railway and metro stations?
+                                </button>
+                            </h2>
+                            <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Most Kadugodi hotels listed are within 1 to 2.5 km of the **Kadugodi Whitefield Metro Station** (Purple Line), providing clean and highly convenient high-speed transit loops to central Bangalore.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item mb-3 rounded-4 overflow-hidden border">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold fs-6" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3">
+                                    Does Aspiring Medinovate offer free airport pickups for attendants?
+                                </button>
+                            </h2>
+                            <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted small">
+                                    Yes, we arrange comfortable medical-attendant airport/railway reception and transport directly to your selected Kadugodi hotel as a core service of our premium care bundles.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+                            <div>
+                                <h5 class="mb-0 text-white">Aspiring Medinovate</h5>
+                                <small class="text-muted">Healthcare Pvt Ltd</small>
+                            </div>
+                        </div>
+                        <p class="text-white mb-4">Your trusted partner for world-class medical treatments in India with comprehensive support and affordable pricing.</p>
+                        <div class="social-links d-flex gap-2">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="about-us.html"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                        <li><a href="hospital.html"><i class="fas fa-chevron-right me-2"></i>Hospitals</a></li>
+                        <li><a href="doctors.html"><i class="fas fa-chevron-right me-2"></i>Doctors</a></li>
+                        <li><a href="procedures.html"><i class="fas fa-chevron-right me-2"></i>Procedures</a></li>
+                        <li><a href="accommodation.html"><i class="fas fa-chevron-right me-2"></i>Accommodation</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Popular Treatments</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="cardiology.html"><i class="fas fa-chevron-right me-2"></i>Cardiology</a></li>
+                        <li><a href="orthopedics.html"><i class="fas fa-chevron-right me-2"></i>Orthopedics</a></li>
+                        <li><a href="oncology.html"><i class="fas fa-chevron-right me-2"></i>Oncology</a></li>
+                        <li><a href="organ-transplant.html"><i class="fas fa-chevron-right me-2"></i>Organ Transplant</a></li>
+                        <li><a href="Cosmetic-Surgery.html"><i class="fas fa-chevron-right me-2"></i>Cosmetic Surgery</a></li>
+                        <li><a href="IVF-Treatment.html"><i class="fas fa-chevron-right me-2"></i>IVF Treatment</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="footer-contact list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <a href="tel:+919051773700">+91 90517 73700</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope text-primary me-2"></i>
+                            <a href="mailto:aspiring.designing@gmail.com">aspiring.designing@gmail.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-globe text-primary me-2"></i>
+                            <span>www.aspiringmedinovate.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-white small">&copy; <span id="currentYear"></span> Aspiring Medinovate Healthcare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white small">Made with <i class="fas fa-heart text-danger pulse"></i> for Better Healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919051773700" class="whatsapp-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1000">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-pulse"></span>
+    </a>
+
+    <!-- Call Float Button -->
+    <a href="tel:+919051773700" class="call-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1200">
+        <i class="fas fa-phone-alt"></i>
+        <span class="call-pulse"></span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top-modern" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Interactive Script (Filtering & Forms) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set current year dynamically
+            const yearSpan = document.getElementById('currentYear');
+            if (yearSpan) yearSpan.textContent = new Date().getFullYear();
+
+            // Initialize AOS Scroll Animation
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+
+            // Back to Top functionality
+            const btt = document.getElementById('backToTop');
+            if (btt) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 300) {
+                        btt.classList.add('active');
+                    } else {
+                        btt.classList.remove('active');
+                    }
+                });
+                btt.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Real-time Hotel Search Logic (supports hotel name, location, state, near-by hospitals, and amenities)
+            const searchInput = document.getElementById('hotelSearchInput');
+            const hotelItems = document.querySelectorAll('.hotel-item-wrapper');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const query = e.target.value.toLowerCase().trim();
+                    hotelItems.forEach(item => {
+                        const name = item.getAttribute('data-name') ? item.getAttribute('data-name').toLowerCase() : '';
+                        const text = item.textContent.toLowerCase();
+                        
+                        if (name.includes(query) || text.includes(query)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            // Interactive Category Tabs Filter
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.getAttribute('data-filter');
+                    
+                    hotelItems.forEach(item => {
+                        item.classList.add('fade-out');
+                        
+                        setTimeout(() => {
+                            if (category === 'all' || item.classList.contains(category)) {
+                                item.style.display = 'block';
+                                item.classList.remove('fade-out');
+                                item.classList.add('fade-in');
+                            } else {
+                                item.style.display = 'none';
+                                item.classList.remove('fade-in');
+                            }
+                        }, 300);
+                    });
+                });
+            });
+        });
+
+        // Prefill Booking Selected Hotel Helper
+        function prefillBooking(hotelName) {
+            const selectEl = document.getElementById('selectedHotel');
+            if (selectEl) {
+                selectEl.value = hotelName;
+                // Scroll smoothly to form section
+                const formSec = document.getElementById('booking-form-sec');
+                if (formSec) {
+                    formSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    // Visual micro-glowing feedback
+                    const card = formSec.querySelector('.enquiry-sticky-card');
+                    if (card) {
+                        card.style.border = '2px solid var(--accent)';
+                        setTimeout(() => {
+                            card.style.border = '1px solid rgba(255, 255, 255, 0.05)';
+                        }, 1200);
+                    }
+                }
+            }
+        }
+
+        // Enquiry Form Success Alert
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const guestName = document.getElementById('guestName').value;
+            const hotelName = document.getElementById('selectedHotel').value;
+
+            alert(`Thank you, ${guestName}! Your stay interest request for "${hotelName}" has been received successfully. A dedicated medical tourism coordinator from Aspiring Medinovate will contact you in the next 15-30 minutes to finalize details.`);
+            
+            document.getElementById('stayEnquiryForm').reset();
+        }
+    </script>
+                <!-- Auth Modal -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="close-auth" id="closeAuth"><i class="fas fa-times"></i></div>
+            
+            <!-- Login Card -->
+            <div class="auth-card form-main" id="loginCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to login</p>
+                    </div>
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Mobile number</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                            <input type="password" class="form-control-modern" id="loginPassword" autocomplete="off" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberLogin">
+                                <label class="form-check-label small" for="rememberLogin">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">Login</button>
+                        <div class="security-text">
+                            <i class="fas fa-shield-alt me-1"></i> Your data is 100% secure & encrypted
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Card -->
+            <div class="auth-card form-tiny" id="registerCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us for better healthcare journey</p>
+                    </div>
+                    <form id="registerForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone no.</label>
+                            <input type="tel" class="form-control-modern" autocomplete="off" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="registerPassword" placeholder="Min 8 chars, upper, number & symbol" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-target="registerPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="strength-wrapper" id="strengthWrapper" style="display:none;">
+                                <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="promoRegister">
+                            <label class="form-check-label small" for="promoRegister">Receive relevant offers and promotional communication from Aspiringmedinovate</label>
+                        </div>
+                        <p class="small text-muted mb-3 text-center" style="font-size: 0.8rem;">By signing up, I agree to <a href="terms.html" style="color: #0d6efd; text-decoration: underline;">terms</a>.</p>
+                        <button type="submit" class="btn-auth">Register</button>
+                        <div class="security-text">
+                            <i class="fas fa-lock me-1"></i> SECURE 256-bit SSL connection
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

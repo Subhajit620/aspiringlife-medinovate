@@ -1,0 +1,663 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Partner hospitals and healthcare facilities at Aspiring Medinovate">
+    <title>Our Hospitals - Aspiring Medinovate Healthcare</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+     <!-- Select2 CSS for searchable dropdowns -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <!-- Google Translate Script (Placed in head to prevent flash of English) -->
+    <script src="js/translate.js"></script>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar bg-gradient-teal text-white py-2">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex gap-4 flex-wrap">
+                        <a href="tel:+919051773700" class="text-white text-decoration-none hover-scale">
+                            <i class="fas fa-phone-alt me-1"></i> +91 90517 73700
+                        </a>
+                        <a href="mailto:aspiring.designing@gmail.com" class="text-white text-decoration-none hover-scale d-none d-md-inline">
+                            <i class="fas fa-envelope me-1"></i> aspiring.designing@gmail.com
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                                                            <div class="d-flex justify-content-md-end align-items-center gap-2">
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium login-trigger">
+                            <i class="fas fa-sign-in-alt me-1"></i>Login
+                        </a>
+                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium register-trigger">
+                            <i class="fas fa-user-plus me-1"></i>Register
+                        </a>
+                        <a href="#" class="btn btn-sm rounded-pill px-3 py-1 fw-bold hover-scale lang-toggle-btn" style="background-color: var(--accent, #f59e0b); color: white; border: none;">
+                            à¦¬à¦¾à¦‚à¦²à¦¾
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container">
+                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+
+                </div>
+                <div class="brand-text">
+                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
+                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <!-- <a class="nav-link nav-link-modern active" href="hospital.html">Hospitals</a> -->
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="doctors.html">Doctors on board</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Procedures
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="cardiology.html"><i class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
+                            <li><a class="dropdown-item" href="Orthopedics.html"><i class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
+                            <li><a class="dropdown-item" href="Oncology.html"><i class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
+                            <li><a class="dropdown-item" href="Organ-Transplant.html"><i class="fas fa-lungs text-success me-2"></i>Organ Transplant</a></li>
+                            <li><a class="dropdown-item" href="Cosmetic-Surgery.html"><i class="fas fa-cut text-info me-2"></i>Cosmetic Surgery</a></li>
+                            <li><a class="dropdown-item" href="IVF-Treatment.html"><i class="fas fa-baby text-pink me-2"></i>IVF Treatment</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item fw-semibold text-primary" href="procedures.html">View All Procedures <i class="fas fa-arrow-right ms-2"></i></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="accommodation.html">Accommodation Facilities</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Amenities
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item" href="tourist.html"><i class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-users text-success me-2"></i>Team Members</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="about-us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hospitals Hero Section -->
+    <section class="hospitals-hero text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-3 fw-bold text-white mb-4" data-aos="fade-up">Our Partner Hospitals</h1>
+                    <p class="lead text-white mb-5" data-aos="fade-up" data-aos-delay="100">
+                        World-class healthcare facilities with international accreditations and cutting-edge technology
+                    </p>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <a href="#hospitals-list" class="btn btn-light btn-lg rounded-pill px-5 py-3 me-3">
+                            <i class="fas fa-hospital me-2"></i>Browse Hospitals
+                        </a>
+                        <a href="contact.html" class="btn btn-outline-light btn-lg rounded-pill px-5 py-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>Find Nearest Hospital
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Stats Section -->
+    <section class="hospital-stats py-5 bg-light">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <i class="fas fa-hospital-alt fa-3x text-primary mb-3"></i>
+                        <h3 class="fw-bold text-primary">50+</h3>
+                        <p class="text-muted">Partner Hospitals</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <i class="fas fa-certificate fa-3x text-success mb-3"></i>
+                        <h3 class="fw-bold text-success">35</h3>
+                        <p class="text-muted">JCI Accredited</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <i class="fas fa-map-marker-alt fa-3x text-warning mb-3"></i>
+                        <h3 class="fw-bold text-warning">15</h3>
+                        <p class="text-muted">Cities Across India</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <i class="fas fa-procedures fa-3x text-info mb-3"></i>
+                        <h3 class="fw-bold text-info">100+</h3>
+                        <p class="text-muted">Specialties Covered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospital Filter Section -->
+    <section class="hospital-filter-section bg-white py-4">
+        <div class="container">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-3">
+                    <label for="cityFilter" class="form-label fw-semibold">City</label>
+                    <select class="form-select" id="cityFilter">
+                        <option value="all">All Cities</option>
+                        <option value="delhi">Delhi NCR</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="kolkata">Kolkata</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="specialtyFilter" class="form-label fw-semibold">Specialty</label>
+                    <select class="form-select" id="specialtyFilter">
+                        <option value="all">All Specialties</option>
+                        <option value="cardiology">Cardiology</option>
+                        <option value="orthopedics">Orthopedics</option>
+                        <option value="oncology">Oncology</option>
+                        <option value="transplant">Organ Transplant</option>
+                        <option value="neuro">Neurosciences</option>
+                        <option value="ivf">IVF & Fertility</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="accreditationFilter" class="form-label fw-semibold">Accreditation</label>
+                    <select class="form-select" id="accreditationFilter">
+                        <option value="all">All Accreditations</option>
+                        <option value="jci">JCI Accredited</option>
+                        <option value="nabh">NABH Accredited</option>
+                        <option value="both">JCI & NABH</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold">&nbsp;</label>
+                    <button class="btn btn-gradient-teal w-100" id="resetFilters">
+                        <i class="fas fa-refresh me-2"></i>Reset Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospitals List Section -->
+    <section id="hospitals-list" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">Our Healthcare Partners</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Top-rated hospitals with world-class facilities</p>
+            </div>
+
+            <div class="row g-4" id="hospitalsContainer">
+                <!-- Hospital cards will be loaded here dynamically -->
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-5">
+                <button id="loadMoreHospitals" class="btn btn-gradient-teal btn-lg rounded-pill px-5 py-3">
+                    <i class="fas fa-refresh me-2"></i>Load More Hospitals
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accreditation Section -->
+    <section class="accreditation-section py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-award me-2"></i>Accreditations
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">International Quality Standards</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Our partner hospitals meet global healthcare standards</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="accreditation-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="accreditation-icon mb-4">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">JCI Accredited</h4>
+                            <p class="text-muted mb-4">Joint Commission International accreditation ensures hospitals meet international quality and patient safety standards.</p>
+                            <div class="features">
+                                <span class="badge bg-primary me-2 mb-2">Global Standards</span>
+                                <span class="badge bg-primary me-2 mb-2">Patient Safety</span>
+                                <span class="badge bg-primary me-2 mb-2">Quality Care</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="accreditation-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 text-center">
+                            <div class="accreditation-icon mb-4">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">NABH Accredited</h4>
+                            <p class="text-muted mb-4">National Accreditation Board for Hospitals & Healthcare Providers ensures compliance with Indian healthcare standards.</p>
+                            <div class="features">
+                                <span class="badge bg-success me-2 mb-2">National Standards</span>
+                                <span class="badge bg-success me-2 mb-2">Quality Assurance</span>
+                                <span class="badge bg-success me-2 mb-2">Patient Centric</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities-section py-5 bg-light-gradient">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-gradient-teal text-white px-3 py-2 rounded-pill mb-3" data-aos="fade-down">
+                    <i class="fas fa-cogs me-2"></i>Facilities
+                </span>
+                <h2 class="display-5 fw-bold mb-3" data-aos="fade-up">World-Class Medical Facilities</h2>
+                <p class="lead text-muted" data-aos="fade-up" data-aos-delay="100">Advanced technology and infrastructure for comprehensive care</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Robotic Surgery</h5>
+                            <p class="text-muted">Advanced robotic systems for precision surgeries with minimal invasion and faster recovery.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-magnet"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Advanced Imaging</h5>
+                            <p class="text-muted">3T MRI, CT Scan, PET-CT and digital X-ray systems for accurate diagnosis and treatment planning.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Cardiac ICU</h5>
+                            <p class="text-muted">State-of-the-art cardiac care units with advanced monitoring and life support systems.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-dna"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Genetic Lab</h5>
+                            <p class="text-muted">Advanced genetic testing and research facilities for personalized medicine approaches.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Transplant Units</h5>
+                            <p class="text-muted">Specialized transplant ICUs and operation theaters for complex organ transplantation procedures.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="facility-card card border-0 h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="facility-icon mb-4">
+                                <i class="fas fa-baby"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Fertility Center</h5>
+                            <p class="text-muted">Advanced IVF labs and fertility treatments with high success rates and comprehensive care.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section-modern py-5 position-relative overflow-hidden">
+        <div class="cta-overlay"></div>
+        <div class="container position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold text-white mb-3">Find the Right Hospital for Your Treatment</h2>
+                    <p class="lead text-white mb-4 mb-lg-0">Get personalized hospital recommendations based on your medical needs and preferences.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                    <a href="contact.html" class="btn btn-light btn-lg rounded-pill px-5 py-3 btn-cta-modern">
+                        <i class="fas fa-hospital me-2"></i>Find Hospital
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="cta-shapes">
+            <div class="cta-shape shape-1"></div>
+            <div class="cta-shape shape-2"></div>
+            <div class="cta-shape shape-3"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand mb-4">
+                        <div class="d-flex align-items-center mb-3">
+                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+
+                            <div>
+                                <h5 class="mb-0 text-white">Aspiring Medinovate</h5>
+                                <small class="text-muted">Healthcare Pvt Ltd</small>
+                            </div>
+                        </div>
+                        <p class="text-white mb-4">Your trusted partner for world-class medical treatments in India with comprehensive support and affordable pricing.</p>
+                        <div class="social-links d-flex gap-2">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html"><i class="fas fa-chevron-right me-2"></i>Home</a></li>
+                        <li><a href="about-us.html"><i class="fas fa-chevron-right me-2"></i>About Us</a></li>
+                        <li><a href="hospital.html"><i class="fas fa-chevron-right me-2"></i>Hospitals</a></li>
+                        <li><a href="doctors.html"><i class="fas fa-chevron-right me-2"></i>Doctors</a></li>
+                        <li><a href="procedures.html"><i class="fas fa-chevron-right me-2"></i>Procedures</a></li>
+                        <li><a href="accommodation.html"><i class="fas fa-chevron-right me-2"></i>Accommodation</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right me-2"></i>Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Popular Treatments</h6>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="cardiology.html"><i class="fas fa-chevron-right me-2"></i>Cardiology</a></li>
+                        <li><a href="Orthopedics.html"><i class="fas fa-chevron-right me-2"></i>Orthopedics</a></li>
+                        <li><a href="Oncology.html"><i class="fas fa-chevron-right me-2"></i>Oncology</a></li>
+                        <li><a href="Organ-Transplant.html"><i class="fas fa-chevron-right me-2"></i>Organ Transplant</a></li>
+                        <li><a href="Cosmetic-Surgery.html"><i class="fas fa-chevron-right me-2"></i>Cosmetic Surgery</a></li>
+                        <li><a href="IVF-Treatment.html"><i class="fas fa-chevron-right me-2"></i>IVF Treatment</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-white fw-bold mb-3">Contact Info</h6>
+                    <ul class="footer-contact list-unstyled">
+                        <li class="mb-3">
+                            <i class="fas fa-phone text-primary me-2"></i>
+                            <a href="tel:+919051773700">+91 90517 73700</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope text-primary me-2"></i>
+                            <a href="mailto:aspiring.designing@gmail.com">aspiring.designing@gmail.com</a>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-globe text-primary me-2"></i>
+                            <span>www.aspiringmedinovate.com</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock text-primary me-2"></i>
+                            <span>24/7 Support Available</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 border-secondary">
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="mb-0 text-white small">&copy; <span id="currentYear"></span> Aspiring Medinovate Healthcare. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white small">Made with <i class="fas fa-heart text-danger pulse"></i> for Better Healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hospital Detail Modal -->
+    <div class="modal fade hospital-detail-modal" id="hospitalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="hospitalModalLabel">Hospital Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div id="hospitalModalContent">
+                        <!-- Dynamic content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919051773700" class="whatsapp-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1000">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-pulse"></span>
+    </a>
+
+    <!-- Call Float Button -->
+    <a href="tel:+919051773700" class="call-float-modern" target="_blank" data-aos="zoom-in" data-aos-delay="1200">
+        <i class="fas fa-phone-alt"></i>
+        <span class="call-pulse"></span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top-modern" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Select2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  // Initialize AOS animations
+  AOS.init();
+
+  // Make dropdowns searchable
+  $('#cityFilter, #specialtyFilter, #accreditationFilter').select2({
+    placeholder: "Select option",
+    allowClear: true,
+    width: '100%'
+  });
+
+  // Function to filter cards
+  function filterHospitals() {
+    const city = $('#cityFilter').val();
+    const specialty = $('#specialtyFilter').val();
+    const accreditation = $('#accreditationFilter').val();
+
+    $('.hospital-card').hide().filter(function() {
+      const matchCity = (city === 'all' || city === null || $(this).data('city') === city);
+      const matchSpecialty = (specialty === 'all' || specialty === null || $(this).data('specialty') === specialty);
+      const matchAccreditation = (accreditation === 'all' || accreditation === null || $(this).data('accreditation') === accreditation);
+      return matchCity && matchSpecialty && matchAccreditation;
+    }).fadeIn(400);
+  }
+
+  // Trigger filtering on change
+  $('#cityFilter, #specialtyFilter, #accreditationFilter').on('change', filterHospitals);
+
+  // Reset Filters button
+  $('#resetFilters').click(function() {
+    $('#cityFilter, #specialtyFilter, #accreditationFilter').val('all').trigger('change');
+    $('.hospital-card').fadeIn(300);
+  });
+});
+</script>
+<script src="js/hospitals-script.js"></script>
+                <!-- Auth Modal -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="close-auth" id="closeAuth"><i class="fas fa-times"></i></div>
+            
+            <!-- Login Card -->
+            <div class="auth-card form-main" id="loginCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to login</p>
+                    </div>
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Mobile number</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                            <input type="password" class="form-control-modern" id="loginPassword" autocomplete="off" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" data-target="loginPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                        </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberLogin">
+                                <label class="form-check-label small" for="rememberLogin">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn-auth">Login</button>
+                        <div class="security-text">
+                            <i class="fas fa-shield-alt me-1"></i> Your data is 100% secure & encrypted
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Register Card -->
+            <div class="auth-card form-tiny" id="registerCard">
+                <div class="form-content">
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p>Join us for better healthcare journey</p>
+                    </div>
+                    <form id="registerForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone no.</label>
+                            <input type="tel" class="form-control-modern" autocomplete="off" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="registerPassword" placeholder="Min 8 chars, upper, number & symbol" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-target="registerPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="strength-wrapper" id="strengthWrapper" style="display:none;">
+                                <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="promoRegister">
+                            <label class="form-check-label small" for="promoRegister">Receive relevant offers and promotional communication from Aspiringmedinovate</label>
+                        </div>
+                        <p class="small text-muted mb-3 text-center" style="font-size: 0.8rem;">By signing up, I agree to <a href="terms.html" style="color: #0d6efd; text-decoration: underline;">terms</a>.</p>
+                        <button type="submit" class="btn-auth">Register</button>
+                        <div class="security-text">
+                            <i class="fas fa-lock me-1"></i> SECURE 256-bit SSL connection
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
