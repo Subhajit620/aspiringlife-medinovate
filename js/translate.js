@@ -253,6 +253,29 @@ const TRANSLATION_MAP = {
     'gastroenterology': 'গ্যাস্ট্রোএন্টারোলজি',
     'orthopedic spine surgeon': 'অর্থোপেডিক স্পাইন সার্জন',
     'orthopedic surgery': 'অর্থোপেডিক সার্জারি',
+    'fortis hospital, cunningham road': 'ফোর্টিস হাসপাতাল, কানিংহাম রোড',
+    'cardio thoracic vascular surgery': 'কার্ডিও থোরাসিক ভাস্কুলার সার্জারি',
+    'urology/andrology / robotics': 'ইউরোলজি/অ্যান্ড্রোলজি/রোবোটিক্স',
+    'nephrology': 'মেডিডেল অনকোলজি',
+    'medical oncology': 'মেডিকেল অনকোলজি',
+    'surgical oncology': 'সার্জিক্যাল অনকোলজি',
+    'gynaecology / uro - gynaecology / gyn- oncology / robotics': 'গাইনোকোলজি / ইউরো-গাইনোকোলজি / গাইন-অনকোলজি / রোবোটিক্স',
+    'orthopaedics': 'অর্থোপেডিকস',
+    'neuro surgery': 'নিউরোলজিক্যাল সার্জারি',
+    'pulmonology': 'পালমোনোলজি',
+    'surgical gastroenterology / general surgery / robotics': 'সার্জিক্যাল গ্যাস্ট্রোএন্টারোলজি / জেনারেল সার্জারি / রোবোটিক্স',
+    'medical gastroenterology': 'মেডিকেল গ্যাস্ট্রোএন্টারোলজি',
+    'internal medicine': 'ইন্টারনাল মেডিসিন',
+    'endocrinology': 'এন্ডোক্রাইনোলজি',
+    'dental science': 'ডেন্টাল সায়েন্স',
+    'ent': 'ইএনটি',
+    'ophthalmology': 'চক্ষু রোগ',
+    'vascular surgery': 'ভাস্কুলার সার্জারি',
+    'critical care': 'ক্রিটিক্যাল কেয়ার',
+    'emergency': 'ইমার্জেন্সি',
+    'psychiatry': 'সাইকিয়াট্রি',
+    'orthopedics & sports medicine': 'অর্থোপেডics এবং ক্রীড়া ওষুধ',
+    'neurology': 'নিউরোলজি',
 
     // Categories (for backup matching)
     'gynecology': 'স্ত্রীরোগ',
@@ -474,6 +497,62 @@ const fastFinderDoctors = [
     }
 ];
 
+// Append new doctors from Fortis Cunningham Road
+fastFinderDoctors.push(
+    {"id":24,"name":"Dr. Vivek Jawali","qualification":"MS, M.Ch, DNB, FIACS","specialization":"Cardio Thoracic Vascular Surgery","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:00 AM - 12:00 PM","days":"Thur & Sat","category":"cardiology","featured":false},
+    {"id":25,"name":"Dr. Sanjay BS","qualification":"MBBS, MS","specialization":"Cardio Thoracic Vascular Surgery","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 01:00 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":26,"name":"Dr. Gopi Aniyathodiyil","qualification":"MBBS, MD, DNB, DM","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 12:30 PM & 03:00 PM - 04:00 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":27,"name":"Dr. Sridhara N","qualification":"MBBS, MD (Internal Medicine), DM (Cardiology)","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"02:00 PM - 03:30 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":28,"name":"Dr. Prabhakar C Koregol","qualification":"MD, DM","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"08:30 AM - 09:30 AM","days":"Tue, Fri","category":"cardiology","featured":false},
+    {"id":29,"name":"Dr. Mitesh Kumar","qualification":"MBBS, MD, DM","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 05:00 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":30,"name":"Dr. Basavaraj Utagi","qualification":"MBBS, MD (Med), DM (Cardiology), FSCAI, IFESC","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 05:00 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":31,"name":"Dr. Rangaraj R","qualification":"MBBS, MD (Internal Med), DM (Cardiolog)","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"01:30 PM - 02:30 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":32,"name":"Dr. Jayaprakash Shenthar","qualification":"MBBS, MD, DNB (Internal Med), DM (Cardiolog), DNB","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 12:00 PM & 04:00 PM - 05:30 PM","days":"Mon - Fri","category":"cardiology","featured":false},
+    {"id":33,"name":"Dr. Harsha G","qualification":"MBBS, MS (Ortho), M.Sc (Dip) Sports Medicine (UK)","specialization":"Orthopedics & Sports Medicine","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 04:00 PM & 02:00 PM - 04:00 PM","days":"Mon, Tue, Wed, Thu, Fri, Sat","category":"orthopedic","featured":false},
+    {"id":34,"name":"Dr. Akash Gopi","qualification":"MBBS, MD (Internal Medicine), DrNB (Cardiology)","specialization":"Cardiology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 03:30 PM","days":"Mon - Sat","category":"cardiology","featured":false},
+    {"id":35,"name":"Dr. Mohan Keshavamurthy","qualification":"MS, M.Ch (Uro), Fellow (HALIFAX), Fellow AST","specialization":"Urology/Andrology / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"08:00 AM - 09:00 AM","days":"Mon, Wed, Fri","category":"urology","featured":false},
+    {"id":36,"name":"Dr. Shakir Tabrez","qualification":"MBBS, MS, M.Ch, FICS, Dip MAS, Dip Robotic Surg","specialization":"Urology/Andrology / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 02:30 PM","days":"Mon - Sat","category":"urology","featured":false},
+    {"id":37,"name":"Dr. Shreyas N","qualification":"MBBS, MD, DNB (Urology)","specialization":"Urology/Andrology / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 01:00 PM","days":"Mon - Sat","category":"urology","featured":false},
+    {"id":38,"name":"Dr. Raghavendra N","qualification":"MD (Gen Med), DM (Nephrology)","specialization":"Nephrology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"02:30 PM - 05:00 PM","days":"Mon, Wed, Fri, Sat","category":"nephrology","featured":false},
+    {"id":39,"name":"Dr. Vinod Nagesh","qualification":"MBBS, MD (Med) PGIMER, DM (Nephrology)","specialization":"Nephrology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:30 AM - 02:30 PM","days":"Mon - Sat","category":"nephrology","featured":false},
+    {"id":40,"name":"Dr. Niti Raizada & Team","qualification":"MBBS, MD (Gen Med), DNB, DM (Oncol), MRCP","specialization":"Medical Oncology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 05:00 PM","days":"Mon - Sat","category":"oncology","featured":false},
+    {"id":41,"name":"Dr. Rahul S. Kanaka","qualification":"MBBS, MS (Gen Surg), M.Ch (Surg Oncol), Fellow","specialization":"Surgical Oncology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 04:00 PM","days":"Mon - Sat","category":"oncology","featured":false},
+    {"id":42,"name":"Dr. Ganesh Kumar K R","qualification":"MBBS, MS, DNB (OBG), DrNB (Surg Oncol), Fellow","specialization":"Surgical Oncology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 04:00 PM","days":"Mon - Sat","category":"oncology","featured":false},
+    {"id":43,"name":"Dr. Shruthi S","qualification":"MBBS, MS (Gen Surg), M.Ch (Surg Oncol), FIAGES, FALS","specialization":"Surgical Oncology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 12:00 PM","days":"Mon - Sat","category":"oncology","featured":false},
+    {"id":44,"name":"Dr. Rubina Shanawaz & Team","qualification":"MBBS, MS - OG, FICS, DRN (Germany), CU","specialization":"Gynaecology / Uro - Gynaecology / Gyn- Oncology / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 01:30 PM","days":"Mon - Sat","category":"gynecology","featured":false},
+    {"id":45,"name":"Dr. Punyashree R M","qualification":"MBBS, MS OBG, Fellowship Gynaec Oncol, FMAS","specialization":"Gynaecology / Uro - Gynaecology / Gyn- Oncology / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:30 AM - 01:30 PM","days":"Wed & Fri","category":"gynecology","featured":false},
+    {"id":46,"name":"Dr. Anand Chavan & Team","qualification":"MBBS, D.ORTHO","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 03:00 PM","days":"Mon - Sat","category":"orthopedic","featured":false},
+    {"id":47,"name":"Dr. Jayateerth W Kulkarni","qualification":"MBBS, MS, DNB (Ortho), FRCS, Fellow UK & Canada","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"01:30 PM - 03:30 PM","days":"Tue, Thu, Sat","category":"orthopedic","featured":false},
+    {"id":48,"name":"Dr. Sai Krishna B Naidu","qualification":"MBBS, MRCS, Dip SICOT, FRCS Ortho, M.Ch","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"03:00 PM - 04:00 PM","days":"Mon - Sat","category":"orthopedic","featured":false},
+    {"id":49,"name":"Dr. Deepak G Shivarathre","qualification":"MBBS, MRCS, FRCS (Tr & Orth), CCT (UK)","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 04:00 PM","days":"Mon - Sat","category":"orthopedic","featured":false},
+    {"id":50,"name":"Dr. Harish G Puranik","qualification":"MBBS, MS (Ortho), MSc Sports Med, Fellow UK & Ger","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 04:00 PM","days":"Mon - Sat","category":"orthopedic","featured":false},
+    {"id":51,"name":"Dr. Darshan Kumar A Jain","qualification":"MBBS, MS, FNB, MNAMS, Fellow NUH Singapore","specialization":"Orthopaedics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 01:00 PM","days":"Mon, Wed, Fri","category":"orthopedic","featured":false},
+    {"id":52,"name":"Dr. Chandana R Gowda","qualification":"MBBS, MD (Gen Med), DM (Neurology)","specialization":"Neurology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 03:30 PM","days":"Mon - Sat","category":"neurology","featured":false},
+    {"id":53,"name":"Dr. Mohamed Mujahid Usman","qualification":"MBBS, MS (Gen Surg), M.Ch (Neurosurg)","specialization":"Neuro Surgery","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 03:00 PM","days":"Mon - Sat","category":"spine","featured":false},
+    {"id":54,"name":"Dr. Sunil Buddappa","qualification":"MBBS, MS (Gen Surg), MCh (Neurosurg)","specialization":"Neuro Surgery","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 03:30 PM","days":"Mon - Sat","category":"spine","featured":false},
+    {"id":55,"name":"Dr. Padma Sundaram","qualification":"MBBS, MD (TB & Chest), DNB (Resp Med)","specialization":"Pulmonology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 01:30 PM","days":"Mon - Sat","category":"pulmonology","featured":false},
+    {"id":56,"name":"Dr. Bhimasena Rao","qualification":"MBBS, DNB Respiratory Diseases","specialization":"Pulmonology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"03:00 PM - 04:30 PM","days":"Tue & Thu","category":"pulmonology","featured":false},
+    {"id":57,"name":"Dr. Srivatsa Lokeshwaran & Team","qualification":"MBBS, MD, Fellow Singapore & Japan, MABIP","specialization":"Pulmonology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 05:00 PM","days":"Mon - Sat","category":"pulmonology","featured":false},
+    {"id":58,"name":"Dr. Shivaraj Kumar K V","qualification":"MBBS, MD, DNB (Respiratory Med)","specialization":"Pulmonology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:00 AM - 02:00 PM","days":"Mon, Thu, Sat","category":"pulmonology","featured":false},
+    {"id":59,"name":"Dr. Chandrakant K","qualification":"MBBS, MD (Internal Med), DNB (Medical Gastro)","specialization":"Medical Gastroenterology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 03:30 PM","days":"Mon - Sat","category":"gastroenterology","featured":false},
+    {"id":60,"name":"Dr. Shashikiran B D","qualification":"MBBS, MS, MCLS, Mch (Surg Gastro & Liver)","specialization":"Surgical Gastroenterology / General Surgery / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 03:00 PM","days":"Tue, Thu, Sat","category":"gastroenterology","featured":false},
+    {"id":61,"name":"Dr. Shashikiran N J","qualification":"MBBS, MS, M.Ch (AIIMS) (Minimal Access Surgery)","specialization":"Surgical Gastroenterology / General Surgery / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 01:00 PM","days":"Tue, Thu, Sat","category":"gastroenterology","featured":false},
+    {"id":62,"name":"Dr. Bhanu Prakash Raju","qualification":"MBBS, MS, FNB (Minimal Access & Bariatric)","specialization":"Surgical Gastroenterology / General Surgery / Robotics","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 01:00 PM","days":"Mon, Wed, Fri","category":"gastroenterology","featured":false},
+    {"id":63,"name":"Dr. Pradeep C","qualification":"MBBS, MD (General Medicine)","specialization":"Internal Medicine","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:30 AM - 03:00 PM","days":"Mon - Sat","category":"medicine","featured":false},
+    {"id":64,"name":"Dr. G Nasiruddin","qualification":"MBBS, MD (General Medicine)","specialization":"Internal Medicine","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 03:00 PM","days":"Mon - Sat","category":"medicine","featured":false},
+    {"id":65,"name":"Dr. Someshekar Reddy","qualification":"MBBS, MD (Med), DM (Endocrinology)","specialization":"Endocrinology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"12:30 PM - 01:30 PM","days":"Mon, Wed, Fri","category":"endocrinology","featured":false},
+    {"id":66,"name":"Dr. Sanjay A C Reddy","qualification":"MBBS, MD (Gen Medicine)","specialization":"Endocrinology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:30 AM - 12:30 PM","days":"Tue, Thu, Sat","category":"endocrinology","featured":false},
+    {"id":67,"name":"Dr. Jaidev Yadav","qualification":"MD (Dermatology), FRGUHS (Lasers & Cosmetology)","specialization":"Dermatology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 04:00 PM","days":"Mon - Sat","category":"dermatology","featured":false},
+    {"id":68,"name":"Dr. Geetha K Patil","qualification":"BDS, MDS","specialization":"Dental Science","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 03:00 PM","days":"Wed - Sat","category":"dental","featured":false},
+    {"id":69,"name":"Dr. Ravi Manohar","qualification":"MBBS, DLO, FRCS","specialization":"ENT","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"09:30 AM - 12:00 PM","days":"Mon - Sat","category":"ent","featured":false},
+    {"id":70,"name":"Dr. Babu M S","qualification":"MBBS, DLO","specialization":"ENT","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"03:00 PM - 03:30 PM","days":"Mon - Sat","category":"ent","featured":false},
+    {"id":71,"name":"Dr. Rekha B Patil","qualification":"MBBS, MS","specialization":"Ophthalmology","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"10:30 AM - 12:30 PM","days":"Mon - Sat","category":"ophthalmology","featured":false},
+    {"id":72,"name":"Dr. Sumanth Raj KB","qualification":"MBBS, MS (Gen Surg), Fellow Vascular & Endovas","specialization":"Vascular Surgery","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"02:00 PM - 03:30 PM","days":"Mon - Sat","category":"vascular","featured":false},
+    {"id":73,"name":"Dr. Shankar Kalgudi","qualification":"MBBS, MD, IDCCM, EDIC, FCCM, FECMO","specialization":"Critical Care","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"11:00 AM - 12:00 PM","days":"Mon - Sat","category":"critical","featured":false},
+    {"id":74,"name":"Dr. Amjad Khan","qualification":"MBBS, PGDCC","specialization":"Emergency","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"24/7 (Emergency Duty)","days":"Mon - Sun","category":"emergency","featured":false},
+    {"id":75,"name":"Dr. Darshan YJ","qualification":"MBBS, MD (Psychiatry)","specialization":"Psychiatry","hospital":"Fortis Hospital, Cunningham Road","location":"Bangalore","timing":"02:00 PM - 04:00 PM","days":"Mon - Sat","category":"psychiatry","featured":false}
+);
+
 // Assign sequential IDs to fastFinderDoctors dynamically for cross-page links (IDs 9 to 23)
 fastFinderDoctors.forEach((doc, idx) => {
     if (!doc.id) {
@@ -500,6 +579,36 @@ function getSpecialtyGradient(category) {
             return 'linear-gradient(135deg, #8b5cf6, #5b21b6)'; // Purple
         case 'radiology':
             return 'linear-gradient(135deg, #6366f1, #4f46e5)'; // Indigo
+        case 'urology':
+            return 'linear-gradient(135deg, #0284c7, #0369a1)'; // Light Blue
+        case 'nephrology':
+            return 'linear-gradient(135deg, #06b6d4, #0891b2)'; // Cyan
+        case 'pulmonology':
+            return 'linear-gradient(135deg, #475569, #334155)'; // Slate/Gray
+        case 'gastroenterology':
+            return 'linear-gradient(135deg, #f97316, #ea580c)'; // Orange
+        case 'medicine':
+            return 'linear-gradient(135deg, #7c3aed, #6d28d9)'; // Violet
+        case 'endocrinology':
+            return 'linear-gradient(135deg, #f43f5e, #e11d48)'; // Rose
+        case 'dermatology':
+            return 'linear-gradient(135deg, #ec4899, #be185d)'; // Pink/Rose
+        case 'dental':
+            return 'linear-gradient(135deg, #10b981, #047857)'; // Emerald
+        case 'ent':
+            return 'linear-gradient(135deg, #64748b, #334155)'; // Slate
+        case 'ophthalmology':
+            return 'linear-gradient(135deg, #6366f1, #4f46e5)'; // Indigo
+        case 'vascular':
+            return 'linear-gradient(135deg, #b91c1c, #991b1b)'; // Dark Red
+        case 'critical':
+            return 'linear-gradient(135deg, #ef4444, #dc2626)'; // Red
+        case 'emergency':
+            return 'linear-gradient(135deg, #ea580c, #c2410c)'; // Dark Orange
+        case 'psychiatry':
+            return 'linear-gradient(135deg, #d946ef, #c026d3)'; // Fuchsia
+        case 'neurology':
+            return 'linear-gradient(135deg, #3b82f6, #1d4ed8)'; // Blue
         default:
             return 'linear-gradient(135deg, #64748b, #334155)'; // Slate
     }
@@ -1017,11 +1126,16 @@ function setupFastFinderListeners() {
         // Sync datalists language dynamically every time panel is shown
         syncDatalistsLanguage();
 
-        // Reposition right under the sticky navbar
-        const header = document.querySelector('.navbar.sticky-top') || document.querySelector('nav');
+        // Reposition right under the sticky navbar/topbar (ignoring vertical sidebar nav)
+        const header = document.querySelector('.navbar.sticky-top') || 
+                       document.querySelector('.dash-topbar') || 
+                       document.querySelector('.navbar') || 
+                       document.querySelector('nav:not(.sidebar-nav)');
         if (header) {
             const rect = header.getBoundingClientRect();
             panel.style.top = `${rect.bottom + 5}px`;
+        } else {
+            panel.style.top = '80px'; // safe fallback
         }
 
         panel.classList.add('active');

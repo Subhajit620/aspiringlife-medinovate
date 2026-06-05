@@ -434,6 +434,218 @@
             .sidebar-toggle   { display: block; }
             .dash-body        { padding: 16px; }
         }
+        /* ── Recommended Doctors ── */
+        .dash-doctor-card {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 16px;
+            transition: all 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .dash-doctor-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #14b8a6;
+        }
+        .dash-doctor-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        .dash-doctor-header {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .dash-doctor-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+        .dash-doctor-spec {
+            font-size: 0.78rem;
+            color: #14b8a6;
+            font-weight: 600;
+        }
+        .dash-doctor-meta {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dash-doctor-meta i {
+            color: #94a3b8;
+            width: 14px;
+            text-align: center;
+        }
+        .dash-doctor-time {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.72rem;
+            color: #475569;
+            margin-bottom: 14px;
+            border-left: 3px solid #14b8a6;
+            margin-top: auto;
+        }
+        .btn-live-connect {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-live-connect:hover {
+            box-shadow: 0 4px 12px rgba(16,185,129,0.35);
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+        }
+
+        /* ── Live Connect Teleconsultation Simulator ── */
+        .video-call-container {
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 16/9;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        @media (max-width: 576px) {
+            .video-call-container {
+                aspect-ratio: 4/3;
+            }
+        }
+        .video-call-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-direction: column;
+        }
+        .video-call-bg-sim {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+        .video-self-preview {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 120px;
+            height: 90px;
+            background: #1e293b;
+            border-radius: 10px;
+            border: 2px solid white;
+            overflow: hidden;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .video-self-preview video,
+        .video-self-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .call-controls-bar {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: 50px;
+            z-index: 12;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-call-control {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-call-control.mute-audio { background: rgba(255,255,255,0.2); }
+        .btn-call-control.mute-audio.active { background: #ef4444; }
+        .btn-call-control.stop-video { background: rgba(255,255,255,0.2); }
+        .btn-call-control.stop-video.active { background: #ef4444; }
+        .btn-call-control.end-call { background: #ef4444; }
+        .btn-call-control.end-call:hover { background: #dc2626; transform: scale(1.05); }
+        .btn-call-control:not(.end-call):hover { background: rgba(255,255,255,0.3); }
+
+        .call-connecting-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 5;
+        }
+        .pulse-avatar-ring {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7);
+            animation: pulse-ring 1.8s infinite;
+        }
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 15px rgba(20, 184, 166, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -588,6 +800,29 @@
                 </div>
             </div>
 
+            <!-- Recommended Doctors Section -->
+            <div class="profile-card" id="recommendedDoctorsCard" style="display: none; margin-bottom: 24px;">
+                <div class="profile-card-header bg-gradient-teal" style="background: linear-gradient(135deg, #0d9488, #0f766e);">
+                    <h5 class="mb-0 text-white"><i class="fas fa-user-md me-2"></i>Recommended Doctors for Your Care</h5>
+                </div>
+                <div class="profile-card-body p-4">
+                    <p class="text-muted small mb-4" id="recommendationMessage">Based on your uploaded medical details and profile history, we recommend consulting the following specialists:</p>
+                    <div class="row g-4" id="recommendedDoctorsContainer">
+                        <!-- Dynamic Doctor Cards -->
+                    </div>
+                    
+                    <!-- Placeholder when no report uploaded -->
+                    <div class="text-center py-4" id="noReportsPlaceholder" style="display: none;">
+                        <i class="fas fa-notes-medical mb-3" style="font-size: 2.5rem; color: #94a3b8;"></i>
+                        <h6 class="fw-bold text-dark">Complete Your Medical Profile</h6>
+                        <p class="text-muted small mx-auto mb-3" style="max-width: 450px;">To view tailored doctor recommendations and schedule live consultation times, please complete your medical details or upload reports.</p>
+                        <a href="account-setup.html#medical-details" class="btn btn-sm btn-outline-primary rounded-pill px-4 fw-semibold text-decoration-none">
+                            <i class="fas fa-edit me-1"></i>Update Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <!-- Quick Actions -->
             <div class="quick-grid">
                 <a href="contact.html" class="quick-card">
@@ -624,6 +859,9 @@
 
         </div><!-- /.dash-body -->
     </div><!-- /.main-content -->
+
+    <!-- Load Translate JS for Fast Finder Doctors list -->
+    <script src="js/translate.js"></script>
 
     <script>
         const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCEEu9gd3fm51-FdwLPz3u15XLpoTaqd2D-EVnlmMsixGcfA6yFDKIcblJIz3JcS37Ow/exec';
@@ -679,10 +917,294 @@
                     document.getElementById('detailBlood').textContent   = p.BloodGroup || '—';
                     document.getElementById('detailCity').textContent    = p.City       || '—';
                     document.getElementById('detailCountry').textContent = p.Country    || '—';
+                    
+                    // Match and display recommended doctors based on medical history or reports
+                    setupRecommendedDoctors(p);
                 }
             } catch(e) { console.warn('Profile load failed:', e); }
         }
         loadProfile();
+
+        // ── Recommended Doctors & Live Connect Logic ────────────────────────
+        let localStream = null;
+        let simulatedCallTimeout = null;
+        let isMuted = false;
+        let isVideoStopped = false;
+
+        function setupRecommendedDoctors(p) {
+            const dept = p.Department || '';
+            const disease = p.DiseaseHistory || '';
+            const shortHist = p.ShortHistory || '';
+            const longHist = p.LongHistory || '';
+            const hasReport = p.HistoryReportLink || p.PostSurgeryReportLink;
+
+            let category = '';
+            let matchReason = '';
+
+            // 1. Match based on department
+            if (dept.toLowerCase().includes('cardio')) {
+                category = 'cardiology';
+                matchReason = 'your selected Cardiology department';
+            } else if (dept.toLowerCase().includes('neuro')) {
+                category = 'spine';
+                matchReason = 'your selected Neurology department';
+            } else if (dept.toLowerCase().includes('onco')) {
+                category = 'oncology';
+                matchReason = 'your selected Oncology department';
+            } else if (dept.toLowerCase().includes('ortho')) {
+                category = 'orthopedic';
+                matchReason = 'your selected Orthopedics department';
+            } else if (dept.toLowerCase().includes('cosmetic') || dept.toLowerCase().includes('plastic')) {
+                category = 'plastic';
+                matchReason = 'your selected Cosmetic Surgery department';
+            } else if (dept.toLowerCase().includes('ivf') || dept.toLowerCase().includes('gyn')) {
+                category = 'gynecology';
+                matchReason = 'your selected IVF/Gynecology department';
+            } else if (dept.toLowerCase().includes('transplant')) {
+                category = 'transplant';
+                matchReason = 'your selected Organ Transplant department';
+            } else if (dept.toLowerCase().includes('ophthal')) {
+                category = 'ophthalmology';
+                matchReason = 'your selected Ophthalmology department';
+            }
+
+            // 2. Match based on keywords in history
+            if (!category) {
+                const combinedText = (disease + ' ' + shortHist + ' ' + longHist).toLowerCase();
+                if (combinedText.includes('heart') || combinedText.includes('cardiac') || combinedText.includes('bp') || combinedText.includes('bypass') || combinedText.includes('hypertension')) {
+                    category = 'cardiology';
+                    matchReason = 'your history of cardiac symptoms/blood pressure';
+                } else if (combinedText.includes('brain') || combinedText.includes('neuro') || combinedText.includes('spine') || combinedText.includes('stroke') || combinedText.includes('paralysis')) {
+                    category = 'spine';
+                    matchReason = 'your history of spinal or neurological symptoms';
+                } else if (combinedText.includes('cancer') || combinedText.includes('tumor') || combinedText.includes('chemo') || combinedText.includes('onco')) {
+                    category = 'oncology';
+                    matchReason = 'your history of oncological symptoms';
+                } else if (combinedText.includes('bone') || combinedText.includes('joint') || combinedText.includes('knee') || combinedText.includes('fracture') || combinedText.includes('ortho')) {
+                    category = 'orthopedic';
+                    matchReason = 'your history of orthopedic or joint pain';
+                } else if (combinedText.includes('kidney') || combinedText.includes('renal') || combinedText.includes('dialysis')) {
+                    category = 'nephrology';
+                    matchReason = 'your history of renal symptoms';
+                } else if (combinedText.includes('urine') || combinedText.includes('stone') || combinedText.includes('uro')) {
+                    category = 'urology';
+                    matchReason = 'your history of urological concerns';
+                } else if (combinedText.includes('stomach') || combinedText.includes('gast') || combinedText.includes('liver') || combinedText.includes('digestive')) {
+                    category = 'gastroenterology';
+                    matchReason = 'your history of digestive or gastrointestinal symptoms';
+                } else if (combinedText.includes('skin') || combinedText.includes('laser') || combinedText.includes('hair') || combinedText.includes('acne')) {
+                    category = 'dermatology';
+                    matchReason = 'your history of dermatological conditions';
+                } else if (combinedText.includes('eye') || combinedText.includes('cataract') || combinedText.includes('vision') || combinedText.includes('lasik')) {
+                    category = 'ophthalmology';
+                    matchReason = 'your history of vision or eye concerns';
+                } else if (combinedText.includes('ear') || combinedText.includes('nose') || combinedText.includes('throat') || combinedText.includes('sinus')) {
+                    category = 'ent';
+                    matchReason = 'your history of ear, nose or throat symptoms';
+                }
+            }
+
+            const sectionCard = document.getElementById('recommendedDoctorsCard');
+            const messageEl = document.getElementById('recommendationMessage');
+            const containerEl = document.getElementById('recommendedDoctorsContainer');
+            const placeholderEl = document.getElementById('noReportsPlaceholder');
+
+            sectionCard.style.display = 'block';
+
+            if (category) {
+                // Find matching doctors from translate.js database
+                const matches = typeof fastFinderDoctors !== 'undefined'
+                    ? fastFinderDoctors.filter(d => d.category === category)
+                    : [];
+
+                if (matches.length > 0) {
+                    placeholderEl.style.display = 'none';
+                    messageEl.style.display = 'block';
+                    messageEl.textContent = `Based on ${matchReason}, we recommend consulting the following specialists:`;
+                    renderDoctors(matches.slice(0, 3)); // show top 3 matches
+                } else {
+                    // Fallback to top featured if category is valid but has no doctors
+                    showFeaturedDoctors(placeholderEl, messageEl, 'Based on your profile, here are some of our top featured specialists:');
+                }
+            } else if (hasReport) {
+                // Patient uploaded reports but no department is parsed yet
+                showFeaturedDoctors(placeholderEl, messageEl, 'Your uploaded reports are being reviewed by our medical coordinators. Meanwhile, you can connect with our leading specialists:');
+            } else {
+                // No profile details at all
+                messageEl.style.display = 'none';
+                containerEl.innerHTML = '';
+                placeholderEl.style.display = 'block';
+            }
+        }
+
+        function showFeaturedDoctors(placeholderEl, messageEl, messageText) {
+            placeholderEl.style.display = 'none';
+            messageEl.style.display = 'block';
+            messageEl.textContent = messageText;
+
+            const featured = typeof fastFinderDoctors !== 'undefined'
+                ? fastFinderDoctors.filter(d => d.featured)
+                : [];
+            renderDoctors(featured.slice(0, 3));
+        }
+
+        function renderDoctors(doctors) {
+            const container = document.getElementById('recommendedDoctorsContainer');
+            container.innerHTML = '';
+
+            doctors.forEach(doc => {
+                const initials = typeof getDoctorInitials === 'function' ? getDoctorInitials(doc.name) : 'DR';
+                const gradient = typeof getSpecialtyGradient === 'function' ? getSpecialtyGradient(doc.category) : 'linear-gradient(135deg, #0d9488, #0f766e)';
+
+                const cardHtml = `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="dash-doctor-card">
+                            <div class="dash-doctor-header">
+                                <div class="dash-doctor-avatar" style="background: ${gradient};">
+                                    ${initials}
+                                </div>
+                                <div>
+                                    <div class="dash-doctor-name">${doc.name}</div>
+                                    <div class="dash-doctor-spec">${doc.specialization}</div>
+                                </div>
+                            </div>
+                            <div class="dash-doctor-meta">
+                                <i class="fas fa-hospital"></i> ${doc.hospital}
+                            </div>
+                            <div class="dash-doctor-meta">
+                                <i class="fas fa-map-marker-alt"></i> ${doc.location}
+                            </div>
+                            <div class="dash-doctor-time">
+                                <i class="far fa-clock me-1"></i> <strong>Scheduled Time:</strong><br>
+                                ${doc.timing} (${doc.days})
+                            </div>
+                            <button class="btn-live-connect" onclick="startSimulatedCall('${doc.name.replace(/'/g, "\\'")}', '${initials}', '&nbsp;${doc.category}')">
+                                <i class="fas fa-video me-1"></i> Live Connect
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        async function startSimulatedCall(docName, initials, category) {
+            category = category.trim(); // strip helper spaces
+            const modalEl = document.getElementById('liveConnectModal');
+            const modal = new bootstrap.Modal(modalEl);
+
+            document.getElementById('simDoctorName').textContent = docName;
+            const docAvatar = document.getElementById('simDoctorAvatar');
+            docAvatar.textContent = initials;
+            docAvatar.style.background = typeof getSpecialtyGradient === 'function' ? getSpecialtyGradient(category) : 'linear-gradient(135deg, #0d9488, #0f766e)';
+
+            // Reset states
+            document.getElementById('simConnectingWrap').style.display = 'flex';
+            document.getElementById('simVideoFeed').style.display = 'none';
+            document.getElementById('simSelfPreview').style.display = 'none';
+            document.getElementById('simControlsBar').style.display = 'none';
+            
+            isMuted = false;
+            isVideoStopped = false;
+            const muteBtn = document.getElementById('muteAudioBtn');
+            muteBtn.classList.remove('active');
+            muteBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+            const videoBtn = document.getElementById('stopVideoBtn');
+            videoBtn.classList.remove('active');
+            videoBtn.innerHTML = '<i class="fas fa-video"></i>';
+
+            // Show connecting view
+            modal.show();
+
+            try {
+                // High fidelity: fetch user's webcam for simulated self-preview
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                localStream = stream;
+                const localVideo = document.getElementById('localVideo');
+                localVideo.srcObject = stream;
+                localVideo.style.display = 'block';
+                document.getElementById('selfInitial').style.display = 'none';
+            } catch (e) {
+                console.warn("Camera access denied or unavailable, falling back to initials preview:", e);
+                document.getElementById('localVideo').style.display = 'none';
+                const selfInit = document.getElementById('selfInitial');
+                selfInit.style.display = 'flex';
+                const user = JSON.parse(sessionStorage.getItem('amh_user') || '{}');
+                selfInit.textContent = user.name ? user.name.split(' ').map(w => w[0]).join('').toUpperCase().substring(0,2) : 'U';
+            }
+
+            // Connection lag of 2.5s
+            simulatedCallTimeout = setTimeout(() => {
+                document.getElementById('simConnectingWrap').style.display = 'none';
+                
+                // Show simulated doctor camera feed
+                const feed = document.getElementById('simVideoFeed');
+                feed.src = "https://images.pexels.com/photos/7089020/pexels-photo-7089020.jpeg?auto=compress&cs=tinysrgb&w=800";
+                feed.style.display = 'block';
+                
+                document.getElementById('simSelfPreview').style.display = 'block';
+                document.getElementById('simControlsBar').style.display = 'flex';
+            }, 2500);
+        }
+
+        function endSimulatedCall() {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+                localStream = null;
+            }
+            if (simulatedCallTimeout) {
+                clearTimeout(simulatedCallTimeout);
+                simulatedCallTimeout = null;
+            }
+            
+            const modalEl = document.getElementById('liveConnectModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if (modal) {
+                modal.hide();
+            }
+        }
+
+        function toggleMuteAudio() {
+            isMuted = !isMuted;
+            const btn = document.getElementById('muteAudioBtn');
+            if (isMuted) {
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                if (localStream) {
+                    localStream.getAudioTracks().forEach(t => t.enabled = false);
+                }
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = '<i class="fas fa-microphone"></i>';
+                if (localStream) {
+                    localStream.getAudioTracks().forEach(t => t.enabled = true);
+                }
+            }
+        }
+
+        function toggleStopVideo() {
+            isVideoStopped = !isVideoStopped;
+            const btn = document.getElementById('stopVideoBtn');
+            if (isVideoStopped) {
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-video-slash"></i>';
+                if (localStream) {
+                    localStream.getVideoTracks().forEach(t => t.enabled = false);
+                }
+                document.getElementById('localVideo').style.display = 'none';
+                document.getElementById('selfInitial').style.display = 'flex';
+            } else {
+                btn.classList.remove('active');
+                btn.innerHTML = '<i class="fas fa-video"></i>';
+                if (localStream) {
+                    localStream.getVideoTracks().forEach(t => t.enabled = true);
+                    document.getElementById('localVideo').style.display = 'block';
+                    document.getElementById('selfInitial').style.display = 'none';
+                } else {
+                    document.getElementById('selfInitial').style.display = 'flex';
+                }
+            }
+        }
 
         // ── Sidebar toggle (mobile) ───────────────────────────────────────────
         function toggleSidebar() {
@@ -697,5 +1219,52 @@
             window.location.href = 'index.html';
         }
     </script>
+    <!-- Live Connect Simulated Teleconsultation Modal -->
+    <div class="modal fade" id="liveConnectModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0" style="background: #0f172a; border-radius: 16px;">
+                <div class="modal-header border-0 text-white" style="background: #0f172a; padding: 16px 24px 8px;">
+                    <h5 class="modal-title fw-bold" id="liveConnectTitle"><i class="fas fa-video text-teal me-2" style="color: #14b8a6;"></i>Secure Video Consultation</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" onclick="endSimulatedCall()"></button>
+                </div>
+                <div class="modal-body p-4" style="background: #0f172a;">
+                    <div class="video-call-container">
+                        <!-- Simulated Camera Views -->
+                        <div class="video-call-screen" id="simCallScreen">
+                            <div class="call-connecting-wrap" id="simConnectingWrap">
+                                <div class="pulse-avatar-ring" id="simDoctorAvatar">D</div>
+                                <h5 class="fw-bold mb-1" id="simDoctorName">Dr. Vivek Jawali</h5>
+                                <p class="text-teal mb-3" style="font-size: 0.85rem; color: #14b8a6;">Initiating Secure Connection...</p>
+                                <small class="text-muted">Please allow camera and microphone access if prompted</small>
+                            </div>
+                            
+                            <!-- Video Simulation Feed (hidden initially) -->
+                            <img id="simVideoFeed" class="video-call-bg-sim" src="" alt="Video Consultation Feed" style="display: none;">
+                            
+                            <!-- Self preview box -->
+                            <div class="video-self-preview" id="simSelfPreview" style="display: none;">
+                                <div class="video-self-preview-img d-flex align-items-center justify-content-center text-white bg-dark fw-bold" id="selfInitial">U</div>
+                                <video id="localVideo" autoplay playsinline muted style="display:none; width:100%; height:100%; object-fit:cover;"></video>
+                            </div>
+                            
+                            <!-- Controls overlay -->
+                            <div class="call-controls-bar" id="simControlsBar" style="display: none;">
+                                <button class="btn-call-control mute-audio" id="muteAudioBtn" onclick="toggleMuteAudio()" title="Mute Microphone">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                                <button class="btn-call-control stop-video" id="stopVideoBtn" onclick="toggleStopVideo()" title="Stop Video">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="btn-call-control end-call" onclick="endSimulatedCall()" title="End Consultation">
+                                    <i class="fas fa-phone-slash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>

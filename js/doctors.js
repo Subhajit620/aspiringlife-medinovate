@@ -353,6 +353,1581 @@ doctorsData.push(
     }
 );
 
+// Append new doctors from Fortis Hospital, Cunningham Road, Bangalore
+doctorsData.push(
+    {
+            "id": 24,
+            "name": "Dr. Vivek Jawali",
+            "specialty": "Cardio Thoracic Vascular Surgery",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "30+ Years",
+            "rating": 4.9,
+            "reviews": 920,
+            "image": "initials:VJ",
+            "category": "cardiology",
+            "description": "Senior Cardiothoracic and Vascular Surgeon with extensive experience in bypass surgeries, valve replacements, and complex cardiac procedures.",
+            "specialties": [
+                    "Bypass Surgery",
+                    "Valve Replacement",
+                    "Aortic Aneurysm Surgery"
+            ],
+            "education": [
+                    "MS - General Surgery",
+                    "M.Ch - Cardiothoracic Surgery",
+                    "DNB",
+                    "FIACS"
+            ],
+            "awards": [
+                    "Lifetime Achievement in Cardiac Surgery"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 25,
+            "name": "Dr. Sanjay BS",
+            "specialty": "Cardio Thoracic Vascular Surgery",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.8,
+            "reviews": 410,
+            "image": "initials:SB",
+            "category": "cardiology",
+            "description": "Expert Cardio Thoracic Vascular Surgeon specializing in heart bypass surgeries, valve repairs, and thoracic procedures.",
+            "specialties": [
+                    "Cardiac Bypass",
+                    "Valve Repair",
+                    "Thoracic Surgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery"
+            ],
+            "awards": [
+                    "Excellence in Thoracic Surgery"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 26,
+            "name": "Dr. Gopi Aniyathodiyil",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "22+ Years",
+            "rating": 4.9,
+            "reviews": 780,
+            "image": "initials:GA",
+            "category": "cardiology",
+            "description": "Renowned Cardiologist specializing in interventional cardiology, coronary angioplasty, and preventive cardiac care.",
+            "specialties": [
+                    "Angioplasty",
+                    "Coronary Interventions",
+                    "Echocardiography"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine",
+                    "DNB",
+                    "DM - Cardiology"
+            ],
+            "awards": [
+                    "Best Interventional Cardiologist Award"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Malayalam"
+            ]
+    },
+    {
+            "id": 27,
+            "name": "Dr. Sridhara N",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "18+ Years",
+            "rating": 4.8,
+            "reviews": 510,
+            "image": "initials:SN",
+            "category": "cardiology",
+            "description": "Consultant Cardiologist specializing in heart failure clinics, hypertension management, and interventional cardiology.",
+            "specialties": [
+                    "Heart Failure Management",
+                    "Hypertension Control",
+                    "Coronary Angiography"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Internal Medicine",
+                    "DM - Cardiology"
+            ],
+            "awards": [
+                    "Clinical Excellence in Cardiology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 28,
+            "name": "Dr. Prabhakar C Koregol",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.7,
+            "reviews": 320,
+            "image": "initials:PK",
+            "category": "cardiology",
+            "description": "Experienced Cardiologist focusing on advanced interventional procedures, pacemaker implantations, and cardiac diagnostics.",
+            "specialties": [
+                    "Pacemaker Implantation",
+                    "Cardiac Interventions",
+                    "Echocardiography"
+            ],
+            "education": [
+                    "MD - General Medicine",
+                    "DM - Cardiology"
+            ],
+            "awards": [
+                    "Excellence in Interventional Cardiology"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 29,
+            "name": "Dr. Mitesh Kumar",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.8,
+            "reviews": 290,
+            "image": "initials:MK",
+            "category": "cardiology",
+            "description": "Expert Cardiologist specializing in coronary interventions, device implantations, and preventive heart care.",
+            "specialties": [
+                    "Angioplasty",
+                    "Device Implantation",
+                    "Preventive Heart Care"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine",
+                    "DM - Cardiology"
+            ],
+            "awards": [
+                    "Young Cardiologist Award"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 30,
+            "name": "Dr. Basavaraj Utagi",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "20+ Years",
+            "rating": 4.9,
+            "reviews": 640,
+            "image": "initials:BU",
+            "category": "cardiology",
+            "description": "Distinguished Cardiologist, Fellow of SCAI and ESC, specializing in complex coronary interventions, heart failure management, and structural heart disease.",
+            "specialties": [
+                    "Complex Coronary Interventions",
+                    "Structural Heart Disease",
+                    "Heart Failure Management"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Medicine",
+                    "DM - Cardiology",
+                    "FSCAI",
+                    "IFESC"
+            ],
+            "awards": [
+                    "Distinguished Fellow of ESC"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 31,
+            "name": "Dr. Rangaraj R",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "19+ Years",
+            "rating": 4.8,
+            "reviews": 430,
+            "image": "initials:RR",
+            "category": "cardiology",
+            "description": "Consultant Cardiologist specialized in non-invasive cardiology, preventive heart care, and management of chronic cardiac conditions.",
+            "specialties": [
+                    "Non-invasive Cardiology",
+                    "Echocardiography",
+                    "Preventive Cardiology"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Internal Medicine",
+                    "DM - Cardiology"
+            ],
+            "awards": [
+                    "Service Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 32,
+            "name": "Dr. Jayaprakash Shenthar",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "25+ Years",
+            "rating": 4.9,
+            "reviews": 810,
+            "image": "initials:JS",
+            "category": "cardiology",
+            "description": "Senior Electro-physiologist and Cardiologist specializing in heart rhythm disorders, radiofrequency ablation, and pacemaker therapies.",
+            "specialties": [
+                    "Electrophysiology",
+                    "Radiofrequency Ablation",
+                    "Pacemaker Therapy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Internal Medicine",
+                    "DNB - Internal Medicine",
+                    "DM - Cardiology",
+                    "DNB - Cardiology"
+            ],
+            "awards": [
+                    "Pioneer in Electrophysiology Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 33,
+            "name": "Dr. Harsha G",
+            "specialty": "Orthopedics & Sports Medicine",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "12+ Years",
+            "rating": 4.8,
+            "reviews": 340,
+            "image": "initials:HG",
+            "category": "orthopedic",
+            "description": "Consultant Orthopedician and Sports Medicine Specialist with advanced degrees from the UK, specializing in joint reconstructions and sports injury management.",
+            "specialties": [
+                    "Sports Injuries",
+                    "Ligament Reconstruction",
+                    "Arthroscopy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - Orthopaedics",
+                    "M.Sc - Sports and Exercise Medicine (UK)"
+            ],
+            "awards": [
+                    "Excellence in Sports Medicine"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 34,
+            "name": "Dr. Akash Gopi",
+            "specialty": "Cardiology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "11+ Years",
+            "rating": 4.7,
+            "reviews": 180,
+            "image": "initials:AG",
+            "category": "cardiology",
+            "description": "Consultant Cardiologist specializing in clinical cardiology, coronary diagnostics, and cardiac rehabilitation.",
+            "specialties": [
+                    "Clinical Cardiology",
+                    "Coronary Diagnostics",
+                    "Cardiac Rehabilitation"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Internal Medicine",
+                    "DrNB - Cardiology"
+            ],
+            "awards": [
+                    "Academic Excellence in Cardiology"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Malayalam"
+            ]
+    },
+    {
+            "id": 35,
+            "name": "Dr. Mohan Keshavamurthy",
+            "specialty": "Urology/Andrology / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "28+ Years",
+            "rating": 4.9,
+            "reviews": 980,
+            "image": "initials:MK",
+            "category": "urology",
+            "description": "Chairman and Senior Consultant Urologist, specializing in robotic urology, uro-gynecology, and kidney transplantation with international fellowships.",
+            "specialties": [
+                    "Robotic Urology",
+                    "Kidney Transplant",
+                    "Uro-Gynecology"
+            ],
+            "education": [
+                    "MS - General Surgery",
+                    "M.Ch - Urology",
+                    "Fellowship in Uro-gynaecology",
+                    "Fellowship in Solid Organ Transplants (Halifax)",
+                    "Fellow of AST"
+            ],
+            "awards": [
+                    "Pioneer in Robotic Urology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 36,
+            "name": "Dr. Shakir Tabrez",
+            "specialty": "Urology/Andrology / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "17+ Years",
+            "rating": 4.8,
+            "reviews": 490,
+            "image": "initials:ST",
+            "category": "urology",
+            "description": "Expert Urologist specializing in robotic surgery, minimally invasive urology, and kidney stones treatment.",
+            "specialties": [
+                    "Robotic Surgery",
+                    "Endourology",
+                    "Kidney Stones Treatment"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Urology",
+                    "FICS",
+                    "Diploma in MAS",
+                    "Diploma in Robotic Surgery"
+            ],
+            "awards": [
+                    "Excellence in Minimally Invasive Urology"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Tamil"
+            ]
+    },
+    {
+            "id": 37,
+            "name": "Dr. Shreyas N",
+            "specialty": "Urology/Andrology / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "13+ Years",
+            "rating": 4.7,
+            "reviews": 210,
+            "image": "initials:SN",
+            "category": "urology",
+            "description": "Consultant Urologist specializing in general urology, endourology, and andrological disorders.",
+            "specialties": [
+                    "Endourology",
+                    "Andrology",
+                    "Urethral Reconstructive Surgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD",
+                    "DNB - Urology"
+            ],
+            "awards": [
+                    "Young Urologist Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 38,
+            "name": "Dr. Raghavendra N",
+            "specialty": "Nephrology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.8,
+            "reviews": 350,
+            "image": "initials:RN",
+            "category": "nephrology",
+            "description": "Consultant Nephrologist specializing in chronic kidney disease management, dialysis therapy, and kidney transplantation care.",
+            "specialties": [
+                    "Chronic Kidney Disease",
+                    "Dialysis Therapy",
+                    "Kidney Transplantation Care"
+            ],
+            "education": [
+                    "MD - General Medicine",
+                    "DM - Nephrology"
+            ],
+            "awards": [
+                    "Clinical Excellence in Nephrology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 39,
+            "name": "Dr. Vinod Nagesh",
+            "specialty": "Nephrology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.7,
+            "reviews": 280,
+            "image": "initials:VN",
+            "category": "nephrology",
+            "description": "Expert Nephrologist trained at PGIMER, specializing in acute kidney injury, glomerular diseases, and renal replacement therapies.",
+            "specialties": [
+                    "Acute Kidney Injury",
+                    "Glomerular Disease",
+                    "Renal Replacement Therapy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Medicine (PGIMER)",
+                    "DM - Nephrology"
+            ],
+            "awards": [
+                    "PGIMER Merit Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 40,
+            "name": "Dr. Niti Raizada & Team",
+            "specialty": "Medical Oncology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "24+ Years",
+            "rating": 4.9,
+            "reviews": 840,
+            "image": "initials:NR",
+            "category": "oncology",
+            "description": "Senior Director of Medical Oncology with international training (MRCP), leading an expert team in chemotherapy, immunotherapy, and targeted therapies.",
+            "specialties": [
+                    "Chemotherapy",
+                    "Immunotherapy",
+                    "Targeted Cancer Therapy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine",
+                    "DNB - General Medicine",
+                    "DM - Oncology",
+                    "MRCP (UK)"
+            ],
+            "awards": [
+                    "National Award for Cancer Research"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 41,
+            "name": "Dr. Rahul S. Kanaka",
+            "specialty": "Surgical Oncology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "17+ Years",
+            "rating": 4.8,
+            "reviews": 430,
+            "image": "initials:RK",
+            "category": "oncology",
+            "description": "Consultant Surgical Oncologist with fellowship training in robotic surgery, specializing in surgical removals of tumors and gastrointestinal cancers.",
+            "specialties": [
+                    "Robotic Onco Surgery",
+                    "Gastrointestinal Cancer",
+                    "Tumor Excision"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Surgical Oncology",
+                    "Fellowship in Robotic Onco Surgery"
+            ],
+            "awards": [
+                    "Excellence in Surgical Oncology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 42,
+            "name": "Dr. Ganesh Kumar K R",
+            "specialty": "Surgical Oncology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.8,
+            "reviews": 390,
+            "image": "initials:GK",
+            "category": "oncology",
+            "description": "Consultant Surgical Oncologist specializing in gynecological oncology, robotic surgery, and complex pelvic tumor resections.",
+            "specialties": [
+                    "Gynecological Oncology",
+                    "Robotic Surgery",
+                    "Pelvic Tumor Resection"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS (OBG)",
+                    "DNB (OBG)",
+                    "DrNB - Surgical Oncology",
+                    "Fellowship in Robotic Surgery"
+            ],
+            "awards": [
+                    "Excellence in Gynecological Oncology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 43,
+            "name": "Dr. Shruthi S",
+            "specialty": "Surgical Oncology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.7,
+            "reviews": 290,
+            "image": "initials:SS",
+            "category": "oncology",
+            "description": "Expert Surgical Oncologist specializing in breast oncology, head and neck cancers, and robotic surgical access.",
+            "specialties": [
+                    "Breast Oncology",
+                    "Head & Neck Cancers",
+                    "Robotic Surgical Access"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Surgical Oncology",
+                    "FIAGES",
+                    "FALS (Oncology)",
+                    "FALS (Robotics)"
+            ],
+            "awards": [
+                    "Young Surgical Oncologist Award"
+            ],
+            "languages": [
+                    "English",
+                    "Tamil",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 44,
+            "name": "Dr. Rubina Shanawaz & Team",
+            "specialty": "Gynaecology / Uro - Gynaecology / Gyn- Oncology / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "18+ Years",
+            "rating": 4.9,
+            "reviews": 670,
+            "image": "initials:RS",
+            "category": "gynecology",
+            "description": "Senior Consultant Gynecologist and Uro-gynecologist leading an expert team in minimally invasive surgeries, uro-gynaecology, and robotic procedures.",
+            "specialties": [
+                    "Uro-Gynaecology",
+                    "Robotic Gynecology",
+                    "Minimally Invasive Surgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - Obstetrics & Gynecology",
+                    "FICS",
+                    "DRN (Germany)",
+                    "CU"
+            ],
+            "awards": [
+                    "Distinguished Gynecologist Award"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 45,
+            "name": "Dr. Punyashree R M",
+            "specialty": "Gynaecology / Uro - Gynaecology / Gyn- Oncology / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "11+ Years",
+            "rating": 4.8,
+            "reviews": 230,
+            "image": "initials:PR",
+            "category": "gynecology",
+            "description": "Consultant Gynecologic Oncologist specializing in ovarian cancer, cervical cancer screenings, and advanced laparoscopic gynecology.",
+            "specialties": [
+                    "Gynecologic Oncology",
+                    "Cervical Cancer Screening",
+                    "Laparoscopic Gynecology"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - Obstetrics & Gynecology",
+                    "Fellowship in Gynaec Oncology",
+                    "FMAS"
+            ],
+            "awards": [
+                    "Excellence in Gynecologic Oncology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 46,
+            "name": "Dr. Anand Chavan & Team",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "25+ Years",
+            "rating": 4.8,
+            "reviews": 580,
+            "image": "initials:AC",
+            "category": "orthopedic",
+            "description": "Senior Orthopedic Consultant leading a specialized team in general orthopedics, trauma, and joint care management.",
+            "specialties": [
+                    "General Orthopedics",
+                    "Trauma Care",
+                    "Joint Management"
+            ],
+            "education": [
+                    "MBBS",
+                    "D.Ortho"
+            ],
+            "awards": [
+                    "Clinical Excellence in Orthopedics"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 47,
+            "name": "Dr. Jayateerth W Kulkarni",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "22+ Years",
+            "rating": 4.9,
+            "reviews": 710,
+            "image": "initials:JK",
+            "category": "orthopedic",
+            "description": "Renowned Orthopedic Surgeon with international fellowships from UK and Canada, specializing in shoulder, upper limb, and joint reconstruction surgeries.",
+            "specialties": [
+                    "Shoulder Fellowship",
+                    "Upper Limb Surgery",
+                    "Joint Reconstruction"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS (Ortho)",
+                    "DNB (Ortho)",
+                    "FRCS (Tr & Orth)",
+                    "Shoulder Fellowship (Brighton, UK)",
+                    "Trauma Fellowship (Toronto)"
+            ],
+            "awards": [
+                    "Excellence in Joint Reconstruction"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 48,
+            "name": "Dr. Sai Krishna B Naidu",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "20+ Years",
+            "rating": 4.8,
+            "reviews": 620,
+            "image": "initials:SN",
+            "category": "orthopedic",
+            "description": "Senior Consultant Orthopedic Surgeon with British degrees (FRCS Ortho, MRCS), specializing in advanced arthroplasty and keyhole bone surgeries.",
+            "specialties": [
+                    "Arthroplasty",
+                    "Keyhole Surgery",
+                    "Advanced Trauma"
+            ],
+            "education": [
+                    "MBBS",
+                    "MRCS",
+                    "Dip SICOT",
+                    "FRCS Ortho (UK)",
+                    "M.Ch (Ortho)"
+            ],
+            "awards": [
+                    "Distinguished Orthopedic Surgeon Award"
+            ],
+            "languages": [
+                    "English",
+                    "Tamil",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 49,
+            "name": "Dr. Deepak G Shivarathre",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.7,
+            "reviews": 310,
+            "image": "initials:DS",
+            "category": "orthopedic",
+            "description": "Expert Orthopedic Surgeon with extensive UK training (FRCS Tr & Orth, CCT), specializing in primary and revision joint replacements.",
+            "specialties": [
+                    "Primary Joint Replacement",
+                    "Revision Joint Replacement",
+                    "Knee Arthroscopy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MRCS",
+                    "FRCS (Tr & Orth)",
+                    "CCT (UK)"
+            ],
+            "awards": [
+                    "Best Arthroplasty Research Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 50,
+            "name": "Dr. Harish G Puranik",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.7,
+            "reviews": 290,
+            "image": "initials:HP",
+            "category": "orthopedic",
+            "description": "Consultant Orthopedician and Sports Medicine Specialist with fellowships in UK and Germany, expert in arthroscopic ligament reconstructions.",
+            "specialties": [
+                    "Sports Medicine",
+                    "Arthroscopic Surgery",
+                    "Ligament Reconstruction"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS (Ortho)",
+                    "MSc (Dip) Sports Medicine",
+                    "Fellowship (UK, Germany)"
+            ],
+            "awards": [
+                    "Excellence in Orthopedic Sports Medicine"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 51,
+            "name": "Dr. Darshan Kumar A Jain",
+            "specialty": "Orthopaedics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.8,
+            "reviews": 240,
+            "image": "initials:DJ",
+            "category": "orthopedic",
+            "description": "Highly specialized Hand and Micro-vascular Surgeon with training from Singapore (NUH), expert in reconstructive surgeries of hand, wrist, and elbow.",
+            "specialties": [
+                    "Hand Surgery",
+                    "Microsurgery",
+                    "Wrist & Elbow Reconstruction"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS (Orthopedics)",
+                    "FNB (Hand & Microsurgery)",
+                    "MNAMS",
+                    "Clinical Fellow (NUH, Singapore)"
+            ],
+            "awards": [
+                    "Best Hand Surgeon Research Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 52,
+            "name": "Dr. Chandana R Gowda",
+            "specialty": "Neurology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "13+ Years",
+            "rating": 4.8,
+            "reviews": 310,
+            "image": "initials:CG",
+            "category": "neurology",
+            "description": "Consultant Neurologist specializing in stroke management, epilepsy clinics, and movement disorders diagnosis.",
+            "specialties": [
+                    "Stroke Management",
+                    "Epilepsy Clinic",
+                    "Movement Disorders"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine",
+                    "DM - Neurology"
+            ],
+            "awards": [
+                    "Excellence in Clinical Neurology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 53,
+            "name": "Dr. Mohamed Mujahid Usman",
+            "specialty": "Neuro Surgery",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "17+ Years",
+            "rating": 4.8,
+            "reviews": 420,
+            "image": "initials:MU",
+            "category": "spine",
+            "description": "Expert Neurosurgeon specializing in brain tumors, complex spinal cord surgeries, and skull base resections.",
+            "specialties": [
+                    "Brain Tumor Surgery",
+                    "Spinal Cord Surgery",
+                    "Skull Base Surgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Neurosurgery"
+            ],
+            "awards": [
+                    "Excellence in Neurosurgical Care"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Urdu"
+            ]
+    },
+    {
+            "id": 54,
+            "name": "Dr. Sunil Buddappa",
+            "specialty": "Neuro Surgery",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.7,
+            "reviews": 350,
+            "image": "initials:SB",
+            "category": "spine",
+            "description": "Senior Consultant Neurosurgeon specializing in minimally invasive spine surgeries, head injuries management, and vascular neurosurgery.",
+            "specialties": [
+                    "Minimally Invasive Spine",
+                    "Head Injury Management",
+                    "Vascular Neurosurgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Neurosurgery"
+            ],
+            "awards": [
+                    "Distinguished Neurosurgeon Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 55,
+            "name": "Dr. Padma Sundaram",
+            "specialty": "Pulmonology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "25+ Years",
+            "rating": 4.9,
+            "reviews": 790,
+            "image": "initials:PS",
+            "category": "pulmonology",
+            "description": "Senior Consultant Pulmonologist specializing in tuberculosis care, chronic asthma, COPD, and sleep breathing disorders.",
+            "specialties": [
+                    "Asthma & COPD",
+                    "Tuberculosis Care",
+                    "Sleep Medicine"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - TB & Chest Diseases",
+                    "DNB - Respiratory Medicine"
+            ],
+            "awards": [
+                    "Clinical Excellence in Pulmonology"
+            ],
+            "languages": [
+                    "English",
+                    "Tamil",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 56,
+            "name": "Dr. Bhimasena Rao",
+            "specialty": "Pulmonology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "18+ Years",
+            "rating": 4.7,
+            "reviews": 280,
+            "image": "initials:BR",
+            "category": "pulmonology",
+            "description": "Consultant Pulmonologist specialized in chest infections, diagnostic bronchoscopy, and respiratory failure therapies.",
+            "specialties": [
+                    "Chest Infections",
+                    "Bronchoscopy",
+                    "Respiratory Therapy"
+            ],
+            "education": [
+                    "MBBS",
+                    "DNB - Respiratory Diseases"
+            ],
+            "awards": [
+                    "Service Excellence in Pulmonology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 57,
+            "name": "Dr. Srivatsa Lokeshwaran & Team",
+            "specialty": "Pulmonology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.8,
+            "reviews": 490,
+            "image": "initials:SL",
+            "category": "pulmonology",
+            "description": "Director of Pulmonology and Critical Care with international fellowships from Singapore and Japan, expert in respiratory endoscopy and advanced critical care.",
+            "specialties": [
+                    "Respiratory Endoscopy",
+                    "Critical Care Medicine",
+                    "Interventional Pulmonology"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Pulmonary Medicine",
+                    "Fellowship in Critical Care (Singapore)",
+                    "Fellowship in Endoscopy (Japan)",
+                    "MABIP"
+            ],
+            "awards": [
+                    "Pioneer in Interventional Pulmonology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 58,
+            "name": "Dr. Shivaraj Kumar K V",
+            "specialty": "Pulmonology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.7,
+            "reviews": 210,
+            "image": "initials:SK",
+            "category": "pulmonology",
+            "description": "Consultant in Respiratory Medicine specializing in interstitial lung diseases, pleural disorders, and sleep-related breathing disorders.",
+            "specialties": [
+                    "Interstitial Lung Disease",
+                    "Pleural Disorders",
+                    "Sleep Breathing Disorders"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD",
+                    "DNB - Respiratory Medicine"
+            ],
+            "awards": [
+                    "Excellence in Respiratory Care"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 59,
+            "name": "Dr. Chandrakant K",
+            "specialty": "Medical Gastroenterology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.8,
+            "reviews": 320,
+            "image": "initials:CK",
+            "category": "gastroenterology",
+            "description": "Consultant Medical Gastroenterologist specialized in therapeutic endoscopies, inflammatory bowel disease, and liver cirrhosis care.",
+            "specialties": [
+                    "Therapeutic Endoscopy",
+                    "IBD Management",
+                    "Hepatology"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Internal Medicine",
+                    "DNB - Medical Gastroenterology"
+            ],
+            "awards": [
+                    "Excellence in Gastroenterology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 60,
+            "name": "Dr. Shashikiran B D",
+            "specialty": "Surgical Gastroenterology / General Surgery / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "18+ Years",
+            "rating": 4.8,
+            "reviews": 430,
+            "image": "initials:SB",
+            "category": "gastroenterology",
+            "description": "Consultant Surgical Gastroenterologist and Liver Transplant Surgeon specializing in gastrointestinal cancers, liver transplants, and robotic GI procedures.",
+            "specialties": [
+                    "GI Cancer Surgery",
+                    "Liver Transplantation",
+                    "Robotic GI Surgery"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "MCLS",
+                    "M.Ch - Surgical Gastroenterology"
+            ],
+            "awards": [
+                    "Best Liver Transplant Surgeon Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 61,
+            "name": "Dr. Shashikiran N J",
+            "specialty": "Surgical Gastroenterology / General Surgery / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.7,
+            "reviews": 290,
+            "image": "initials:SN",
+            "category": "gastroenterology",
+            "description": "Expert Minimal Access and Laparoscopic Surgeon trained at AIIMS, Delhi, specialized in bariatric surgeries and advanced keyhole operations.",
+            "specialties": [
+                    "Minimal Access Surgery",
+                    "Bariatric Surgery",
+                    "Laparoscopic Hernia Repair"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "M.Ch - Minimal Access Surgery (AIIMS)"
+            ],
+            "awards": [
+                    "AIIMS Academic Gold Medal"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 62,
+            "name": "Dr. Bhanu Prakash Raju",
+            "specialty": "Surgical Gastroenterology / General Surgery / Robotics",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "13+ Years",
+            "rating": 4.7,
+            "reviews": 190,
+            "image": "initials:BR",
+            "category": "gastroenterology",
+            "description": "Consultant Bariatric and Laparoscopic Surgeon with national fellowship (FNB), expert in metabolic surgeries and keyhole gallbladder removals.",
+            "specialties": [
+                    "Bariatric Surgery",
+                    "Gallbladder Surgery",
+                    "Metabolic Procedures"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "FNB - Minimal Access & Bariatric Surgery"
+            ],
+            "awards": [
+                    "Bariatric Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Telugu",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 63,
+            "name": "Dr. Pradeep C",
+            "specialty": "Internal Medicine",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "25+ Years",
+            "rating": 4.8,
+            "reviews": 690,
+            "image": "initials:PC",
+            "category": "medicine",
+            "description": "Senior Consultant in Internal Medicine specializing in chronic diseases, infectious diseases diagnosis, and geriatric medical care.",
+            "specialties": [
+                    "Chronic Disease Management",
+                    "Infectious Diseases",
+                    "Geriatric Care"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine"
+            ],
+            "awards": [
+                    "Distinguished Physician Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 64,
+            "name": "Dr. G Nasiruddin",
+            "specialty": "Internal Medicine",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "22+ Years",
+            "rating": 4.7,
+            "reviews": 520,
+            "image": "initials:GN",
+            "category": "medicine",
+            "description": "Senior Consultant Physician specializing in diabetes management, hypertension therapies, and complex diagnostic medical cases.",
+            "specialties": [
+                    "Diabetes Care",
+                    "Hypertension Treatment",
+                    "Diagnostic Medicine"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine"
+            ],
+            "awards": [
+                    "Clinical Service Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 65,
+            "name": "Dr. Someshekar Reddy",
+            "specialty": "Endocrinology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "16+ Years",
+            "rating": 4.8,
+            "reviews": 310,
+            "image": "initials:SR",
+            "category": "endocrinology",
+            "description": "Consultant Endocrinologist specializing in thyroid disorders, hormone imbalances, metabolic bone diseases, and advanced diabetes care.",
+            "specialties": [
+                    "Thyroid Management",
+                    "Hormonal Disorders",
+                    "Diabetes Mellitus"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Medicine",
+                    "DM - Endocrinology"
+            ],
+            "awards": [
+                    "Clinical Excellence in Endocrinology"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 66,
+            "name": "Dr. Sanjay A C Reddy",
+            "specialty": "Endocrinology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.7,
+            "reviews": 260,
+            "image": "initials:SR",
+            "category": "endocrinology",
+            "description": "Consultant Physician and Endocrinologist specializing in thyroid management, metabolic health, and general endocrine disorders.",
+            "specialties": [
+                    "Thyroid Care",
+                    "Metabolic Disorders",
+                    "General Medicine"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - General Medicine"
+            ],
+            "awards": [
+                    "Excellence in Metabolic Health Care"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 67,
+            "name": "Dr. Jaidev Yadav",
+            "specialty": "Dermatology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.8,
+            "reviews": 410,
+            "image": "initials:JY",
+            "category": "dermatology",
+            "description": "Expert Dermatologist with laser and cosmetology fellowships, specialized in advanced skincare therapies, chemical peels, and hair restorations.",
+            "specialties": [
+                    "Laser Skin Care",
+                    "Chemical Peels",
+                    "Hair Restoration"
+            ],
+            "education": [
+                    "MD - Dermatology",
+                    "Fellowship (FRGUHS) in Medical Lasers & Cosmetology"
+            ],
+            "awards": [
+                    "Best Aesthetic Dermatologist Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 68,
+            "name": "Dr. Geetha K Patil",
+            "specialty": "Dental Science",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "12+ Years",
+            "rating": 4.8,
+            "reviews": 320,
+            "image": "initials:GP",
+            "category": "dental",
+            "description": "Consultant Dental Surgeon specializing in root canals, cosmetic dentistry, and advanced oral surgical procedures.",
+            "specialties": [
+                    "Root Canal Treatment",
+                    "Cosmetic Dentistry",
+                    "Oral Surgery"
+            ],
+            "education": [
+                    "BDS",
+                    "MDS"
+            ],
+            "awards": [
+                    "Dental Surgeon of the Year"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 69,
+            "name": "Dr. Ravi Manohar",
+            "specialty": "ENT",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "25+ Years",
+            "rating": 4.9,
+            "reviews": 790,
+            "image": "initials:RM",
+            "category": "ent",
+            "description": "Senior ENT Consultant with British FRCS, specialized in ear, nose, throat disorders, and micro-ear reconstructive surgeries.",
+            "specialties": [
+                    "Micro-ear Surgery",
+                    "Sinusitis Therapy",
+                    "Pediatric ENT"
+            ],
+            "education": [
+                    "MBBS",
+                    "DLO",
+                    "FRCS (UK)"
+            ],
+            "awards": [
+                    "Lifetime Achievement in ENT Medicine"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 70,
+            "name": "Dr. Babu M S",
+            "specialty": "ENT",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "14+ Years",
+            "rating": 4.7,
+            "reviews": 190,
+            "image": "initials:BM",
+            "category": "ent",
+            "description": "Consultant ENT Surgeon specializing in clinical ENT procedures, hearing evaluation, and allergic rhinitis management.",
+            "specialties": [
+                    "Clinical ENT Care",
+                    "Hearing Evaluation",
+                    "Allergic Rhinitis Control"
+            ],
+            "education": [
+                    "MBBS",
+                    "DLO"
+            ],
+            "awards": [
+                    "Clinical Excellence in ENT Surgery"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 71,
+            "name": "Dr. Rekha B Patil",
+            "specialty": "Ophthalmology",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.8,
+            "reviews": 350,
+            "image": "initials:RP",
+            "category": "ophthalmology",
+            "description": "Expert Ophthalmologist specializing in cataracts, LASIK refractive surgery, and general vision care treatments.",
+            "specialties": [
+                    "Cataract Surgery",
+                    "LASIK Refractive",
+                    "General Vision Care"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - Ophthalmology"
+            ],
+            "awards": [
+                    "Clinical Vision Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada"
+            ]
+    },
+    {
+            "id": 72,
+            "name": "Dr. Sumanth Raj KB",
+            "specialty": "Vascular Surgery",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "13+ Years",
+            "rating": 4.8,
+            "reviews": 210,
+            "image": "initials:SR",
+            "category": "vascular",
+            "description": "Consultant Vascular Surgeon specialized in endovascular procedures, varicose veins laser treatments, and peripheral arterial diseases.",
+            "specialties": [
+                    "Varicose Veins Laser",
+                    "Endovascular Procedures",
+                    "Peripheral Arterial Care"
+            ],
+            "education": [
+                    "MBBS",
+                    "MS - General Surgery",
+                    "Fellowship in Vascular & Endovascular Surgery"
+            ],
+            "awards": [
+                    "Best Vascular Surgeon Paper Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 73,
+            "name": "Dr. Shankar Kalgudi",
+            "specialty": "Critical Care",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "22+ Years",
+            "rating": 4.9,
+            "reviews": 690,
+            "image": "initials:SK",
+            "category": "critical",
+            "description": "Senior Consultant in Critical Care Medicine with fellowships from Europe and Australia, expert in ICU management, ECMO therapy, and trauma resuscitation.",
+            "specialties": [
+                    "ICU Management",
+                    "ECMO Therapy",
+                    "Trauma Resuscitation"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD",
+                    "IDCCM",
+                    "EDIC (Brussels)",
+                    "FCCM (AUS)",
+                    "FECMO (AUS)"
+            ],
+            "awards": [
+                    "Critical Care Pioneer Award"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    },
+    {
+            "id": 74,
+            "name": "Dr. Amjad Khan",
+            "specialty": "Emergency",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "12+ Years",
+            "rating": 4.7,
+            "reviews": 150,
+            "image": "initials:AK",
+            "category": "emergency",
+            "description": "Consultant Emergency Physician specializing in trauma care, acute cardiac emergencies, and critical patient triage.",
+            "specialties": [
+                    "Trauma Resuscitation",
+                    "Cardiac Emergencies",
+                    "Triage Care"
+            ],
+            "education": [
+                    "MBBS",
+                    "PGDCC - Clinical Cardiology"
+            ],
+            "awards": [
+                    "Emergency Medicine Excellence Award"
+            ],
+            "languages": [
+                    "English",
+                    "Hindi",
+                    "Urdu"
+            ]
+    },
+    {
+            "id": 75,
+            "name": "Dr. Darshan YJ",
+            "specialty": "Psychiatry",
+            "hospital": "Fortis Hospital, Cunningham Road, Bangalore",
+            "experience": "15+ Years",
+            "rating": 4.8,
+            "reviews": 310,
+            "image": "initials:DY",
+            "category": "psychiatry",
+            "description": "Consultant Psychiatrist specialized in clinical psychology, anxiety and depression treatments, stress counseling, and cognitive behavioral therapies.",
+            "specialties": [
+                    "Anxiety & Depression",
+                    "Stress Counseling",
+                    "Cognitive Behavioral Therapy"
+            ],
+            "education": [
+                    "MBBS",
+                    "MD - Psychiatry"
+            ],
+            "awards": [
+                    "Excellence in Mental Health Care"
+            ],
+            "languages": [
+                    "English",
+                    "Kannada",
+                    "Hindi"
+            ]
+    }
+);
+
 // Additional doctors to load on "Load More"
 const moreDoctors = [
     {
@@ -468,6 +2043,29 @@ const BANGLA_TRANSLATIONS = {
     'sarvodaya hospital, faridabad': 'সর্বোদয় হাসপাতাল, ফরিদাবাদ',
     'artemis hospital, gurgaon': 'আর্টেমিস হাসপাতাল, গুরুগাঁও',
     'srv agadi hospital, bangalore': 'এসআরভি আগাদি হাসপাতাল, বেঙ্গালুরু',
+    'fortis hospital, cunningham road, bangalore': 'ফোর্টিস হাসপাতাল, কানিংহাম রোড, বেঙ্গালুরু',
+    'cardio thoracic vascular surgery': 'কার্ডিও থোরাসিক ভাস্কুলার সার্জারি',
+    'urology/andrology / robotics': 'ইউরোলজি/অ্যান্ড্রোলজি/রোবোটিক্স',
+    'nephrology': 'মেডিডেল অনকোলজি',
+    'medical oncology': 'মেডিকেল অনকোলজি',
+    'surgical oncology': 'সার্জিক্যাল অনকোলজি',
+    'gynaecology / uro - gynaecology / gyn- oncology / robotics': 'গাইনোকোলজি / ইউরো-গাইনোকোলজি / গাইন-অনকোলজি / রোবোটিক্স',
+    'orthopaedics': 'অর্থোপেডিকস',
+    'neuro surgery': 'নিউরোলজিক্যাল সার্জারি',
+    'pulmonology': 'পালমোনোলজি',
+    'surgical gastroenterology / general surgery / robotics': 'সার্জিক্যাল গ্যাস্ট্রোএন্টারোলজি / জেনারেল সার্জারি / রোবোটিক্স',
+    'medical gastroenterology': 'মেডিকেল গ্যাস্ট্রোএন্টারোলজি',
+    'internal medicine': 'ইন্টারনাল মেডিসিন',
+    'endocrinology': 'এন্ডোক্রাইনোলজি',
+    'dental science': 'ডেন্টাল সায়েন্স',
+    'ent': 'ইএনটি',
+    'ophthalmology': 'চক্ষু রোগ',
+    'vascular surgery': 'ভাস্কুলার সার্জারি',
+    'critical care': 'ক্রিটিক্যাল কেয়ার',
+    'emergency': 'ইমার্জেন্সি',
+    'psychiatry': 'সাইকিয়াট্রি',
+    'orthopedics & sports medicine': 'অর্থোপেডics এবং ক্রীড়া ওষুধ',
+    'neurology': 'নিউরোলজি',
 
     // Doctor Names
     'dr. rajesh sharma': 'ডাঃ রাজেশ শর্মা',
@@ -647,6 +2245,36 @@ function getSpecialtyGradient(category) {
             return 'linear-gradient(135deg, #8b5cf6, #5b21b6)'; // Purple
         case 'radiology':
             return 'linear-gradient(135deg, #6366f1, #4f46e5)'; // Indigo
+        case 'urology':
+            return 'linear-gradient(135deg, #0284c7, #0369a1)'; // Light Blue
+        case 'nephrology':
+            return 'linear-gradient(135deg, #06b6d4, #0891b2)'; // Cyan
+        case 'pulmonology':
+            return 'linear-gradient(135deg, #475569, #334155)'; // Slate/Gray
+        case 'gastroenterology':
+            return 'linear-gradient(135deg, #f97316, #ea580c)'; // Orange
+        case 'medicine':
+            return 'linear-gradient(135deg, #7c3aed, #6d28d9)'; // Violet
+        case 'endocrinology':
+            return 'linear-gradient(135deg, #f43f5e, #e11d48)'; // Rose
+        case 'dermatology':
+            return 'linear-gradient(135deg, #ec4899, #be185d)'; // Pink/Rose
+        case 'dental':
+            return 'linear-gradient(135deg, #10b981, #047857)'; // Emerald
+        case 'ent':
+            return 'linear-gradient(135deg, #64748b, #334155)'; // Slate
+        case 'ophthalmology':
+            return 'linear-gradient(135deg, #6366f1, #4f46e5)'; // Indigo
+        case 'vascular':
+            return 'linear-gradient(135deg, #b91c1c, #991b1b)'; // Dark Red
+        case 'critical':
+            return 'linear-gradient(135deg, #ef4444, #dc2626)'; // Red
+        case 'emergency':
+            return 'linear-gradient(135deg, #ea580c, #c2410c)'; // Dark Orange
+        case 'psychiatry':
+            return 'linear-gradient(135deg, #d946ef, #c026d3)'; // Fuchsia
+        case 'neurology':
+            return 'linear-gradient(135deg, #3b82f6, #1d4ed8)'; // Blue
         default:
             return 'linear-gradient(135deg, #64748b, #334155)'; // Slate
     }
