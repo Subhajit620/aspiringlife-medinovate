@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Admin workspace for Aspiring Medinovate Healthcare – doctors directory, procedure categories and quick links.">
+    <title>Admin Workspace – Aspiring Medinovate Healthcare</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Sidebar ── */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-logo {
+            padding: 22px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar-logo img { height: 36px; filter: brightness(1.2); }
+
+        .sidebar-logo .brand-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .sidebar-logo .brand-sub { font-size: 0.68rem; color: #94a3b8; }
+
+        /* Profile section in sidebar */
+        .sidebar-profile {
+            padding: 24px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .sidebar-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 auto 12px;
+            border: 3px solid rgba(239,68,68,0.4);
+            overflow: hidden;
+        }
+
+        .sidebar-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .sidebar-name { font-weight: 600; font-size: 0.95rem; color: #f1f5f9; }
+        .sidebar-role {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.68rem;
+            color: #fca5a5;
+            background: rgba(239,68,68,0.12);
+            border: 1px solid rgba(239,68,68,0.3);
+            border-radius: 999px;
+            padding: 2px 10px;
+            margin-top: 6px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* Nav links */
+        .sidebar-nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+
+        .nav-link-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 20px;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link-item:hover {
+            background: rgba(255,255,255,0.06);
+            color: #f1f5f9;
+            border-left-color: #ef4444;
+        }
+
+        .nav-link-item.active {
+            background: rgba(239,68,68,0.12);
+            color: #f87171;
+            border-left-color: #ef4444;
+            font-weight: 600;
+        }
+
+        .nav-link-item i { width: 18px; text-align: center; font-size: 1rem; }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #f87171;
+            background: rgba(248,113,113,0.1);
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .btn-logout:hover { background: rgba(248,113,113,0.2); }
+
+        /* ── Main content ── */
+        .main-content {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 0;
+            transition: margin 0.3s ease;
+        }
+
+        /* ── Top bar ── */
+        .dash-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-greeting {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .topbar-greeting span { color: #ef4444; }
+
+        .topbar-actions { display: flex; align-items: center; gap: 12px; }
+
+        .btn-view-site {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 18px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-view-site:hover {
+            box-shadow: 0 4px 14px rgba(20,184,166,0.35);
+            color: white;
+        }
+
+        /* ── Dashboard body ── */
+        .dash-body { padding: 28px; }
+
+        /* ── Stats cards ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 1200px) { .stats-row { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 576px) { .stats-row { grid-template-columns: 1fr; } }
+
+        .stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover { transform: translateY(-3px); }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .icon-teal    { background: rgba(20,184,166,0.12); color: #0d9488; }
+        .icon-blue    { background: rgba(59,130,246,0.12); color: #2563eb; }
+        .icon-amber   { background: rgba(245,158,11,0.12); color: #d97706; }
+        .icon-rose    { background: rgba(244,63,94,0.12);  color: #e11d48; }
+
+        .stat-info .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1;
+        }
+
+        .stat-info .stat-label {
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .stat-info .stat-hint {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        /* ── Info / notice card ── */
+        .notice-card {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 14px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .notice-card i { color: #d97706; font-size: 1.2rem; margin-top: 2px; }
+        .notice-card h6 { font-size: 0.9rem; font-weight: 700; color: #92400e; margin-bottom: 4px; }
+        .notice-card p { font-size: 0.8rem; color: #92400e; margin: 0; line-height: 1.5; }
+        .notice-card code {
+            background: rgba(146,64,14,0.1);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        /* ── Panel card (reused for tables / lists) ── */
+        .panel-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .panel-card-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .panel-card-header h5 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .panel-card-header .panel-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+
+        .panel-card-body { padding: 8px 24px 20px; }
+
+        /* ── Directory table ── */
+        .directory-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .directory-table th {
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .directory-table td {
+            padding: 12px;
+            border-bottom: 1px solid #f8fafc;
+            vertical-align: middle;
+        }
+        .directory-table tr:hover td { background: #f8fafc; }
+
+        .doc-name-cell { display: flex; align-items: center; gap: 10px; }
+        .doc-avatar-sm {
+            width: 34px; height: 34px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.78rem; font-weight: 700; color: white; flex-shrink: 0;
+        }
+        .doc-name-cell .doc-name { font-weight: 600; color: #0f172a; }
+        .doc-name-cell .doc-spec { font-size: 0.75rem; color: #64748b; }
+
+        .badge-category {
+            display: inline-block;
+            background: rgba(20,184,166,0.1);
+            color: #0d9488;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 999px;
+            text-transform: capitalize;
+        }
+
+        .badge-status { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+        .badge-status span {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+        .badge-verified   { background: rgba(16,185,129,0.12); color: #059669; }
+        .badge-unverified { background: rgba(245,158,11,0.12); color: #b45309; }
+        .badge-active     { background: rgba(59,130,246,0.12); color: #1d4ed8; }
+        .badge-inactive   { background: rgba(239,68,68,0.12); color: #b91c1c; }
+
+        .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .btn-row-action {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-row-action:hover { border-color: #14b8a6; color: #0d9488; }
+        .btn-row-action.danger:hover { border-color: #ef4444; color: #b91c1c; }
+        .btn-row-action:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* ── Quick actions ── */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 992px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .quick-grid { grid-template-columns: 1fr; } }
+
+        .quick-card {
+            background: white;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            text-decoration: none;
+            color: #1e293b;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .quick-card:hover {
+            border-color: #ef4444;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(239,68,68,0.12);
+            color: #b91c1c;
+        }
+
+        .quick-card i {
+            font-size: 2rem;
+            color: #ef4444;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .quick-card .quick-label { font-size: 0.875rem; font-weight: 600; }
+        .quick-card .quick-sub   { font-size: 0.75rem;  color: #64748b; margin-top: 3px; }
+
+        /* ── Procedure chips ── */
+        .procedure-chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .procedure-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .procedure-chip:hover {
+            background: white;
+            border-color: #14b8a6;
+            color: #0d9488;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(20,184,166,0.12);
+        }
+        .procedure-chip i { font-size: 0.9rem; }
+
+        /* ── Mobile toggle ── */
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: #334155;
+            cursor: pointer;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 199;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar          { transform: translateX(-100%); }
+            .sidebar.open     { transform: translateX(0); }
+            .sidebar-overlay.open { display: block; }
+            .main-content     { margin-left: 0; }
+            .sidebar-toggle   { display: block; }
+            .dash-body        { padding: 16px; }
+            .dash-topbar      { padding: 12px 16px; }
+            .topbar-greeting  { font-size: 0.9rem; }
+            .directory-table { font-size: 0.78rem; }
+        }
+
+        @media (max-width: 576px) {
+            .directory-table thead { display: none; }
+            .directory-table tr { display: block; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+            .directory-table td { display: block; border: none; padding: 4px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+            <img src="image/Medical-Logo.webp" alt="Logo">
+            <div>
+                <div class="brand-name">Aspiring Medinovate</div>
+                <div class="brand-sub">Healthcare Pvt Ltd</div>
+            </div>
+        </a>
+
+        <div class="sidebar-profile">
+            <div class="sidebar-avatar" id="sidebarAvatar">A</div>
+            <div class="sidebar-name" id="sidebarName">Loading...</div>
+            <div class="sidebar-role"><i class="fas fa-lock"></i> Admin Workspace</div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-link-item active">
+                <i class="fas fa-th-large"></i> Overview
+            </a>
+            <a href="contact.html" class="nav-link-item">
+                <i class="fas fa-inbox"></i> Patient Inquiries
+            </a>
+            <a href="doctors.html" class="nav-link-item">
+                <i class="fas fa-user-md"></i> Doctors Directory
+            </a>
+            <a href="procedures.html" class="nav-link-item">
+                <i class="fas fa-procedures"></i> Procedures
+            </a>
+            <a href="accommodation.html" class="nav-link-item">
+                <i class="fas fa-hotel"></i> Accommodation
+            </a>
+
+            <a href="dashboard.html" class="nav-link-item">
+                <i class="fas fa-user"></i> My Patient Dashboard
+            </a>
+            <a href="index.html" class="nav-link-item">
+                <i class="fas fa-home"></i> Back to Website
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <!-- Top Bar -->
+        <div class="dash-topbar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="topbar-greeting">
+                    Admin Workspace, <span id="topGreetName">...</span> <i class="fas fa-shield-halved"></i>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <a href="index.html" class="btn-view-site">
+                    <i class="fas fa-arrow-up-right-from-square"></i> <span class="d-none d-sm-inline">View Site</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Body -->
+        <div class="dash-body">
+
+            <!-- Notice: current data-wiring status (honest, not fabricated numbers) -->
+            <div class="notice-card" id="dataSourceNotice">
+                <i class="fas fa-circle-info"></i>
+                <div>
+                    <h6>Live data from the PHP + MongoDB backend</h6>
+                    <p>
+                        Every number below comes from <code>/backend/api/admin/stats.php</code> and
+                        <code>/backend/api/admin/doctors-list.php</code> — a real MongoDB query, not a placeholder.
+                        "Patient Inquiries" (the contact form) still posts to the old system and isn't reflected here yet —
+                        see <code>js/contact-script.js</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon icon-teal"><i class="fas fa-user-md"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statDoctors">0</div>
+                        <div class="stat-label">Doctors Listed</div>
+                        <div class="stat-hint" id="statDoctorsHint"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fas fa-procedures"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statProcedures">0</div>
+                        <div class="stat-label">Procedure Categories</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber"><i class="fas fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statPatients">0</div>
+                        <div class="stat-label">Registered Patients</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-rose"><i class="fas fa-calendar-clock"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statPendingAppointments">0</div>
+                        <div class="stat-label">Pending Appointments</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-icon icon-teal"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statTotalAppointments">0</div>
+                        <div class="stat-label">Total Appointments</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-blue"><i class="fas fa-video"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statOnlineConsultations">0</div>
+                        <div class="stat-label">Online Consultations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-amber"><i class="fas fa-indian-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statRevenue">₹0</div>
+                        <div class="stat-label">Revenue Collected</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon icon-rose"><i class="fas fa-ban"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="statCancelled">0</div>
+                        <div class="stat-label">Cancelled Appointments</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-grid">
+                <a href="doctors.html" class="quick-card">
+                    <i class="fas fa-user-md"></i>
+                    <div class="quick-label">Doctors Directory</div>
+                    <div class="quick-sub">Browse the public listing</div>
+                </a>
+                <a href="procedures.html" class="quick-card">
+                    <i class="fas fa-procedures"></i>
+                    <div class="quick-label">Procedures</div>
+                    <div class="quick-sub">Cardiology, Oncology & more</div>
+                </a>
+                <a href="contact.html" class="quick-card">
+                    <i class="fas fa-inbox"></i>
+                    <div class="quick-label">Patient Inquiries</div>
+                    <div class="quick-sub">Open the contact form</div>
+                </a>
+                <a href="accommodation.html" class="quick-card">
+                    <i class="fas fa-hotel"></i>
+                    <div class="quick-label">Accommodation</div>
+                    <div class="quick-sub">Stays & facilities</div>
+                </a>
+            </div>
+
+            <!-- Contact / Patient Inquiries -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="fas fa-inbox me-2" style="color:#0d9488;"></i>Patient Inquiries</h5>
+                    <span class="panel-sub" id="inquiriesCountLabel">Loading…</span>
+                </div>
+                <div class="panel-card-body" id="inquiriesList"></div>
+            </div>
+
+            <!-- Procedure Categories -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="fas fa-layer-group me-2" style="color:#0d9488;"></i>Procedure Categories</h5>
+                    <span class="panel-sub">Mirrors the "Procedures" menu on the public site</span>
+                </div>
+                <div class="panel-card-body">
+                    <div class="procedure-chip-row" id="procedureChips"></div>
+                </div>
+            </div>
+
+            <!-- Doctors Directory -->
+            <div class="panel-card">
+                <div class="panel-card-header">
+                    <h5><i class="fas fa-user-md me-2" style="color:#0d9488;"></i>Manage Doctors</h5>
+                    <span class="panel-sub" id="doctorsCountLabel">Loading…</span>
+                </div>
+                <div class="panel-card-body" style="overflow-x:auto;">
+                    <table class="directory-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Category</th>
+                                <th>Hospital</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doctorsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div><!-- /.dash-body -->
+    </div><!-- /.main-content -->
+
+    <!-- getSpecialtyGradient() for the avatar chips -->
+    <script src="js/translate.js"></script>
+    <script src="js/api-client.js"></script>
+    <script>
+        // (file:// handling now lives in js/api-client.js, loaded above — it
+        // redirects to the actual dev server port before this ever runs.)
+
+        // ── Access gate ──────────────────────────────────────────────────────
+        // Real RBAC: this calls /backend/api/auth/me.php, which reads the
+        // server-side PHP session. Only a session created by
+        // admin-login.html's /auth/admin-login.php has role === 'admin' —
+        // a patient or doctor session (or no session) is bounced out, unlike
+        // the old version of this page which let any logged-in visitor in.
+        (async function initAdminWorkspace() {
+            const me = await AMH_API.apiFetch('/auth/me.php').catch(() => ({ success: false }));
+            if (!me.success || me.data.role !== 'admin') {
+                window.location.href = 'admin-login.html';
+                return;
+            }
+
+            const name = me.data.name || 'Admin';
+            const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().substring(0, 2);
+            document.getElementById('sidebarName').textContent = name;
+            document.getElementById('sidebarAvatar').textContent = initials;
+            document.getElementById('topGreetName').textContent = name.split(' ')[0];
+
+            loadProcedureCategories();
+            loadStats();
+            loadDoctors();
+            loadInquiries();
+        })();
+
+        // ── Patient inquiries (contact form submissions) ────────────────────
+        async function loadInquiries() {
+            const res = await AMH_API.apiFetch('/admin/contact-messages.php?limit=10').catch(() => null);
+            const messages = res?.data?.messages || [];
+            const unread = res?.data?.unread ?? 0;
+            const total = res?.data?.total ?? 0;
+
+            document.getElementById('inquiriesCountLabel').textContent =
+                total ? `${unread} unread of ${total} total` : 'No inquiries yet';
+
+            document.getElementById('inquiriesList').innerHTML = messages.length
+                ? messages.map(m => `
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 py-2" style="border-bottom:1px solid #f1f5f9;">
+                        <div>
+                            <div class="fw-semibold">
+                                ${m.first_name} ${m.last_name || ''}
+                                ${!m.is_read ? '<span class="badge-status"><span class="badge-unverified">New</span></span>' : ''}
+                            </div>
+                            <div class="small text-muted">${m.email} · ${m.phone} · ${m.country || ''} · ${m.treatment || 'General'}</div>
+                            <div class="small">${m.message}</div>
+                        </div>
+                        ${!m.is_read ? `<button class="btn-row-action" onclick="markInquiryRead('${m.id}')">Mark read</button>` : ''}
+                    </div>
+                `).join('')
+                : '<p class="text-muted small mb-0">No messages submitted through the contact form yet.</p>';
+        }
+
+        async function markInquiryRead(id) {
+            await AMH_API.apiFetch('/admin/contact-message-read.php', { method: 'POST', body: { id } }).catch(() => null);
+            loadInquiries();
+        }
+
+        // ── Procedure categories ────────────────────────────────────────────
+        async function loadProcedureCategories() {
+            const res = await AMH_API.apiFetch('/departments/list.php').catch(() => null);
+            const departments = res?.data?.departments || [];
+            document.getElementById('statProcedures').textContent = departments.length;
+            document.getElementById('procedureChips').innerHTML = departments.map(d => `
+                <span class="procedure-chip"><i class="fas ${d.icon || 'fa-stethoscope'}"></i>${d.name}</span>
+            `).join('') || '<span class="text-muted small">No departments seeded yet — run backend/database/seed.php</span>';
+        }
+
+        // ── Stats (from /backend/api/admin/stats.php) ──────────────────────
+        async function loadStats() {
+            const res = await AMH_API.apiFetch('/admin/stats.php').catch(() => null);
+            if (!res || !res.success) {
+                document.getElementById('dataSourceNotice').innerHTML =
+                    '<i class="fas fa-triangle-exclamation"></i><div><h6>Could not reach the backend</h6><p>Check that the PHP server is running and <code>backend/.env</code> has a valid <code>MONGODB_URI</code>.</p></div>';
+                return;
+            }
+            const s = res.data;
+            document.getElementById('statPatients').textContent = s.total_patients;
+            document.getElementById('statPendingAppointments').textContent = s.pending_appointments;
+            document.getElementById('statTotalAppointments').textContent = s.total_appointments;
+            document.getElementById('statOnlineConsultations').textContent = s.online_consultations;
+            document.getElementById('statRevenue').textContent = '₹' + Number(s.revenue).toLocaleString('en-IN');
+            document.getElementById('statCancelled').textContent = s.cancelled_appointments;
+            document.getElementById('statDoctorsHint').textContent =
+                s.pending_doctor_verification > 0 ? `${s.pending_doctor_verification} pending verification` : '';
+        }
+
+        // ── Doctors table (from /backend/api/admin/doctors-list.php) ───────
+        async function loadDoctors() {
+            const res = await AMH_API.apiFetch('/admin/doctors-list.php?limit=200').catch(() => null);
+            const doctors = res?.data?.doctors || [];
+            document.getElementById('statDoctors').textContent = doctors.length;
+            document.getElementById('doctorsCountLabel').textContent =
+                `${doctors.length} doctor${doctors.length === 1 ? '' : 's'} · verify / activate below`;
+
+            document.getElementById('doctorsTableBody').innerHTML = doctors.map(doc => {
+                const initials = (doc.name || 'Dr').split(' ').filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 2) || 'DR';
+                const gradient = typeof getSpecialtyGradient === 'function' ? getSpecialtyGradient(doc.department_slug || '') : 'linear-gradient(135deg, #0d9488, #0f766e)';
+                return `
+                    <tr data-doctor-id="${doc.id}">
+                        <td>
+                            <div class="doc-name-cell">
+                                <div class="doc-avatar-sm" style="background:${gradient};">${initials}</div>
+                                <div>
+                                    <div class="doc-name">${doc.name}</div>
+                                    <div class="doc-spec">${doc.specialization || ''}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge-category">${doc.department_slug || '—'}</span></td>
+                        <td>${doc.hospital || '—'}</td>
+                        <td>${doc.city || '—'}</td>
+                        <td>
+                            <div class="badge-status">
+                                <span class="${doc.is_verified ? 'badge-verified' : 'badge-unverified'}">${doc.is_verified ? 'Verified' : 'Unverified'}</span>
+                                <span class="${doc.is_active ? 'badge-active' : 'badge-inactive'}">${doc.is_active ? 'Active' : 'Inactive'}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="row-actions">
+                                <button class="btn-row-action" onclick="toggleDoctorStatus('${doc.id}', 'is_verified', ${!doc.is_verified}, '${(doc.name||'').replace(/'/g, "\\'")}')">
+                                    ${doc.is_verified ? 'Unverify' : 'Verify'}
+                                </button>
+                                <button class="btn-row-action danger" onclick="toggleDoctorStatus('${doc.id}', 'is_active', ${!doc.is_active}, '${(doc.name||'').replace(/'/g, "\\'")}')">
+                                    ${doc.is_active ? 'Deactivate' : 'Activate'}
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('') || '<tr><td colspan="6" class="text-center text-muted py-4">No doctors yet — run <code>backend/database/seed.php</code></td></tr>';
+        }
+
+        async function toggleDoctorStatus(id, field, value, name) {
+            // Only confirm when the action turns something OFF (unverify /
+            // deactivate) — those hide the doctor from patients immediately.
+            // Turning something back ON is safe to do without a prompt, so
+            // the common, low-risk action stays a single click.
+            const turningOff = value === false;
+            if (turningOff) {
+                const what = field === 'is_verified' ? 'un-verify' : 'deactivate';
+                const consequence = field === 'is_verified'
+                    ? 'Patients will no longer find them in search results until re-verified.'
+                    : 'They will disappear from the public site immediately and cannot be booked.';
+                if (!confirm(`${what === 'un-verify' ? 'Un-verify' : 'Deactivate'} ${name || 'this doctor'}?\n\n${consequence}`)) {
+                    return;
+                }
+            }
+
+            const res = await AMH_API.apiFetch('/admin/doctors-status.php', {
+                method: 'POST',
+                body: { id, [field]: value },
+            }).catch(() => ({ success: false, message: 'Could not reach the server — please try again.' }));
+
+            if (!res.success) {
+                alert(res.message || 'Could not update doctor status');
+                return;
+            }
+            loadDoctors();
+            loadStats();
+        }
+
+        // ── Sidebar toggle (mobile) ──────────────────────────────────────────
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('open');
+        }
+
+        // ── Logout ────────────────────────────────────────────────────────────
+        function logout() {
+            AMH_API.apiFetch('/auth/logout.php', { method: 'POST' }).finally(() => {
+                window.location.href = 'admin-login.html';
+            });
+        }
+    </script>
+</body>
+</html>

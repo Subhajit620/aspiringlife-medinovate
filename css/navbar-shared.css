@@ -1,0 +1,357 @@
+/* Shared responsive Top Bar & Navbar styles for pages that don't load style-bootstrap.css */
+:root {
+  --primary: #14b8a6;
+  --primary-dark: #0d9488;
+  --accent: #ff7e67;
+  --danger: #ef4444;
+  --dark: #0f172a;
+  --gradient-teal: linear-gradient(135deg, #2dd4bf 0%, #14b8a6 100%);
+  --border-radius-lg: 1rem;
+  --transition: all 0.3s ease;
+  --topbar-height: 42px;
+  --navbar-height: 74px;
+}
+
+.top-bar,
+.navbar {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1050;
+}
+
+.top-bar {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #0f766e 100%) !important;
+  box-shadow: 0 2px 10px rgba(13, 148, 136, 0.22);
+}
+
+.top-bar-inner {
+  min-height: var(--topbar-height);
+}
+
+.top-bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.top-bar-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+.top-bar-link i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.top-bar-btn {
+  padding: 0.24rem 0.85rem !important;
+  font-size: 0.8rem !important;
+  line-height: 1.35;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.22s ease;
+}
+
+.top-bar .btn-outline-light {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.top-bar .btn-outline-light:hover {
+  background: #ffffff;
+  color: var(--primary-dark) !important;
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.top-bar .lang-toggle-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, #f59e0b 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+}
+
+.top-bar > .container,
+.navbar > .container {
+  max-width: 1520px;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+.navbar {
+  top: var(--topbar-height) !important;
+  padding: 0.65rem 0;
+  min-height: var(--navbar-height);
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  border-bottom: 1px solid rgba(20, 184, 166, 0.14);
+}
+
+body {
+  padding-top: calc(var(--topbar-height) + var(--navbar-height)) !important;
+}
+
+.navbar.scrolled {
+  padding: 0.45rem 0;
+  min-height: 64px;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 10px 30px rgba(13, 148, 136, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+}
+
+.navbar-brand {
+  padding: 0;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  height: 46px;
+  width: auto;
+  margin-right: 12px;
+  filter: drop-shadow(0 2px 6px rgba(13, 148, 136, 0.22));
+}
+
+.brand-name {
+  font-size: 1.15rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--dark) 0%, #134e4a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.brand-tagline {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary-dark) !important;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.nav-primary-list {
+  gap: 0.2rem;
+}
+
+.nav-link-modern {
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.48rem 0.82rem !important;
+  border-radius: 999px;
+  position: relative;
+  color: var(--dark) !important;
+  white-space: nowrap;
+  transition: color 0.22s ease, background-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+
+.nav-link-modern:hover {
+  color: var(--primary-dark) !important;
+  background: rgba(20, 184, 166, 0.1);
+}
+
+.nav-link-modern.active {
+  color: #ffffff !important;
+  background: var(--gradient-teal);
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35);
+}
+
+.nav-divider {
+  width: 1px;
+  height: 24px;
+  background: linear-gradient(180deg, transparent, rgba(13, 148, 136, 0.28), transparent);
+  margin: 0 0.35rem;
+}
+
+.nav-link-modern.nav-link-doctor {
+  color: var(--primary-dark) !important;
+  background: rgba(20, 184, 166, 0.09);
+  border: 1px solid rgba(20, 184, 166, 0.32);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem !important;
+}
+
+.nav-link-modern.nav-link-doctor:hover {
+  color: #ffffff !important;
+  background: var(--gradient-teal);
+  border-color: transparent;
+}
+
+.nav-link-modern.text-danger {
+  color: var(--danger) !important;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  padding: 0.45rem 0.85rem !important;
+}
+
+.nav-link-modern.text-danger:hover {
+  color: #ffffff !important;
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.dropdown-menu-modern {
+  border: 1px solid rgba(20, 184, 166, 0.14);
+  border-radius: var(--border-radius-lg);
+  padding: 0.55rem;
+  margin-top: 0.6rem !important;
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(13, 148, 136, 0.08);
+  min-width: 260px;
+}
+
+@media (min-width: 1200px) {
+  .dropdown-menu-modern::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+  }
+
+  .nav-item.dropdown:hover > .dropdown-menu {
+    display: block;
+    margin-top: 0.6rem !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .brand-name { font-size: 1.05rem; }
+  .nav-link-modern { font-size: 0.84rem; padding: 0.44rem 0.62rem !important; }
+  .nav-link-modern.nav-link-doctor,
+  .nav-link-modern.text-danger { padding: 0.42rem 0.72rem !important; }
+}
+
+.navbar-toggler {
+  width: 44px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem !important;
+  background: rgba(20, 184, 166, 0.1) !important;
+  border: 1px solid rgba(20, 184, 166, 0.22) !important;
+}
+
+.navbar-toggler-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
+}
+
+.navbar-toggler-bars span {
+  display: block;
+  height: 2.2px;
+  width: 100%;
+  background: var(--primary-dark);
+  border-radius: 999px;
+  transition: transform 0.25s ease, opacity 0.2s ease, width 0.25s ease;
+  transform-origin: center;
+}
+
+.navbar-toggler-bars span:nth-child(2) {
+  width: 75%;
+  margin-left: auto;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(1) {
+  transform: translateY(5.9px) rotate(45deg);
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(2) {
+  opacity: 0;
+  width: 0;
+}
+
+.navbar-toggler[aria-expanded="true"] .navbar-toggler-bars span:nth-child(3) {
+  transform: translateY(-5.9px) rotate(-45deg);
+}
+
+@media (max-width: 1199.98px) {
+  .top-bar > .container,
+  .navbar > .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-collapse {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 0.85rem;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(20, 184, 166, 0.18);
+    margin-top: 0.85rem;
+    max-height: calc(100vh - 135px);
+    overflow-y: auto;
+  }
+
+  .navbar-collapse .nav-link-modern {
+    padding: 0.65rem 1rem !important;
+    border-radius: 0.7rem;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar-collapse .nav-portal-item { margin-top: 0.35rem; }
+
+  .navbar-collapse .nav-link-doctor,
+  .navbar-collapse .nav-link-modern.text-danger {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --topbar-height: 40px;
+    --navbar-height: 64px;
+  }
+
+  .navbar { padding: 0.45rem 0; }
+  .navbar-logo { height: 38px; margin-right: 9px; }
+  .brand-name { font-size: 1.02rem; }
+  .brand-tagline { font-size: 0.62rem; }
+  .top-bar-btn { padding: 0.2rem 0.6rem !important; font-size: 0.74rem !important; }
+  .top-bar-link { padding: 0.15rem 0.35rem; font-size: 0.78rem; }
+}
+
+@media (max-width: 479.98px) {
+  .top-bar-phone-text { display: none; }
+  .top-bar-actions { gap: 0.35rem !important; }
+  .top-bar-btn { padding: 0.18rem 0.5rem !important; font-size: 0.72rem !important; }
+  .brand-name { font-size: 0.94rem; }
+}

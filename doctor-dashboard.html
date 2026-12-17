@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Doctor workspace — manage appointments, availability and prescriptions.">
+    <title>Doctor Dashboard – Aspiring Medinovate Healthcare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/premium-theme.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f6f8fb; color: #1e293b; min-height: 100vh; overflow-x: hidden; }
+
+        .sidebar { position: fixed; top: 0; left: 0; width: 260px; height: 100vh; background: linear-gradient(180deg, #090e1a 0%, #0f172a 60%, #172338 100%); color: white; display: flex; flex-direction: column; z-index: 200; transition: transform 0.3s ease; box-shadow: 4px 0 24px rgba(0,0,0,0.18); }
+        .sidebar-logo { padding: 22px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .sidebar-logo img { height: 38px; filter: drop-shadow(0 2px 8px rgba(20,184,166,0.3)); }
+        .sidebar-logo .brand-name { font-weight: 700; font-size: 0.92rem; color: #fff; line-height: 1.2; }
+        .sidebar-logo .brand-sub { font-size: 0.68rem; color: #94a3b8; }
+        .sidebar-profile { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.015); }
+        .avatar-wrap { position: relative; flex-shrink: 0; }
+        .sidebar-avatar { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, #14b8a6, #0d9488); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; box-shadow: 0 4px 12px rgba(20,184,166,0.35); border: 2px solid rgba(255,255,255,0.15); }
+        .avatar-online-dot { position: absolute; bottom: -2px; right: -2px; width: 12px; height: 12px; background: #10b981; border: 2px solid #0f172a; border-radius: 50%; }
+        .sidebar-user-info { flex: 1; min-width: 0; }
+        .sidebar-name { font-weight: 700; font-size: 0.9rem; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-role { display: inline-flex; align-items: center; gap: 4px; font-size: 0.65rem; color: #5eead4; background: rgba(20,184,166,0.15); border: 1px solid rgba(20,184,166,0.3); border-radius: 999px; padding: 2px 8px; margin-top: 4px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+        .sidebar-nav { flex: 1; padding: 14px 12px; overflow-y: auto; }
+        .nav-section-title { font-size: 0.65rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; padding: 12px 12px 6px; margin-top: 4px; }
+        .nav-link-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: #94a3b8; text-decoration: none; font-size: 0.85rem; font-weight: 500; border-radius: 10px; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; background: none; border: none; width: 100%; text-align: left; margin-bottom: 3px; }
+        .nav-link-item:hover { background: rgba(255,255,255,0.06); color: #f8fafc; transform: translateX(3px); }
+        .nav-link-item.active { background: linear-gradient(90deg, rgba(13,148,136,0.22) 0%, rgba(13,148,136,0.06) 100%); color: #5eead4; border-left: 3px solid #14b8a6; font-weight: 600; box-shadow: inset 0 0 12px rgba(20,184,166,0.08); }
+        .nav-link-item i { width: 20px; text-align: center; font-size: 0.95rem; transition: transform 0.2s ease; }
+        .nav-link-item:hover i { transform: scale(1.15); color: #2dd4bf; }
+        .nav-count { margin-left: auto; background: rgba(20,184,166,0.22); color: #5eead4; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(20,184,166,0.3); }
+        .nav-link-item.active .nav-count { background: #14b8a6; color: white; border-color: transparent; }
+
+        .sidebar-footer { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.07); background: rgba(0,0,0,0.15); }
+        .sidebar-atlas-status { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+        .status-pulse-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulseGreen 2s infinite; }
+        @keyframes pulseGreen { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
+
+        .btn-logout { display: flex; align-items: center; justify-content: center; gap: 8px; color: #fca5a5; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.25); border-radius: 10px; padding: 9px 16px; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s; width: 100%; }
+        .btn-logout:hover { background: #ef4444; color: white; box-shadow: 0 4px 14px rgba(239,68,68,0.3); border-color: #ef4444; }
+
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+            transition: margin 0.3s ease;
+            background: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .dash-topbar {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .topbar-greeting { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
+        .topbar-greeting span { color: #0d9488; }
+        .btn-view-site { background: linear-gradient(135deg, #14b8a6, #0d9488); color: white; border: none; border-radius: 10px; padding: 8px 18px; font-size: 0.82rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; box-shadow: 0 2px 8px rgba(20,184,166,0.25); }
+        .btn-view-site:hover { color: white; box-shadow: 0 4px 14px rgba(20,184,166,0.35); transform: translateY(-1px); }
+        .dash-body { padding: 28px 32px; }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -6px rgba(15,23,42,0.08);
+            border-color: #cbd5e1;
+        }
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #14b8a6, #3b82f6);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .stat-card:hover::after { opacity: 1; }
+
+        .stat-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            font-size: 1.3rem; flex-shrink: 0;
+        }
+        .icon-teal  { background: linear-gradient(135deg, rgba(20,184,166,0.15), rgba(20,184,166,0.05)); color: #0d9488; border: 1px solid rgba(20,184,166,0.2); }
+        .icon-amber { background: linear-gradient(135deg, rgba(245,158,11,0.15), rgba(245,158,11,0.05)); color: #d97706; border: 1px solid rgba(245,158,11,0.2); }
+        .icon-blue  { background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05)); color: #2563eb; border: 1px solid rgba(59,130,246,0.2); }
+
+        .stat-value { font-size: 1.65rem; font-weight: 800; color: #0f172a; line-height: 1; letter-spacing: -0.02em; }
+        .stat-label { font-size: 0.78rem; color: #64748b; margin-top: 5px; font-weight: 500; }
+
+        .panel-card {
+            background: white;
+            border-radius: 18px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 16px rgba(15,23,42,0.04);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .view-section { display: none; animation: fadeIn 0.25s ease-in-out; }
+        .view-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Notification bell */
+        .bell-wrap { position: relative; }
+        .btn-bell { background: #f8fafc; border: 1px solid #e2e8f0; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #475569; position: relative; transition: all 0.2s; }
+        .btn-bell:hover { background: #f1f5f9; color: #0f172a; }
+        .btn-bell .dot { position: absolute; top: -3px; right: -3px; background: #ef4444; color: white; font-size: 0.62rem; font-weight: 700; border-radius: 999px; padding: 1px 5px; display: none; }
+        .notif-dropdown { display: none; position: absolute; right: 0; top: 48px; width: 340px; max-height: 400px; overflow-y: auto; background: white; border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.15); border: 1px solid #e2e8f0; z-index: 300; }
+        .notif-dropdown.open { display: block; }
+        .notif-item { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; font-size: 0.82rem; }
+        .notif-item.unread { background: #f0fdfa; border-left: 3px solid #0d9488; }
+        .notif-item .notif-title { font-weight: 700; color: #0f172a; }
+        .notif-item .notif-time { font-size: 0.7rem; color: #94a3b8; margin-top: 3px; }
+        .notif-header { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+        .notif-header button { border: none; background: none; color: #0d9488; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+
+        .sidebar-toggle { display: none; background: none; border: none; font-size: 1.3rem; color: #334155; cursor: pointer; }
+        .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 199; }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .sidebar-overlay.open { display: block; }
+            .main-content { margin-left: 0; }
+            .sidebar-toggle { display: block; }
+            .dash-body { padding: 18px; }
+        }
+        .empty-state { text-align: center; padding: 48px 20px; color: #94a3b8; }
+    </style>
+
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- Toast Container -->
+    <div class="amh-toast-container" id="toastContainer"></div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="index.html" class="sidebar-logo">
+            <img src="image/Medical-Logo.webp" alt="Logo">
+            <div>
+                <div class="brand-name">Aspiring Medinovate</div>
+                <div class="brand-sub">Doctor Portal</div>
+            </div>
+        </a>
+        <div class="sidebar-profile">
+            <div class="avatar-wrap">
+                <div class="sidebar-avatar" id="sidebarAvatar">D</div>
+                <span class="avatar-online-dot" title="Doctor Online"></span>
+            </div>
+            <div class="sidebar-user-info">
+                <div class="sidebar-name" id="sidebarName">Loading...</div>
+                <div class="sidebar-role"><i class="fas fa-user-md"></i> Verified Doctor</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Clinical Workspace</div>
+            <button class="nav-link-item active" data-view="today"><i class="fas fa-calendar-day"></i> Today's Consults <span class="nav-count" id="navCountToday"></span></button>
+            <button class="nav-link-item" data-view="upcoming"><i class="fas fa-calendar-alt"></i> Upcoming Requests <span class="nav-count" id="navCountUpcoming"></span></button>
+            <button class="nav-link-item" data-view="completed"><i class="fas fa-circle-check"></i> Completed Consults</button>
+            <button class="nav-link-item" data-view="prescriptions"><i class="fas fa-file-prescription"></i> Issued Prescriptions</button>
+            
+            <div class="nav-section-title">Schedule & Profile</div>
+            <button class="nav-link-item" data-view="schedule"><i class="fas fa-clock"></i> Working Hours & Slots</button>
+            <button class="nav-link-item" onclick="openDocProfileModal()"><i class="fas fa-id-card"></i> Profile & Consultation Fees</button>
+            <button class="nav-link-item" onclick="openDocChangePassModal()"><i class="fas fa-shield-alt"></i> Security & Password</button>
+            
+            <div class="nav-section-title">Public Portal</div>
+            <a href="index.html" class="nav-link-item"><i class="fas fa-globe"></i> Main Website</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-atlas-status">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="status-pulse-dot"></span>
+                    <span class="small fw-semibold text-white" style="font-size:0.75rem;">MongoDB Atlas</span>
+                </div>
+                <span class="badge bg-success bg-opacity-25 text-success rounded-pill px-2" style="font-size:0.65rem;">CONNECTED</span>
+            </div>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-arrow-right-from-bracket"></i> Sign Out</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dash-topbar">
+            <div style="display:flex; align-items:center; gap:14px;">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <div class="topbar-greeting">Welcome, <span id="topGreetName">Doctor</span> 👋</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:14px;">
+                <div class="bell-wrap">
+                    <button class="btn-bell" onclick="toggleNotifDropdown()" title="Notifications"><i class="fas fa-bell"></i><span class="dot" id="notifDot">0</span></button>
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header"><span class="fw-bold small text-dark">Notifications</span><button onclick="markAllNotifsRead()">Mark all read</button></div>
+                        <div id="notifList"></div>
+                    </div>
+                </div>
+                <a href="index.html" class="btn-view-site"><i class="fas fa-arrow-up-right-from-square"></i> <span class="d-none d-sm-inline">Main Site</span></a>
+            </div>
+        </div>
+
+        <div class="dash-body">
+            <div class="stats-row mb-4">
+                <div class="stat-card" onclick="switchView('today')">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon icon-teal d-flex align-items-center justify-content-center"><i class="fas fa-calendar-day"></i></div>
+                        <div class="stat-info"><div class="stat-value" id="statToday">0</div><div class="stat-label">Today's Consultations</div></div>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="switchView('upcoming')">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon icon-amber d-flex align-items-center justify-content-center"><i class="fas fa-hourglass-half"></i></div>
+                        <div class="stat-info"><div class="stat-value" id="statPending">0</div><div class="stat-label">Pending Requests</div></div>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="switchView('completed')">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon icon-blue d-flex align-items-center justify-content-center"><i class="fas fa-circle-check"></i></div>
+                        <div class="stat-info"><div class="stat-value" id="statCompleted">0</div><div class="stat-label">Completed Consults</div></div>
+                    </div>
+                </div>
+                <div class="stat-card" onclick="switchView('prescriptions')">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon icon-rose d-flex align-items-center justify-content-center"><i class="fas fa-file-prescription"></i></div>
+                        <div class="stat-info"><div class="stat-value" id="statPrescriptions">0</div><div class="stat-label">Prescriptions Issued</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Consultations -->
+            <div class="view-section active" id="view-today">
+                <div class="panel-card">
+                    <div class="panel-card-header"><h5><i class="fas fa-calendar-day me-2 text-teal"></i> Today's Appointments</h5></div>
+                    <div class="panel-card-body p-3"><div id="listToday"></div></div>
+                </div>
+            </div>
+
+            <!-- Upcoming -->
+            <div class="view-section" id="view-upcoming">
+                <div class="panel-card">
+                    <div class="panel-card-header"><h5><i class="fas fa-calendar-alt me-2 text-teal"></i> Upcoming Appointments</h5></div>
+                    <div class="panel-card-body p-3"><div id="listUpcoming"></div></div>
+                </div>
+            </div>
+
+            <!-- Completed -->
+            <div class="view-section" id="view-completed">
+                <div class="panel-card">
+                    <div class="panel-card-header"><h5><i class="fas fa-circle-check me-2 text-teal"></i> Completed Appointments</h5></div>
+                    <div class="panel-card-body p-3"><div id="listCompleted"></div></div>
+                </div>
+            </div>
+
+            <!-- Prescriptions History -->
+            <div class="view-section" id="view-prescriptions">
+                <div class="panel-card">
+                    <div class="panel-card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-file-prescription me-2 text-teal"></i> Prescription History</h5>
+                        <button class="btn btn-sm btn-outline-teal rounded-pill px-3" onclick="loadPrescriptions()"><i class="fas fa-rotate me-1"></i> Refresh</button>
+                    </div>
+                    <div class="panel-card-body p-3"><div id="listPrescriptions"></div></div>
+                </div>
+            </div>
+
+            <!-- Weekly Availability -->
+            <div class="view-section" id="view-schedule">
+                <div class="panel-card">
+                    <div class="panel-card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-clock me-2 text-teal"></i> Set Your Working Hours</h5>
+                        <button class="btn btn-sm btn-teal text-white rounded-pill px-3" onclick="saveSchedule()">
+                            <i class="fas fa-save me-1"></i> Save Hours
+                        </button>
+                    </div>
+                    <div class="panel-card-body p-4">
+                        <p class="text-muted small mb-3">Configure days and timing slots for patient bookings. Turn off days when you are unavailable.</p>
+                        <button type="button" class="btn btn-sm btn-outline-secondary mb-3 rounded-pill" onclick="copyMondayToAllDays()">
+                            <i class="fas fa-copy me-1"></i> Apply Monday hours to all working days
+                        </button>
+                        <div id="scheduleRows"></div>
+                        <div id="scheduleSavedMsg" class="small mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Simple, Fast & Professional Prescription Modal ─── -->
+    <div class="modal fade" id="rxModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="modal-header bg-white border-bottom px-4 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="stat-icon icon-teal d-flex align-items-center justify-content-center" style="width:42px;height:42px;border-radius:10px;">
+                            <i class="fas fa-file-prescription"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold text-dark mb-0">Digital Prescription</h5>
+                            <small class="text-muted">Aspiring Medinovate Healthcare</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body p-4" style="max-height: 75vh; overflow-y: auto;">
+                    <input type="hidden" id="rxAppointmentId">
+
+                    <!-- Patient Info Banner (Auto-retrieved) -->
+                    <div class="rx-header-badge" id="rxPatientBanner">
+                        <div>
+                            <div class="fw-bold text-dark" id="rxBannerName">Patient Name: --</div>
+                            <small class="text-muted" id="rxBannerMeta">Date: -- | Doctor: --</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-teal text-white rounded-pill px-3 py-2" id="rxBannerApptId">APT-ID</span>
+                        </div>
+                    </div>
+
+                    <!-- Symptoms / Complaints -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Symptoms & Complaints</label>
+                        <textarea class="form-control rx-input" id="rxSymptoms" rows="2" placeholder="e.g. Fever, persistent dry cough, body aches for 2 days"></textarea>
+                    </div>
+
+                    <!-- Diagnosis (Required) -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Diagnosis <span class="text-danger">*</span></label>
+                        <textarea class="form-control rx-input" id="rxDiagnosis" rows="2" required placeholder="e.g. Acute Viral Upper Respiratory Infection"></textarea>
+                    </div>
+
+                    <!-- Quick Clinical Presets -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark mb-1 d-block"><i class="fas fa-magic text-teal me-1"></i> Quick Presets</label>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" onclick="applyPreset('fever')"><i class="fas fa-thermometer-half text-warning me-1"></i> Viral Fever & URTI</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" onclick="applyPreset('gastro')"><i class="fas fa-capsules text-teal me-1"></i> Acid Reflux / Gastro</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" onclick="applyPreset('htn')"><i class="fas fa-heartbeat text-danger me-1"></i> Hypertension Routine</button>
+                        </div>
+                    </div>
+
+                    <!-- Structured Medicine Section -->
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <label class="form-label fw-bold small text-dark mb-0">Medicines (Rx)</label>
+                            <button type="button" class="btn btn-sm btn-outline-teal rounded-pill px-3" onclick="addMedicineRow()">
+                                <i class="fas fa-plus me-1"></i> Add Medicine
+                            </button>
+                        </div>
+                        <div id="rxMedicinesContainer"></div>
+                    </div>
+
+                    <!-- Doctor's Advice -->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Doctor's Advice & Instructions</label>
+                        <textarea class="form-control rx-input" id="rxAdvice" rows="2" placeholder="e.g. Maintain hydration, take warm fluids, 7-8 hours sleep"></textarea>
+                    </div>
+
+                    <!-- Follow-up Section -->
+                    <div class="row align-items-center bg-light p-3 rounded-3 mb-2">
+                        <div class="col-md-6 mb-2 mb-md-0">
+                            <label class="form-label fw-bold small text-dark mb-1 d-block">Follow-up Required?</label>
+                            <div class="followup-toggle-group">
+                                <button type="button" class="followup-pill active" id="btnFollowupNo" onclick="setFollowup(false)">No</button>
+                                <button type="button" class="followup-pill" id="btnFollowupYes" onclick="setFollowup(true)">Yes</button>
+                            </div>
+                        </div>
+                        <div class="col-md-6" id="followupDateWrap" style="display:none;">
+                            <label class="form-label fw-bold small text-dark mb-1">Follow-up Date</label>
+                            <input type="date" class="form-control rx-input" id="rxFollowUpDate">
+                        </div>
+                    </div>
+
+                    <div id="rxMsg" class="mt-2"></div>
+                </div>
+
+                <div class="modal-footer bg-light px-4 py-3 border-top d-flex justify-content-between">
+                    <button type="button" class="btn btn-light rounded-pill px-4 border" data-bs-dismiss="modal">Cancel</button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-teal rounded-pill px-4" id="rxSaveBtn" onclick="submitPrescription(false)">
+                            <i class="fas fa-save me-1"></i> Save Prescription
+                        </button>
+                        <button type="button" class="btn btn-teal text-white rounded-pill px-4" id="rxSavePdfBtn" onclick="submitPrescription(true)">
+                            <i class="fas fa-file-pdf me-1"></i> Save & Generate PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Profile & Consultation Fees Modal -->
+    <div class="modal fade" id="docProfileModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold text-dark"><i class="fas fa-id-card text-teal me-2"></i>My Profile & Consultation Fees</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">Specialization</label>
+                        <input type="text" class="form-control form-control-sm" id="editDocSpec" placeholder="e.g. Senior Consultant Cardiologist">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">Hospital / Clinic Affiliation</label>
+                        <input type="text" class="form-control form-control-sm" id="editDocHospital" placeholder="e.g. Aspiring Medinovate Main Hospital, Bangalore">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">City</label>
+                        <input type="text" class="form-control form-control-sm" id="editDocCity" placeholder="e.g. Bangalore">
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold small text-dark">In-Person Fee (₹)</label>
+                            <input type="number" class="form-control form-control-sm" id="editDocFee" min="0" placeholder="500">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold small text-dark">Video Consult Fee (₹)</label>
+                            <input type="number" class="form-control form-control-sm" id="editDocVideoFee" min="0" placeholder="500">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">Qualification</label>
+                        <input type="text" class="form-control form-control-sm" id="editDocQual" placeholder="e.g. MBBS, MD, DM (Cardiology)">
+                    </div>
+                    <div id="docProfileMsg"></div>
+                </div>
+                <div class="modal-footer bg-light px-4 py-3 border-top">
+                    <button type="button" class="btn btn-light rounded-pill px-4 border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-teal text-white rounded-pill px-4" id="btnSaveDocProfile" onclick="saveDocProfile()">
+                        <i class="fas fa-save me-1"></i> Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctor Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold text-dark"><i class="fas fa-key text-teal me-2"></i>Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">Current Password</label>
+                        <input type="password" class="form-control form-control-sm" id="docOldPass" placeholder="Enter current password">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">New Password</label>
+                        <input type="password" class="form-control form-control-sm" id="docNewPass" placeholder="Min 6 characters">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small text-dark">Confirm New Password</label>
+                        <input type="password" class="form-control form-control-sm" id="docConfirmPass" placeholder="Repeat new password">
+                    </div>
+                    <div id="docPassMsg"></div>
+                </div>
+                <div class="modal-footer bg-light px-4 py-3 border-top">
+                    <button type="button" class="btn btn-light rounded-pill px-4 border" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-teal text-white rounded-pill px-4" id="btnSaveDocPass" onclick="submitDocChangePass()">
+                        <i class="fas fa-shield-alt me-1"></i> Update Password
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-client.js"></script>
+    <script>
+        const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        let currentDoctorName = '';
+        let apptCache = {};
+        let isFollowupRequired = false;
+
+        const FREQ_OPTIONS = ['Once Daily', 'Twice Daily', 'Three Times Daily', 'Every 6 Hours', 'As Needed'];
+        const INSTR_OPTIONS = ['After Food', 'Before Food', 'With Food', 'At Bedtime', 'As Needed'];
+
+        (async function init() {
+            const me = await AMH_API.apiFetch('/auth/me.php').catch(() => ({ success: false }));
+            if (!me.success || me.data.role !== 'doctor') {
+                window.location.href = 'doctor-login.html';
+                return;
+            }
+            currentDoctorName = me.data.name || 'Doctor';
+            const initials = currentDoctorName.split(' ').map(w => w[0]).join('').toUpperCase().substring(0, 2);
+            document.getElementById('sidebarName').textContent = currentDoctorName;
+            document.getElementById('sidebarAvatar').textContent = initials;
+            document.getElementById('topGreetName').textContent = currentDoctorName;
+
+            document.querySelectorAll('.sidebar-nav [data-view]').forEach(btn => {
+                btn.addEventListener('click', () => switchView(btn.dataset.view));
+            });
+
+            renderScheduleForm();
+            loadSchedule();
+            loadAppointments();
+            loadPrescriptions();
+            loadNotifications();
+        })();
+
+        // ── Toast Utility ──
+        function showToast(msg, type = 'success', title = '') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `amh-toast amh-toast-${type}`;
+            const icon = type === 'success' ? 'fa-check' : (type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle');
+            toast.innerHTML = `
+                <div class="amh-toast-icon"><i class="fas ${icon}"></i></div>
+                <div class="amh-toast-content">
+                    ${title ? `<div class="amh-toast-title">${title}</div>` : ''}
+                    <div class="amh-toast-msg">${msg}</div>
+                </div>
+                <button class="amh-toast-close" onclick="this.closest('.amh-toast').remove()"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // ── View Switching ──
+        function switchView(view) {
+            document.querySelectorAll('.sidebar-nav [data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+            document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${view}`));
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+                document.getElementById('sidebarOverlay').classList.remove('open');
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('open');
+        }
+
+        // ── Notifications ──
+        async function loadNotifications() {
+            const res = await AMH_API.apiFetch('/notifications/list.php').catch(() => null);
+            const notifications = res?.data?.notifications || [];
+            const unread = res?.data?.unread || 0;
+
+            const dot = document.getElementById('notifDot');
+            dot.style.display = unread > 0 ? 'block' : 'none';
+            dot.textContent = unread > 9 ? '9+' : unread;
+
+            document.getElementById('notifList').innerHTML = notifications.length
+                ? notifications.map(n => `
+                    <div class="notif-item ${n.is_read ? '' : 'unread'}">
+                        <div class="notif-title">${n.title}</div>
+                        <div>${n.body}</div>
+                        <div class="notif-time">${n.created_at ? new Date(n.created_at).toLocaleString() : ''}</div>
+                    </div>
+                `).join('')
+                : '<div class="p-3 text-muted small text-center">No notifications yet.</div>';
+        }
+
+        function toggleNotifDropdown() {
+            document.getElementById('notifDropdown').classList.toggle('open');
+        }
+        document.addEventListener('click', (e) => {
+            const wrap = document.querySelector('.bell-wrap');
+            if (wrap && !wrap.contains(e.target)) document.getElementById('notifDropdown').classList.remove('open');
+        });
+
+        async function markAllNotifsRead() {
+            await AMH_API.apiFetch('/notifications/mark-read.php', { method: 'POST', body: {} }).catch(() => null);
+            loadNotifications();
+        }
+
+        // ── Status Badges & Cards ──
+        function statusBadge(status) {
+            return `<span class="appt-badge ${status}">${status}</span>`;
+        }
+
+        function apptCardHtml(a) {
+            const actions = [];
+            if (a.status === 'pending') {
+                actions.push(`<button class="btn-appt accept" onclick="updateAppt('${a.appointment_id}','accept')"><i class="fas fa-check"></i> Accept</button>`);
+                actions.push(`<button class="btn-appt reject" onclick="updateAppt('${a.appointment_id}','reject')"><i class="fas fa-times"></i> Decline</button>`);
+            }
+            if (a.status === 'accepted') {
+                actions.push(`<button class="btn-appt" style="border-color:#10b981;color:#059669;" onclick="updateAppt('${a.appointment_id}','complete')"><i class="fas fa-circle-check"></i> Complete</button>`);
+                // Show the call link when the admin has generated a meeting link
+                // for this booking (works for any visit type), or it's an
+                // online/emergency booking that gets an implicit room.
+                const joinLink = a.meeting_url
+                    || ((a.type === 'online' || a.type === 'emergency')
+                        ? `video-call.html?appointment=${encodeURIComponent(a.appointment_id)}&doctor=${encodeURIComponent(currentDoctorName)}`
+                        : null);
+                if (joinLink) {
+                    actions.push(`<a class="btn-appt video" href="${joinLink}"><i class="fas fa-video"></i> Start Consultation</a>`);
+                }
+            }
+            if (a.status === 'accepted' || a.status === 'completed') {
+                const rxLabel = a.has_prescription ? 'Edit Rx' : 'Create Prescription';
+                actions.push(`<button class="btn-appt rx" onclick="openRxModal('${a.appointment_id}')"><i class="fas fa-file-prescription"></i> ${rxLabel}</button>`);
+                if (a.has_prescription) {
+                    actions.push(`<a class="btn-appt" href="${AMH_API.API_BASE}/prescriptions/pdf.php?appointment_id=${encodeURIComponent(a.appointment_id)}" target="_blank"><i class="fas fa-download"></i> PDF</a>`);
+                }
+            }
+
+            return `
+                <div class="appt-card">
+                    <div class="appt-main">
+                        <div class="appt-patient"><i class="fas fa-user-circle me-1 text-teal"></i> ${a.patient_name}</div>
+                        <div class="appt-meta">
+                            <span><i class="fas fa-calendar-day text-teal"></i> ${a.appointment_date}</span>
+                            <span><i class="fas fa-clock text-teal"></i> ${a.time_slot}</span>
+                            <span><i class="fas fa-laptop-medical text-teal"></i> ${a.type}</span>
+                            <span class="text-muted">ID: ${a.appointment_id}</span>
+                        </div>
+                        ${a.health_problem ? `<div class="appt-meta text-dark"><i class="fas fa-notes-medical text-muted"></i> <strong>Reason:</strong> ${a.health_problem}</div>` : ''}
+                    </div>
+                    <div>${statusBadge(a.status)}</div>
+                    <div class="appt-actions">${actions.join('')}</div>
+                </div>
+            `;
+        }
+
+        function renderList(elId, appointments, emptyText) {
+            appointments.forEach(a => { apptCache[a.appointment_id] = a; });
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.innerHTML = appointments.length
+                ? appointments.map(apptCardHtml).join('')
+                : `<div class="empty-state"><i class="fas fa-calendar-check mb-2" style="font-size:2rem;color:#cbd5e1;"></i><div>${emptyText}</div></div>`;
+        }
+
+        async function loadAppointments() {
+            const [today, upcoming, completed] = await Promise.all([
+                AMH_API.apiFetch('/appointments/list.php?scope=today').catch(() => null),
+                AMH_API.apiFetch('/appointments/list.php?scope=upcoming').catch(() => null),
+                AMH_API.apiFetch('/appointments/list.php?scope=completed').catch(() => null),
+            ]);
+
+            const todayList = today?.data?.appointments || [];
+            const upcomingList = upcoming?.data?.appointments || [];
+            const completedList = completed?.data?.appointments || [];
+
+            renderList('listToday', todayList, 'No appointments scheduled for today.');
+            renderList('listUpcoming', upcomingList, 'No upcoming appointments.');
+            renderList('listCompleted', completedList, 'No completed consultations yet.');
+
+            document.getElementById('statToday').textContent = todayList.length;
+            document.getElementById('statPending').textContent = [...todayList, ...upcomingList].filter(a => a.status === 'pending').length;
+            document.getElementById('statCompleted').textContent = completedList.length;
+
+            const todayCount = document.getElementById('navCountToday');
+            const upcomingCount = document.getElementById('navCountUpcoming');
+            todayCount.textContent = todayList.length || '';
+            upcomingCount.textContent = upcomingList.length || '';
+        }
+
+        async function updateAppt(appointmentId, action) {
+            const confirmMsg = action === 'reject' ? 'Decline this appointment request?' : null;
+            if (confirmMsg && !confirm(confirmMsg)) return;
+
+            const res = await AMH_API.apiFetch('/appointments/update-status.php', {
+                method: 'POST',
+                body: { appointment_id: appointmentId, action },
+            }).catch(() => ({ success: false, message: 'Could not reach server' }));
+
+            if (!res.success) {
+                showToast(res.message || 'Action failed', 'error');
+                return;
+            }
+            showToast(`Appointment status updated successfully.`, 'success');
+            loadAppointments();
+        }
+
+        // ── Prescription System ──
+        function setFollowup(required) {
+            isFollowupRequired = required;
+            document.getElementById('btnFollowupNo').classList.toggle('active', !required);
+            document.getElementById('btnFollowupYes').classList.toggle('active', required);
+            document.getElementById('followupDateWrap').style.display = required ? 'block' : 'none';
+        }
+
+        function addMedicineRow(values = {}) {
+            const container = document.getElementById('rxMedicinesContainer');
+            const row = document.createElement('div');
+            row.className = 'rx-medicine-row bg-white p-2 rounded-3 border mb-2';
+            row.innerHTML = `
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-3">
+                        <input type="text" class="rx-input form-control-sm" placeholder="Medicine Name (e.g. Paracetamol 500mg)" value="${values.name || ''}" data-field="name" required>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="rx-input form-control-sm" placeholder="Dosage (e.g. 1 Tab)" value="${values.dosage || ''}" data-field="dosage">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="rx-select form-select-sm" data-field="frequency">
+                            ${FREQ_OPTIONS.map(opt => `<option value="${opt}" ${values.frequency === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="rx-input form-control-sm" placeholder="Duration (e.g. 5 Days)" value="${values.duration || ''}" data-field="duration">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="rx-select form-select-sm" data-field="instructions">
+                            ${INSTR_OPTIONS.map(opt => `<option value="${opt}" ${values.instructions === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="col-md-1 text-end">
+                        <button type="button" class="btn-remove-med" onclick="this.closest('.rx-medicine-row').remove()" title="Remove Medicine"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function resetRxForm() {
+            document.getElementById('rxSymptoms').value = '';
+            document.getElementById('rxDiagnosis').value = '';
+            document.getElementById('rxAdvice').value = '';
+            document.getElementById('rxFollowUpDate').value = '';
+            document.getElementById('rxMsg').innerHTML = '';
+            document.getElementById('rxMedicinesContainer').innerHTML = '';
+            setFollowup(false);
+        }
+
+        async function openRxModal(appointmentId) {
+            const a = apptCache[appointmentId] || {};
+            resetRxForm();
+            document.getElementById('rxAppointmentId').value = appointmentId;
+            document.getElementById('rxBannerName').textContent = `Patient: ${a.patient_name || 'Patient'}`;
+            document.getElementById('rxBannerMeta').textContent = `Date: ${a.appointment_date || 'Today'} | Time: ${a.time_slot || 'N/A'} | Doctor: Dr. ${currentDoctorName}`;
+            document.getElementById('rxBannerApptId').textContent = appointmentId;
+
+            const modalEl = document.getElementById('rxModal');
+            const modal = new bootstrap.Modal(modalEl);
+            modal.show();
+
+            const res = await AMH_API.apiFetch(`/prescriptions/list.php?appointment_id=${encodeURIComponent(appointmentId)}`).catch(() => null);
+            const rx = res?.data?.prescriptions?.[0];
+
+            if (rx) {
+                document.getElementById('rxSymptoms').value = rx.symptoms || '';
+                document.getElementById('rxDiagnosis').value = rx.diagnosis || '';
+                document.getElementById('rxAdvice').value = rx.advice || '';
+                if (rx.follow_up_date) {
+                    setFollowup(true);
+                    document.getElementById('rxFollowUpDate').value = rx.follow_up_date;
+                }
+                if (rx.medicines && rx.medicines.length) {
+                    rx.medicines.forEach(addMedicineRow);
+                } else {
+                    addMedicineRow();
+                }
+            } else {
+                addMedicineRow();
+            }
+        }
+
+        async function submitPrescription(generatePdf = false) {
+            const appointmentId = document.getElementById('rxAppointmentId').value;
+            const symptoms = document.getElementById('rxSymptoms').value.trim();
+            const diagnosis = document.getElementById('rxDiagnosis').value.trim();
+            const advice = document.getElementById('rxAdvice').value.trim();
+            const followUpDate = isFollowupRequired ? document.getElementById('rxFollowUpDate').value : '';
+            const msgBox = document.getElementById('rxMsg');
+
+            if (!diagnosis) {
+                msgBox.innerHTML = '<div class="alert alert-danger py-2 small mb-0">Please provide a Diagnosis before saving.</div>';
+                return;
+            }
+
+            const medicines = [...document.querySelectorAll('.rx-medicine-row')].map(row => {
+                const get = f => row.querySelector(`[data-field="${f}"]`)?.value.trim() || '';
+                return {
+                    name: get('name'),
+                    dosage: get('dosage'),
+                    frequency: get('frequency'),
+                    duration: get('duration'),
+                    instructions: get('instructions'),
+                };
+            }).filter(m => m.name);
+
+            const saveBtn = document.getElementById('rxSaveBtn');
+            const savePdfBtn = document.getElementById('rxSavePdfBtn');
+            saveBtn.disabled = true;
+            savePdfBtn.disabled = true;
+            msgBox.innerHTML = '<div class="text-teal small"><i class="fas fa-spinner fa-spin me-1"></i> Saving prescription...</div>';
+
+            const res = await AMH_API.apiFetch('/prescriptions/create.php', {
+                method: 'POST',
+                body: {
+                    appointment_id: appointmentId,
+                    symptoms,
+                    diagnosis,
+                    medicines,
+                    advice,
+                    follow_up_required: isFollowupRequired,
+                    follow_up_date: followUpDate,
+                },
+            }).catch(() => ({ success: false, message: 'Connection error' }));
+
+            saveBtn.disabled = false;
+            savePdfBtn.disabled = false;
+
+            if (!res.success) {
+                msgBox.innerHTML = `<div class="alert alert-danger py-2 small mb-0">${res.message || 'Error saving prescription'}</div>`;
+                return;
+            }
+
+            showToast('Prescription saved successfully.', 'success', 'Prescription Saved');
+            bootstrap.Modal.getInstance(document.getElementById('rxModal')).hide();
+            loadAppointments();
+            loadPrescriptions();
+
+            if (generatePdf) {
+                window.open(`${AMH_API.API_BASE}/prescriptions/pdf.php?appointment_id=${encodeURIComponent(appointmentId)}`, '_blank');
+            }
+        }
+
+        // ── Prescription History List ──
+        async function loadPrescriptions() {
+            const res = await AMH_API.apiFetch('/prescriptions/list.php').catch(() => null);
+            const prescriptions = res?.data?.prescriptions || [];
+            document.getElementById('statPrescriptions').textContent = prescriptions.length;
+
+            const listEl = document.getElementById('listPrescriptions');
+            if (!listEl) return;
+
+            if (!prescriptions.length) {
+                listEl.innerHTML = '<div class="empty-state"><i class="fas fa-file-prescription mb-2" style="font-size:2rem;color:#cbd5e1;"></i><div>No prescriptions created yet.</div></div>';
+                return;
+            }
+
+            listEl.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-0">Patient</th>
+                                <th class="border-0">Date</th>
+                                <th class="border-0">Diagnosis</th>
+                                <th class="border-0">Medicines</th>
+                                <th class="border-0 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${prescriptions.map(p => `
+                                <tr>
+                                    <td><strong>${p.patient_name || 'Patient'}</strong></td>
+                                    <td><small class="text-muted">${p.created_at ? new Date(p.created_at).toLocaleDateString() : '—'}</small></td>
+                                    <td><span class="badge bg-light text-dark border">${p.diagnosis || '—'}</span></td>
+                                    <td><small class="text-muted">${(p.medicines || []).length} item(s)</small></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-teal rounded-pill px-3 me-1" onclick="openRxModal('${p.appointment_id}')"><i class="fas fa-edit me-1"></i> Edit</button>
+                                        <a class="btn btn-sm btn-teal text-white rounded-pill px-3" href="${AMH_API.API_BASE}/prescriptions/pdf.php?appointment_id=${encodeURIComponent(p.appointment_id)}" target="_blank"><i class="fas fa-download me-1"></i> PDF</a>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        // ── Weekly Schedule (multi-session: a day can have a morning + evening clinic) ──
+        function sessionRowHtml(start = '09:00', end = '17:00') {
+            return `
+                <div class="session-row d-flex align-items-center gap-2 mb-1">
+                    <input type="time" class="start-time form-control form-control-sm" style="width:118px;" value="${start}">
+                    <span class="text-muted small">to</span>
+                    <input type="time" class="end-time form-control form-control-sm" style="width:118px;" value="${end}">
+                    <button type="button" class="btn btn-sm btn-link text-danger p-0 remove-session-btn" title="Remove session" onclick="removeSession(this)"><i class="fas fa-times"></i></button>
+                </div>`;
+        }
+
+        function renderScheduleForm() {
+            const el = document.getElementById('scheduleRows');
+            el.innerHTML = DAY_NAMES.map((name, dow) => `
+                <div class="schedule-row d-flex align-items-start gap-3 py-3 border-bottom flex-wrap" data-dow="${dow}">
+                    <div class="form-check form-switch mt-1">
+                        <input class="form-check-input day-toggle" type="checkbox" id="day${dow}" checked onchange="onDayToggleChange(this)">
+                    </div>
+                    <div class="schedule-day fw-bold mt-1" style="width:92px;">${name}</div>
+                    <div class="sessions-wrap flex-grow-1" style="min-width:280px;">
+                        ${sessionRowHtml()}
+                        <button type="button" class="btn btn-sm btn-link p-0 add-session-btn text-decoration-none" onclick="addSession(this)"><i class="fas fa-plus me-1"></i>Add session</button>
+                    </div>
+                    <div class="mt-1">
+                        <span class="text-muted small">Slot length</span>
+                        <select class="form-select form-select-sm slot-duration d-inline-block ms-1" style="width:auto;">
+                            <option value="10">10 min</option>
+                            <option value="15">15 min</option>
+                            <option value="30" selected>30 min</option>
+                            <option value="45">45 min</option>
+                            <option value="60">60 min</option>
+                        </select>
+                    </div>
+                    <span class="day-off-label text-muted small mt-1" style="display:none;">(Day Off)</span>
+                </div>
+            `).join('');
+        }
+
+        function addSession(btn) {
+            const wrap = btn.closest('.sessions-wrap');
+            btn.insertAdjacentHTML('beforebegin', sessionRowHtml('14:00', '17:00'));
+        }
+
+        function removeSession(btn) {
+            const wrap = btn.closest('.sessions-wrap');
+            if (wrap.querySelectorAll('.session-row').length > 1) {
+                btn.closest('.session-row').remove();
+            } else {
+                showToast('A working day needs at least one session — turn the day off instead.', 'info');
+            }
+        }
+
+        function readSessions(row) {
+            return [...row.querySelectorAll('.session-row')].map(sr => ({
+                start: sr.querySelector('.start-time').value,
+                end: sr.querySelector('.end-time').value,
+            }));
+        }
+
+        function renderSessions(row, sessions) {
+            const wrap = row.querySelector('.sessions-wrap');
+            const addBtn = wrap.querySelector('.add-session-btn');
+            wrap.querySelectorAll('.session-row').forEach(sr => sr.remove());
+            (sessions.length ? sessions : [{ start: '09:00', end: '17:00' }]).forEach(s => {
+                addBtn.insertAdjacentHTML('beforebegin', sessionRowHtml(s.start || '09:00', s.end || '17:00'));
+            });
+        }
+
+        function onDayToggleChange(checkbox) {
+            const row = checkbox.closest('.schedule-row');
+            const isOff = !checkbox.checked;
+            row.style.opacity = isOff ? '0.45' : '1';
+            row.querySelectorAll('input[type="time"], select, button.add-session-btn, button.remove-session-btn').forEach(el => el.disabled = isOff);
+            row.querySelector('.day-off-label').style.display = isOff ? 'inline' : 'none';
+        }
+
+        function copyMondayToAllDays() {
+            const monday = document.querySelector('.schedule-row[data-dow="1"]');
+            if (!monday) return;
+            const sessions = readSessions(monday);
+            const duration = monday.querySelector('.slot-duration').value;
+            const working = monday.querySelector('.day-toggle').checked;
+
+            document.querySelectorAll('.schedule-row').forEach(row => {
+                if (row.dataset.dow === '1') return;
+                renderSessions(row, sessions);
+                row.querySelector('.slot-duration').value = duration;
+                const toggle = row.querySelector('.day-toggle');
+                toggle.checked = working;
+                onDayToggleChange(toggle);
+            });
+            showToast('Monday hours copied to all days.', 'info');
+        }
+
+        async function loadSchedule() {
+            const res = await AMH_API.apiFetch('/doctor/schedule-get.php').catch(() => null);
+            const schedule = res?.data?.schedule || {};
+            document.querySelectorAll('.schedule-row').forEach(row => {
+                const day = schedule[row.dataset.dow];
+                if (!day) return;
+                const toggle = row.querySelector('.day-toggle');
+                toggle.checked = day.is_working;
+                const sessions = (day.sessions && day.sessions.length)
+                    ? day.sessions
+                    : [{ start: day.start_time || '09:00', end: day.end_time || '17:00' }];
+                renderSessions(row, sessions);
+                row.querySelector('.slot-duration').value = String(day.slot_duration_min || 30);
+                onDayToggleChange(toggle);
+            });
+        }
+
+        // Mirror of the server-side rule in doctor/schedule-save.php so the doctor
+        // sees the problem before the round-trip.
+        function validateScheduleRow(row) {
+            const name = DAY_NAMES[Number(row.dataset.dow)];
+            if (!row.querySelector('.day-toggle').checked) return null;
+            const sessions = readSessions(row)
+                .filter(s => s.start && s.end)
+                .sort((a, b) => a.start.localeCompare(b.start));
+            if (!sessions.length) return `${name}: add a session or turn the day off.`;
+            for (const s of sessions) {
+                if (s.start >= s.end) return `${name}: session ${s.start}–${s.end} ends before it starts.`;
+            }
+            for (let i = 1; i < sessions.length; i++) {
+                if (sessions[i].start < sessions[i - 1].end) return `${name}: sessions overlap.`;
+            }
+            return null;
+        }
+
+        async function saveSchedule() {
+            const msgBox = document.getElementById('scheduleSavedMsg');
+            const rows = [...document.querySelectorAll('.schedule-row')];
+
+            for (const row of rows) {
+                const err = validateScheduleRow(row);
+                if (err) {
+                    msgBox.innerHTML = `<span class="text-danger"><i class="fas fa-exclamation-circle me-1"></i> ${err}</span>`;
+                    return;
+                }
+            }
+
+            msgBox.innerHTML = '<i class="fas fa-spinner fa-spin me-1 text-teal"></i> Saving hours...';
+            const days = rows.map(row => ({
+                day_of_week: Number(row.dataset.dow),
+                is_working: row.querySelector('.day-toggle').checked,
+                sessions: readSessions(row).filter(s => s.start && s.end),
+                slot_duration_min: Number(row.querySelector('.slot-duration').value),
+            }));
+
+            const res = await AMH_API.apiFetch('/doctor/schedule-save.php', {
+                method: 'POST',
+                body: { days },
+            }).catch(() => ({ success: false, message: 'Network error' }));
+
+            if (res.success) {
+                msgBox.innerHTML = '<span class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i> Working hours updated successfully.</span>';
+                showToast('Working hours saved successfully.', 'success');
+                setTimeout(() => { msgBox.innerHTML = ''; }, 3000);
+            } else {
+                msgBox.innerHTML = `<span class="text-danger"><i class="fas fa-exclamation-circle me-1"></i> ${res.message || 'Failed to save'}</span>`;
+            }
+        }
+
+        // ── Quick Prescription Presets ──
+        function applyPreset(type) {
+            document.getElementById('rxMedicinesContainer').innerHTML = '';
+            if (type === 'fever') {
+                document.getElementById('rxDiagnosis').value = 'Acute Viral Upper Respiratory Infection & Fever';
+                document.getElementById('rxAdvice').value = 'Adequate oral fluid intake, steam inhalation twice daily, light diet.';
+                addMedicineRow({ name: 'Paracetamol 650mg', dosage: '1 Tablet', frequency: 'Three Times Daily', duration: '3 Days', instructions: 'After Food' });
+                addMedicineRow({ name: 'Cetirizine 10mg', dosage: '1 Tablet', frequency: 'Once Daily', duration: '5 Days', instructions: 'At Bedtime' });
+                addMedicineRow({ name: 'Vitamin C 500mg (Chewable)', dosage: '1 Tablet', frequency: 'Once Daily', duration: '7 Days', instructions: 'With Food' });
+                setFollowup(true);
+            } else if (type === 'gastro') {
+                document.getElementById('rxDiagnosis').value = 'Acute Gastroesophageal Reflux & Dyspepsia';
+                document.getElementById('rxAdvice').value = 'Avoid spicy/oily food, avoid lying down immediately after meals, drink plenty of water.';
+                addMedicineRow({ name: 'Pantoprazole 40mg', dosage: '1 Capsule', frequency: 'Once Daily', duration: '7 Days', instructions: 'Before Food' });
+                addMedicineRow({ name: 'Domperidone 10mg', dosage: '1 Tablet', frequency: 'Twice Daily', duration: '5 Days', instructions: 'Before Food' });
+                addMedicineRow({ name: 'Antacid Gel Suspension', dosage: '2 Teaspoons', frequency: 'As Needed', duration: '5 Days', instructions: 'After Food' });
+                setFollowup(false);
+            } else if (type === 'htn') {
+                document.getElementById('rxDiagnosis').value = 'Essential Hypertension (Routine Management)';
+                document.getElementById('rxAdvice').value = 'Low sodium diet, regular 30-min walking, daily blood pressure monitoring.';
+                addMedicineRow({ name: 'Telmisartan 40mg', dosage: '1 Tablet', frequency: 'Once Daily', duration: '30 Days', instructions: 'After Food' });
+                addMedicineRow({ name: 'Amlodipine 5mg', dosage: '1 Tablet', frequency: 'Once Daily', duration: '30 Days', instructions: 'After Food' });
+                setFollowup(true);
+            }
+            showToast('Applied clinical prescription template.', 'info');
+        }
+
+        // ── Doctor Profile & Fees Modal Handlers ──
+        async function openDocProfileModal() {
+            const me = await AMH_API.apiFetch('/auth/me.php').catch(() => null);
+            if (me?.data) {
+                const doc = me.data;
+                document.getElementById('editDocSpec').value = doc.specialization || '';
+                document.getElementById('editDocHospital').value = doc.hospital || '';
+                document.getElementById('editDocCity').value = doc.city || 'Bangalore';
+                document.getElementById('editDocFee').value = doc.consultation_fee || 500;
+                document.getElementById('editDocVideoFee').value = doc.video_fee || 500;
+                document.getElementById('editDocQual').value = doc.qualification || 'MBBS, MD';
+            }
+            document.getElementById('docProfileMsg').innerHTML = '';
+            new bootstrap.Modal(document.getElementById('docProfileModal')).show();
+        }
+
+        async function saveDocProfile() {
+            const specialization = document.getElementById('editDocSpec').value.trim();
+            const hospital = document.getElementById('editDocHospital').value.trim();
+            const city = document.getElementById('editDocCity').value.trim();
+            const consultation_fee = Number(document.getElementById('editDocFee').value);
+            const video_fee = Number(document.getElementById('editDocVideoFee').value);
+            const qualification = document.getElementById('editDocQual').value.trim();
+            const msg = document.getElementById('docProfileMsg');
+
+            msg.innerHTML = '<div class="text-teal small"><i class="fas fa-spinner fa-spin me-1"></i> Saving profile...</div>';
+
+            const res = await AMH_API.apiFetch('/doctor/profile-update.php', {
+                method: 'POST',
+                body: { specialization, hospital, city, consultation_fee, video_fee, qualification }
+            }).catch(() => ({ success: false, message: 'Server error' }));
+
+            if (res.success) {
+                msg.innerHTML = '<div class="alert alert-success py-2 small mb-0"><i class="fas fa-check me-1"></i> Profile updated successfully!</div>';
+                showToast('Doctor profile and consultation fees updated.', 'success');
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('docProfileModal')).hide();
+                }, 1200);
+            } else {
+                msg.innerHTML = `<div class="alert alert-danger py-2 small mb-0">${res.message || 'Update failed'}</div>`;
+            }
+        }
+
+        // ── Doctor Change Password Handlers ──
+        function openDocChangePassModal() {
+            document.getElementById('docOldPass').value = '';
+            document.getElementById('docNewPass').value = '';
+            document.getElementById('docConfirmPass').value = '';
+            document.getElementById('docPassMsg').innerHTML = '';
+            new bootstrap.Modal(document.getElementById('changePasswordModal')).show();
+        }
+
+        async function submitDocChangePass() {
+            const old_password = document.getElementById('docOldPass').value;
+            const new_password = document.getElementById('docNewPass').value;
+            const confirm_password = document.getElementById('docConfirmPass').value;
+            const msg = document.getElementById('docPassMsg');
+
+            if (!old_password || !new_password) {
+                msg.innerHTML = '<div class="alert alert-danger py-2 small mb-0">Please fill all password fields.</div>';
+                return;
+            }
+            if (new_password !== confirm_password) {
+                msg.innerHTML = '<div class="alert alert-danger py-2 small mb-0">New password and confirmation do not match.</div>';
+                return;
+            }
+
+            msg.innerHTML = '<div class="text-teal small"><i class="fas fa-spinner fa-spin me-1"></i> Updating password...</div>';
+
+            const res = await AMH_API.apiFetch('/auth/change-password.php', {
+                method: 'POST',
+                body: { old_password, new_password }
+            }).catch(() => ({ success: false, message: 'Server error' }));
+
+            if (res.success) {
+                msg.innerHTML = '<div class="alert alert-success py-2 small mb-0"><i class="fas fa-check me-1"></i> Password changed successfully!</div>';
+                showToast('Password changed successfully.', 'success');
+                setTimeout(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('changePasswordModal')).hide();
+                }, 1200);
+            } else {
+                msg.innerHTML = `<div class="alert alert-danger py-2 small mb-0">${res.message || 'Password change failed'}</div>`;
+            }
+        }
+
+        function logout() {
+            AMH_API.apiFetch('/auth/logout.php', { method: 'POST' }).finally(() => {
+                window.location.href = 'doctor-login.html';
+            });
+        }
+    </script>
+</body>
+</html>
+

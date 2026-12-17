@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
     <meta name="description"
         content="Meet the expert team behind Aspiring Medinovate Healthcare. Our leadership and medical professionals dedicated to your wellness journey in India.">
     <title>Our Team - Aspiring Medinovate Healthcare</title>
@@ -24,89 +25,16 @@
     <link rel="stylesheet" href="css/team.css">
     <!-- Google Translate Script -->
     <script src="js/translate.js"></script>
+    <?php $seoTitle = 'Our Team - Aspiring Medinovate Healthcare'; $seoDescription = 'Meet the expert team behind Aspiring Medinovate Healthcare. Our leadership and medical professionals dedicated to your wellness journey in India.'; include __DIR__ . '/partials/seo-head.php'; ?>
 </head>
 
 <body class="bg-light">
-    <!-- Top Bar -->
-    <div class="top-bar bg-gradient-teal text-white py-2">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <div class="d-flex gap-4 flex-wrap">
-                        <a href="tel:+919051773700" class="text-white text-decoration-none hover-scale">
-                            <i class="fas fa-phone-alt me-1"></i> +91 90517 73700
-                        </a>
-                        <a href="mailto:aspiring.designing@gmail.com"
-                            class="text-white text-decoration-none hover-scale d-none d-md-inline">
-                            <i class="fas fa-envelope me-1"></i> aspiring.designing@gmail.com
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-4 text-md-end mt-2 mt-md-0">
-                                                            <div class="d-flex justify-content-md-end align-items-center gap-2">
-                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium login-trigger">
-                            <i class="fas fa-sign-in-alt me-1"></i>Login
-                        </a>
-                        <a href="#" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 hover-scale fw-medium register-trigger">
-                            <i class="fas fa-user-plus me-1"></i>Register
-                        </a>
-                        <a href="#" class="btn btn-sm rounded-pill px-3 py-1 fw-bold hover-scale lang-toggle-btn" style="background-color: var(--accent, #f59e0b); color: white; border: none;">
-                            à¦¬à¦¾à¦‚à¦²à¦¾
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <div class="logo-container">
-                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
-                </div>
-                <div class="brand-text">
-                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
-                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
-                </div>
-            </a>
-
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-                    <li class="nav-item"><a class="nav-link nav-link-modern" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link nav-link-modern" href="doctors.html">Doctors on board</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link nav-link-modern dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Procedures</a>
-                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
-                            <li><a class="dropdown-item" href="cardiology.html"><i class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
-                            <li><a class="dropdown-item" href="Orthopedics.html"><i class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
-                            <li><a class="dropdown-item" href="Oncology.html"><i class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
-                            <li><a class="dropdown-item" href="Organ-Transplant.html"><i class="fas fa-lungs text-success me-2"></i>Organ Transplant</a></li>
-                            <li><a class="dropdown-item" href="Cosmetic-Surgery.html"><i class="fas fa-cut text-info me-2"></i>Cosmetic Surgery</a></li>
-                            <li><a class="dropdown-item" href="IVF-Treatment.html"><i class="fas fa-baby text-pink me-2"></i>IVF Treatment</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item fw-semibold text-primary" href="procedures.html">View All Procedures <i class="fas fa-arrow-right ms-2"></i></a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a class="nav-link nav-link-modern" href="accommodation.html">Accommodation Facilities</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link nav-link-modern dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">Amenities</a>
-                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
-                            <li><a class="dropdown-item" href="tourist.html"><i class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
-                            <li><a class="dropdown-item active" href="team-member.html"><i class="fas fa-users text-success me-2"></i>Team Members</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-item"><a class="nav-link nav-link-modern" href="about-us.html">About Us</a></li>
-                    <li class="nav-item"><a class="nav-link nav-link-modern" href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <?php
+    $navActive = 'amenities';
+    $navActiveAmenity = 'team-member';
+    include __DIR__ . '/partials/topbar.html';
+    include __DIR__ . '/partials/nav.html';
+    ?>
 
     <!-- Hero Section -->
     <header class="team-hero">
@@ -394,6 +322,7 @@
         </div>
     </div>
 
+    <script src="js/api-client.js"></script>
     <script src="js/auth.js"></script>
 </body>
 

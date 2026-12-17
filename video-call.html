@@ -1,0 +1,1155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <meta name="description" content="Secure, high-definition teleconsultation with verified medical specialists.">
+    <meta name="theme-color" content="#0d9488">
+    <title>Video Consultation â€“ Aspiring Medinovate</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/premium-theme.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f6f8fb; color: #1e293b; min-height: 100vh; overflow-x: hidden; }
+        .text-slate-400 { color: #94a3b8; }
+        .font-mono { font-family: 'Inter', ui-monospace, monospace; }
+
+        /* Teal helpers (premium-theme.css defines the tokens but not these utilities) */
+        .btn-teal { background: #0d9488; border-color: #0d9488; color: #fff; }
+        .btn-teal:hover, .btn-teal:focus { background: #0f766e; border-color: #0f766e; color: #fff; }
+        .btn-outline-teal { border: 1px solid #0d9488; color: #0d9488; background: transparent; }
+        .btn-outline-teal:hover { background: #0d9488; color: #fff; }
+        .text-teal { color: #0d9488 !important; }
+        .bg-teal { background-color: #0d9488 !important; }
+        .icon-teal { background: rgba(20,184,166,.15); color: #0d9488; }
+
+        /* â”€â”€ Lobby â”€â”€ */
+        .lobby-wrapper { max-width: 940px; margin: 40px auto; padding: 0 16px; }
+        .lobby-card { background: #fff; border-radius: 24px; box-shadow: 0 20px 45px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; overflow: hidden; }
+        .lobby-header { background: linear-gradient(135deg, #090e1a 0%, #0f172a 60%, #0d9488 100%); color: #fff; padding: 36px 32px; }
+        .lobby-header h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 6px; }
+        .lobby-header p { opacity: .85; font-size: .95rem; }
+
+        .preview-tile { background: #0f172a; border-radius: 16px; position: relative; overflow: hidden; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; border: 1px solid #334155; }
+        .preview-tile video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+        .preview-overlay { position: absolute; bottom: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .preview-badge { background: rgba(15,23,42,.75); backdrop-filter: blur(8px); color: #fff; font-size: .75rem; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.15); font-weight: 600; }
+        .mic-meter-bar { height: 6px; background: #334155; border-radius: 999px; overflow: hidden; width: 100px; }
+        .mic-meter-fill { height: 100%; width: 0%; background: #10b981; transition: width .1s; }
+
+        /* â”€â”€ Workspace â”€â”€ */
+        .workspace-stage { display: none; position: fixed; inset: 0; background: #090e1a; z-index: 1050; flex-direction: column; }
+        .workspace-stage.active { display: flex; }
+        .workspace-header { background: rgba(15,23,42,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.08); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; color: #fff; z-index: 20; gap: 12px; flex-wrap: wrap; }
+        .consult-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.35); color: #34d399; font-size: .72rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+        .consult-badge.warn { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.35); color: #fbbf24; }
+        .consult-badge.err { background: rgba(239,68,68,.15); border-color: rgba(239,68,68,.35); color: #f87171; }
+        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%{transform:scale(.9);opacity:1} 50%{transform:scale(1.4);opacity:.5} 100%{transform:scale(.9);opacity:1} }
+        .call-timer-box { font-family: 'Inter', monospace; font-size: .9rem; font-weight: 700; color: #f8fafc; background: rgba(255,255,255,.08); padding: 4px 12px; border-radius: 8px; letter-spacing: 1px; }
+
+        .workspace-body { flex: 1; position: relative; display: flex; overflow: hidden; }
+        .video-canvas { flex: 1; position: relative; display: flex; flex-direction: column; padding: 14px; background: #050811; overflow: hidden; }
+
+        /* Grid layout */
+        .stage-grid { flex: 1; display: grid; gap: 12px; align-content: center; justify-content: center; overflow: hidden; }
+        .stage-grid[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+        .stage-grid[data-count="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stage-grid[data-count="3"], .stage-grid[data-count="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .stage-grid[data-count="5"], .stage-grid[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .stage-grid[data-count="7"], .stage-grid[data-count="8"], .stage-grid[data-count="9"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+        /* Spotlight layout */
+        .stage-spotlight { flex: 1; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+        .stage-spotlight .spot-main { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .stage-spotlight .spot-main .video-tile { width: 100%; height: 100%; max-height: 100%; }
+        .stage-spotlight .spot-strip { height: 118px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; flex-shrink: 0; }
+        .stage-spotlight .spot-strip .video-tile { width: 200px; flex-shrink: 0; aspect-ratio: 16/10; }
+
+        .video-tile { position: relative; background: #0f172a; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,.06); min-width: 0; min-height: 0; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; transition: border-color .2s; }
+        .video-tile.speaking { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.35); }
+        .video-tile video { width: 100%; height: 100%; object-fit: cover; background: #0f172a; }
+        .video-tile video.mirror { transform: scaleX(-1); }
+        .video-tile video.contain { object-fit: contain; background: #090e1a; }
+        .tile-avatar { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #cbd5e1; background: #0f172a; }
+        .tile-avatar .circle { width: 62px; height: 62px; border-radius: 50%; background: rgba(20,184,166,.15); color: #2dd4bf; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; }
+        .tile-label { position: absolute; bottom: 10px; left: 10px; background: rgba(15,23,42,.82); backdrop-filter: blur(6px); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: .76rem; font-weight: 600; display: flex; align-items: center; gap: 7px; max-width: calc(100% - 20px); }
+        .tile-label .fa-microphone-slash { color: #f87171; }
+        .tile-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+        .tile-quality { display: flex; align-items: flex-end; gap: 2px; height: 14px; background: rgba(15,23,42,.7); padding: 3px 5px; border-radius: 6px; }
+        .tile-quality i { width: 3px; background: #64748b; border-radius: 1px; }
+        .tile-quality i:nth-child(1){height:4px} .tile-quality i:nth-child(2){height:8px} .tile-quality i:nth-child(3){height:12px}
+        .tile-quality.q-good i { background: #34d399; }
+        .tile-quality.q-fair i:nth-child(-n+2) { background: #fbbf24; }
+        .tile-quality.q-poor i:nth-child(1) { background: #f87171; }
+        .tile-hand { background: rgba(245,158,11,.95); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: .8rem; }
+        .tile-hand.show { display: flex; animation: pulse 1.2s infinite; }
+        .tile-pin-btn { position: absolute; top: 10px; right: 10px; background: rgba(15,23,42,.7); color: #fff; border: none; width: 28px; height: 28px; border-radius: 7px; font-size: .75rem; opacity: 0; transition: opacity .15s; cursor: pointer; }
+        .video-tile:hover .tile-pin-btn { opacity: 1; }
+        .video-tile.pinned .tile-pin-btn { opacity: 1; color: #2dd4bf; }
+
+        .presenting-flag { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(13,148,136,.95); color: #fff; font-size: .78rem; font-weight: 700; padding: 5px 16px; border-radius: 999px; z-index: 6; }
+
+        /* Network banner */
+        .network-banner { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(239,68,68,.95); color: #fff; padding: 6px 18px; border-radius: 999px; font-size: .8rem; font-weight: 600; z-index: 25; display: none; align-items: center; gap: 8px; box-shadow: 0 4px 14px rgba(239,68,68,.4); }
+        .network-banner.show { display: flex; }
+        .network-banner.info { background: rgba(37,99,235,.95); box-shadow: none; }
+
+        /* Reactions */
+        .reaction-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+        .reaction-fly { position: absolute; bottom: 90px; font-size: 2.2rem; animation: flyUp 2.6s ease-out forwards; }
+        @keyframes flyUp { 0%{transform:translateY(0) scale(.6);opacity:0} 15%{opacity:1;transform:translateY(-20px) scale(1)} 100%{transform:translateY(-320px) scale(1.1);opacity:0} }
+
+        /* Controls */
+        .controls-toolbar { margin: 12px auto 0; background: rgba(15,23,42,.94); backdrop-filter: blur(20px); padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; gap: 9px; box-shadow: 0 16px 36px rgba(0,0,0,.6); z-index: 20; flex-wrap: wrap; justify-content: center; }
+        .control-btn { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #1e293b; color: #e2e8f0; border: 1px solid rgba(255,255,255,.08); font-size: 1.05rem; cursor: pointer; transition: all .18s; position: relative; }
+        .control-btn:hover { background: #334155; transform: translateY(-2px); color: #fff; }
+        .control-btn.active { background: #0d9488; color: #fff; border-color: #14b8a6; }
+        .control-btn.muted { background: rgba(239,68,68,.2); color: #ef4444; border-color: rgba(239,68,68,.4); }
+        .control-btn.btn-endcall { background: #ef4444; color: #fff; width: 54px; height: 54px; border-color: transparent; }
+        .control-btn.btn-endcall:hover { background: #dc2626; box-shadow: 0 6px 18px rgba(239,68,68,.4); }
+        .control-badge { position: absolute; top: -3px; right: -3px; background: #ef4444; color: #fff; font-size: .62rem; font-weight: 700; min-width: 17px; height: 17px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+        .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; animation: pulse 1.3s infinite; }
+
+        .reaction-popover { position: absolute; bottom: 62px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,.97); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; padding: 8px; display: none; gap: 4px; z-index: 40; }
+        .reaction-popover.show { display: flex; }
+        .reaction-popover button { background: none; border: none; font-size: 1.4rem; padding: 4px 6px; cursor: pointer; border-radius: 8px; }
+        .reaction-popover button:hover { background: rgba(255,255,255,.1); }
+
+        /* Side panels (chat + participants) */
+        .side-panel { width: 340px; background: #0f172a; border-left: 1px solid rgba(255,255,255,.08); display: none; flex-direction: column; z-index: 20; }
+        .side-panel.active { display: flex; }
+        .panel-head { padding: 15px 18px; border-bottom: 1px solid rgba(255,255,255,.08); color: #fff; font-weight: 700; font-size: .92rem; display: flex; align-items: center; justify-content: space-between; }
+        .chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .chat-msg { background: #1e293b; padding: 9px 13px; border-radius: 14px; color: #cbd5e1; font-size: .84rem; max-width: 90%; border: 1px solid rgba(255,255,255,.05); }
+        .chat-msg.me { background: #0d9488; color: #fff; align-self: flex-end; border-color: transparent; }
+        .chat-msg.system { background: transparent; border: 1px dashed rgba(255,255,255,.15); align-self: center; font-size: .76rem; color: #94a3b8; text-align: center; }
+        .chat-msg .sender { font-size: .67rem; color: #94a3b8; margin-bottom: 2px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
+        .chat-msg.me .sender { color: #ccfbf1; }
+        .chat-input-form { padding: 13px 16px; border-top: 1px solid rgba(255,255,255,.08); display: flex; gap: 8px; }
+
+        .participant-list { flex: 1; overflow-y: auto; padding: 10px; }
+        .participant-row { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #e2e8f0; }
+        .participant-row:hover { background: rgba(255,255,255,.04); }
+        .participant-row .pr-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(20,184,166,.15); color: #2dd4bf; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+        .participant-row .pr-name { flex: 1; font-size: .85rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .participant-row .pr-icons { display: flex; gap: 8px; color: #64748b; font-size: .8rem; }
+        .waiting-room-block { border-top: 1px solid rgba(255,255,255,.08); padding: 12px; }
+        .waiting-room-block h6 { color: #fbbf24; font-size: .74rem; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 8px; }
+        .waiting-person { display: flex; align-items: center; gap: 8px; background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+        .waiting-person .wp-name { flex: 1; font-size: .82rem; color: #fde68a; font-weight: 600; }
+
+        /* Waiting / denied full screens */
+        .fs-overlay { display: none; position: fixed; inset: 0; background: #090e1a; z-index: 1055; align-items: center; justify-content: center; padding: 20px; }
+        .fs-overlay.active { display: flex; }
+        .fs-card { background: #fff; border-radius: 24px; padding: 40px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+        .spinner-ring { width: 54px; height: 54px; border: 4px solid #e2e8f0; border-top-color: #0d9488; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 18px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .side-panel { position: absolute; inset: 0; width: 100%; }
+            .stage-spotlight .spot-strip .video-tile { width: 130px; }
+            .control-btn { width: 42px; height: 42px; font-size: .95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="amh-toast-container" id="toastContainer"></div>
+
+    <!-- â”€â”€â”€ 1. Lobby â”€â”€â”€ -->
+    <div class="container" id="lobbyContainer">
+        <div class="lobby-wrapper">
+            <div class="lobby-card">
+                <div class="lobby-header text-center">
+                    <h2><i class="fas fa-video me-2"></i> Consultation Lobby</h2>
+                    <p id="lobbySubtitle">Check your camera and microphone before entering the secure consultation room.</p>
+                </div>
+
+                <div class="p-4 p-md-5">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                            <div class="preview-tile">
+                                <video id="previewVideo" autoplay playsinline muted></video>
+                                <div id="camOffPlaceholder" class="text-center text-slate-400 p-4" style="display:none;">
+                                    <i class="fas fa-video-slash fa-3x mb-2"></i>
+                                    <div>Camera is turned off</div>
+                                </div>
+                                <div class="preview-overlay">
+                                    <span class="preview-badge" id="previewReadyBadge"><i class="fas fa-circle-notch fa-spin me-1"></i> Checking devicesâ€¦</span>
+                                    <div class="d-flex align-items-center gap-2 bg-dark bg-opacity-75 px-2 py-1 rounded-pill">
+                                        <i class="fas fa-microphone text-teal small"></i>
+                                        <div class="mic-meter-bar"><div class="mic-meter-fill" id="micMeterFill"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-center gap-3 mt-3">
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="toggleLobbyMic" onclick="toggleLobbyMedia('mic')">
+                                    <i class="fas fa-microphone me-1"></i> <span id="lobbyMicText">Mute Mic</span>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="toggleLobbyCam" onclick="toggleLobbyMedia('cam')">
+                                    <i class="fas fa-video me-1"></i> <span id="lobbyCamText">Turn Off Camera</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="bg-light p-4 rounded-4 border mb-4">
+                                <h6 class="fw-bold text-dark mb-3"><i class="fas fa-calendar-check text-teal me-2"></i>Consultation Details</h6>
+                                <div class="small mb-2 text-muted">Participant: <strong class="text-dark" id="lobbyParticipantName">Loadingâ€¦</strong></div>
+                                <div class="small mb-2 text-muted">Role: <span class="badge bg-teal text-white" id="lobbyRoleBadge">â€”</span></div>
+                                <div class="small mb-2 text-muted">Appointment Ref: <strong class="text-dark font-mono" id="lobbyApptId">N/A</strong></div>
+                                <div class="small mb-2 text-muted">With: <strong class="text-dark" id="lobbyCounterparty">â€”</strong></div>
+                                <div class="small text-muted">Encrypted via: <strong class="text-dark">Mediasoup WebRTC Â· DTLS-SRTP</strong></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold text-dark mb-1"><i class="fas fa-camera text-teal me-1"></i> Camera</label>
+                                <select class="form-select form-select-sm" id="lobbyVideoSelect" onchange="changeLobbyDevice('video', this.value)"></select>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label small fw-bold text-dark mb-1"><i class="fas fa-microphone text-teal me-1"></i> Microphone</label>
+                                <select class="form-select form-select-sm" id="lobbyAudioSelect" onchange="changeLobbyDevice('audio', this.value)"></select>
+                            </div>
+
+                            <button class="btn btn-teal text-white w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm" id="btnJoinRoom" onclick="startConsultation()">
+                                <i class="fas fa-door-open me-2"></i> Join Consultation
+                            </button>
+                            <div class="text-center mt-3">
+                                <a href="javascript:history.back()" class="text-muted small text-decoration-none"><i class="fas fa-arrow-left me-1"></i> Back</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- â”€â”€â”€ 2. Workspace â”€â”€â”€ -->
+    <div class="workspace-stage" id="videoConsultStage">
+        <div class="workspace-header">
+            <div class="d-flex align-items-center gap-3">
+                <img src="image/Medical-Logo.webp" alt="Logo" style="height:30px;">
+                <div>
+                    <div class="fw-bold text-white" style="font-size:.95rem;" id="headerConsultTitle">Telemedicine Consultation</div>
+                    <small class="text-slate-400 font-mono" id="roomCodeDisplay">Room: --</small>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <span class="consult-badge" id="connBadge"><span class="pulse-dot"></span> <span id="connBadgeText">Connectingâ€¦</span></span>
+                <div class="call-timer-box" id="callTimer">00:00</div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" id="layoutToggleBtn" onclick="toggleLayout()" title="Switch layout"><i class="fas fa-table-cells-large"></i></button>
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="copyInvite()" title="Copy invite link"><i class="fas fa-link"></i></button>
+                <button class="btn btn-sm btn-outline-light rounded-pill px-3" onclick="toggleFullscreen()" title="Fullscreen"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+
+        <div class="workspace-body">
+            <div class="video-canvas">
+                <div class="network-banner" id="networkBanner"><i class="fas fa-triangle-exclamation"></i> <span id="networkBannerText">Poor connection</span></div>
+                <div class="presenting-flag" id="presentingFlag" style="display:none;"></div>
+
+                <div class="stage-grid" id="stageArea" data-count="1"></div>
+
+                <div class="reaction-layer" id="reactionLayer"></div>
+
+                <div class="controls-toolbar">
+                    <button class="control-btn active" id="micBtn" onclick="toggleMic()" title="Mute / unmute (M)"><i class="fas fa-microphone"></i></button>
+                    <button class="control-btn active" id="camBtn" onclick="toggleCam()" title="Camera on / off (V)"><i class="fas fa-video"></i></button>
+                    <button class="control-btn" id="screenShareBtn" onclick="toggleScreenShare()" title="Share screen (S)"><i class="fas fa-desktop"></i></button>
+                    <div style="position:relative;">
+                        <button class="control-btn" id="reactionBtn" onclick="toggleReactionPopover()" title="Reactions"><i class="fas fa-face-smile"></i></button>
+                        <div class="reaction-popover" id="reactionPopover">
+                            <button onclick="sendReaction('ðŸ‘')">ðŸ‘</button>
+                            <button onclick="sendReaction('ðŸ‘')">ðŸ‘</button>
+                            <button onclick="sendReaction('â¤ï¸')">â¤ï¸</button>
+                            <button onclick="sendReaction('ðŸ˜‚')">ðŸ˜‚</button>
+                            <button onclick="sendReaction('ðŸŽ‰')">ðŸŽ‰</button>
+                            <button onclick="sendReaction('ðŸ˜®')">ðŸ˜®</button>
+                        </div>
+                    </div>
+                    <button class="control-btn" id="handBtn" onclick="toggleHand()" title="Raise hand"><i class="fas fa-hand"></i></button>
+                    <button class="control-btn" id="recordBtn" onclick="toggleRecording()" title="Record consultation"><i class="fas fa-circle"></i></button>
+                    <button class="control-btn" id="participantsBtn" onclick="togglePanel('participants')" title="Participants"><i class="fas fa-users"></i><span class="control-badge" id="participantCount" style="display:none;">0</span></button>
+                    <button class="control-btn" id="chatBtn" onclick="togglePanel('chat')" title="Chat (C)"><i class="fas fa-comment-dots"></i><span class="control-badge" id="chatUnread" style="display:none;">0</span></button>
+                    <button class="control-btn" id="settingsBtn" data-bs-toggle="modal" data-bs-target="#settingsModal" title="Device settings"><i class="fas fa-gear"></i></button>
+                    <button class="control-btn btn-endcall" id="hangupBtn" onclick="confirmEndCall()" title="End consultation (E)"><i class="fas fa-phone-slash"></i></button>
+                </div>
+            </div>
+
+            <!-- Chat panel -->
+            <div class="side-panel" id="chatPanel">
+                <div class="panel-head">
+                    <span><i class="fas fa-comments text-teal me-2"></i>Consultation Chat</span>
+                    <button class="btn btn-link text-white p-0" onclick="togglePanel('chat')"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="chat-messages" id="chatMsgContainer">
+                    <div class="chat-msg system">Messages are private to this consultation session and are not stored after it ends.</div>
+                </div>
+                <form class="chat-input-form" id="chatForm" onsubmit="sendChatMessage(event)">
+                    <input type="text" class="form-control form-control-sm bg-dark border-secondary text-white" id="chatInput" placeholder="Type a messageâ€¦" autocomplete="off" required>
+                    <button type="submit" class="btn btn-sm btn-teal text-white px-3"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+
+            <!-- Participants panel -->
+            <div class="side-panel" id="participantsPanel">
+                <div class="panel-head">
+                    <span><i class="fas fa-users text-teal me-2"></i>Participants (<span id="panelParticipantCount">1</span>)</span>
+                    <button class="btn btn-link text-white p-0" onclick="togglePanel('participants')"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="participant-list" id="participantList"></div>
+                <div class="waiting-room-block" id="waitingRoomBlock" style="display:none;">
+                    <h6><i class="fas fa-hourglass-half me-1"></i> Waiting Room</h6>
+                    <div id="waitingRoomList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- â”€â”€â”€ Patient waiting screen â”€â”€â”€ -->
+    <div class="fs-overlay" id="waitingOverlay">
+        <div class="fs-card">
+            <div class="spinner-ring"></div>
+            <h4 class="fw-bold text-dark mb-2">Waiting for the doctor to admit you</h4>
+            <p class="text-muted small mb-0">You're in the secure waiting room. The consultation will begin as soon as your doctor lets you in.</p>
+            <button class="btn btn-outline-danger btn-sm rounded-pill mt-4 px-4" onclick="leaveFromWaiting()">Leave waiting room</button>
+        </div>
+    </div>
+
+    <!-- â”€â”€â”€ Admission denied â”€â”€â”€ -->
+    <div class="fs-overlay" id="deniedOverlay">
+        <div class="fs-card">
+            <div class="stat-icon mx-auto mb-3" style="width:60px;height:60px;border-radius:50%;background:rgba(239,68,68,.12);color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:1.6rem;"><i class="fas fa-ban"></i></div>
+            <h4 class="fw-bold text-dark mb-2">Not admitted</h4>
+            <p class="text-muted small mb-4">The doctor was unable to admit you to this consultation. Please contact the clinic to reschedule.</p>
+            <a href="dashboard.html" class="btn btn-teal text-white rounded-pill px-4">Return to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- â”€â”€â”€ Call ended â”€â”€â”€ -->
+    <div class="fs-overlay" id="endedStage">
+        <div class="fs-card">
+            <div class="stat-icon mx-auto mb-3" style="width:64px;height:64px;border-radius:50%;font-size:1.8rem;background:rgba(20,184,166,.15);color:#0d9488;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-circle-check"></i>
+            </div>
+            <h4 class="fw-bold text-dark mb-2">Consultation Completed</h4>
+            <p class="text-muted small mb-4">Your video consultation session has ended.</p>
+            <div class="bg-light p-3 rounded-3 mb-4 text-start">
+                <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Total duration:</span><strong id="endedDuration">00:00</strong></div>
+                <div class="d-flex justify-content-between small"><span class="text-muted">Session ID:</span><span class="font-mono text-dark" id="endedSessionId">â€”</span></div>
+            </div>
+            <div class="d-flex flex-column gap-2" id="endedActionButtons"></div>
+        </div>
+    </div>
+
+    <!-- Device Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius:18px;">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold"><i class="fas fa-sliders text-teal me-2"></i>Audio &amp; Video Settings</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark"><i class="fas fa-camera text-teal me-1"></i> Camera</label>
+                        <select class="form-select form-select-sm" id="videoSourceSelect" onchange="applyDeviceChange('video', this.value)"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark"><i class="fas fa-microphone text-teal me-1"></i> Microphone</label>
+                        <select class="form-select form-select-sm" id="audioSourceSelect" onchange="applyDeviceChange('audio', this.value)"></select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-bold small text-dark"><i class="fas fa-volume-high text-teal me-1"></i> Speaker</label>
+                        <select class="form-select form-select-sm" id="audioOutputSelect" onchange="applyDeviceChange('output', this.value)"></select>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center small">
+                        <span class="text-muted">Connection</span>
+                        <span class="font-mono text-dark" id="statsLine">â€“</span>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light px-4 py-3 border-top">
+                    <button type="button" class="btn btn-teal text-white rounded-pill px-4" data-bs-dismiss="modal">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- socket.io + mediasoup-client are vendored locally (js/vendor/) so a
+         video consultation still works when a CDN is blocked, slow or offline.
+         mediasoup-client has no official browser build â€” js/vendor/README.md
+         has the one-line esbuild command to regenerate mediasoup-client.min.js. -->
+    <script src="js/vendor/socket.io.min.js"></script>
+    <script src="js/vendor/mediasoup-client.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/webrtc-client.js"></script>
+
+    <script>
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    //  State
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    const params = new URLSearchParams(location.search);
+    let appointmentId = params.get('appointment') || '';
+    const doctorParam = params.get('doctor') || '';
+
+    let currentUser = null;
+    let myRole = 'patient';               // 'doctor' | 'patient'
+    let myName = 'Participant';
+    let counterpartyName = '';
+    let signalingUrl = location.protocol + '//' + location.hostname + ':4000';
+    let roomToken = 'dev-token';
+    let roomId = '';
+
+    let lobbyStream = null;
+    let call = null;
+    let layout = 'grid';                  // 'grid' | 'spotlight'
+    let pinnedId = null;                  // socketId or 'self'
+    let activeSpeakerId = null;
+    let screenOwnerId = null;             // socketId or 'self' currently presenting
+
+    let isMicOn = true, isCamOn = true, isScreenSharing = false, isHandRaised = false;
+    let callTimerInterval = null, callStartMs = null;
+    let chatUnread = 0, chatOpen = false;
+    let statsInterval = null;
+
+    // recording
+    let mediaRecorder = null, recordedChunks = [], recAudioCtx = null;
+
+    // tiles: id -> { el, video, data }
+    const tiles = new Map();
+    // participants roster: id -> { name, role, micOn, camOn, handRaised, quality }
+    const roster = new Map();
+
+    // â”€â”€ toast â”€â”€
+    function showToast(msg, type = 'success') {
+        const c = document.getElementById('toastContainer');
+        const t = document.createElement('div');
+        t.className = `amh-toast amh-toast-${type}`;
+        t.innerHTML = `<div class="amh-toast-icon"><i class="fas ${type === 'success' ? 'fa-check' : type === 'error' ? 'fa-triangle-exclamation' : 'fa-info-circle'}"></i></div>
+            <div class="amh-toast-content"><div class="amh-toast-msg">${msg}</div></div>
+            <button class="amh-toast-close" onclick="this.closest('.amh-toast').remove()"><i class="fas fa-times"></i></button>`;
+        c.appendChild(t);
+        setTimeout(() => { t.classList.add('hide'); setTimeout(() => t.remove(), 300); }, 3500);
+    }
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const initials = (n) => (n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    //  Init
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    document.addEventListener('DOMContentLoaded', async () => {
+        const me = await AMH_API.apiFetch('/auth/me.php').catch(() => ({ success: false }));
+        if (me.success && me.data) {
+            currentUser = me.data;
+            myName = currentUser.name || myName;
+            myRole = currentUser.role === 'doctor' ? 'doctor' : (currentUser.role === 'admin' ? 'doctor' : 'patient');
+        }
+        document.getElementById('lobbyParticipantName').textContent = myName;
+        document.getElementById('lobbyRoleBadge').textContent = myRole.toUpperCase();
+
+        if (appointmentId) {
+            document.getElementById('lobbyApptId').textContent = appointmentId;
+            const tok = await AMH_API.apiFetch(`/appointments/video-access.php?appointment_id=${encodeURIComponent(appointmentId)}`).catch(() => null);
+            if (tok && tok.success) {
+                roomToken = tok.data.token || 'dev-token';
+                roomId = tok.data.room_id || appointmentId;
+                myRole = tok.data.role || myRole;
+                myName = tok.data.user_name || myName;
+                counterpartyName = myRole === 'doctor' ? (tok.data.patient_name || 'Patient') : (tok.data.doctor_name || 'Doctor');
+                if (tok.data.signaling_url) signalingUrl = tok.data.signaling_url;
+                document.getElementById('lobbyRoleBadge').textContent = myRole.toUpperCase();
+                document.getElementById('lobbyParticipantName').textContent = myName;
+            } else {
+                showToast('Could not verify this appointment. Joining in demo mode.', 'info');
+                roomId = appointmentId;
+            }
+        } else {
+            roomId = doctorParam ? `room-${doctorParam.toLowerCase().replace(/[^a-z0-9]/g, '')}` : 'amh-demo-room';
+            showToast('No appointment reference â€” using a demo room.', 'info');
+        }
+        document.getElementById('lobbyCounterparty').textContent = counterpartyName || 'â€”';
+        document.getElementById('headerConsultTitle').textContent = appointmentId ? `Consultation Â· ${appointmentId}` : 'Telemedicine Consultation';
+
+        await initLobbyPreview();
+        await enumerateDevices();
+        navigator.mediaDevices?.addEventListener?.('devicechange', enumerateDevices);
+    });
+
+    // â”€â”€ Lobby preview â”€â”€
+    async function initLobbyPreview() {
+        const badge = document.getElementById('previewReadyBadge');
+        try {
+            lobbyStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: { width: { ideal: 1280 }, height: { ideal: 720 } } });
+            document.getElementById('previewVideo').srcObject = lobbyStream;
+            badge.innerHTML = '<i class="fas fa-circle-check text-teal me-1"></i> Ready';
+            setupMicMeter(lobbyStream);
+        } catch (err) {
+            console.warn('lobby getUserMedia failed', err);
+            badge.innerHTML = '<i class="fas fa-triangle-exclamation text-warning me-1"></i> No camera/mic';
+            document.getElementById('previewVideo').style.display = 'none';
+            document.getElementById('camOffPlaceholder').style.display = 'block';
+            isCamOn = false; isMicOn = false;
+            showToast('Camera/microphone unavailable. You can still join with audio only if a device connects.', 'info');
+        }
+    }
+
+    let micMeterRAF = null;
+    function setupMicMeter(stream) {
+        try {
+            if (!stream.getAudioTracks().length) return;
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const src = ctx.createMediaStreamSource(stream);
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 64;
+            src.connect(analyser);
+            const data = new Uint8Array(analyser.frequencyBinCount);
+            const fill = document.getElementById('micMeterFill');
+            (function loop() {
+                analyser.getByteFrequencyData(data);
+                const avg = data.reduce((a, b) => a + b, 0) / data.length;
+                if (fill) fill.style.width = Math.min(100, Math.round(avg * 2.5)) + '%';
+                micMeterRAF = requestAnimationFrame(loop);
+            })();
+        } catch (e) { /* meter is cosmetic */ }
+    }
+
+    async function enumerateDevices() {
+        if (!navigator.mediaDevices?.enumerateDevices) return;
+        const devices = await navigator.mediaDevices.enumerateDevices().catch(() => []);
+        const fill = (sel, kind, label) => {
+            const el = document.getElementById(sel);
+            if (!el) return;
+            const cur = el.value;
+            el.innerHTML = '';
+            devices.filter(d => d.kind === kind).forEach((d, i) => {
+                const o = document.createElement('option');
+                o.value = d.deviceId;
+                o.text = d.label || `${label} ${i + 1}`;
+                el.appendChild(o);
+            });
+            if (cur) el.value = cur;
+        };
+        fill('lobbyVideoSelect', 'videoinput', 'Camera');
+        fill('lobbyAudioSelect', 'audioinput', 'Microphone');
+        fill('videoSourceSelect', 'videoinput', 'Camera');
+        fill('audioSourceSelect', 'audioinput', 'Microphone');
+        fill('audioOutputSelect', 'audiooutput', 'Speaker');
+    }
+
+    async function changeLobbyDevice(kind, deviceId) {
+        if (!deviceId) return;
+        try {
+            const constraints = kind === 'video'
+                ? { video: { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }
+                : { audio: { deviceId: { exact: deviceId } }, video: false };
+            const ns = await navigator.mediaDevices.getUserMedia(constraints);
+            const newTrack = kind === 'video' ? ns.getVideoTracks()[0] : ns.getAudioTracks()[0];
+            const oldTrack = kind === 'video' ? lobbyStream.getVideoTracks()[0] : lobbyStream.getAudioTracks()[0];
+            newTrack.enabled = kind === 'video' ? isCamOn : isMicOn;
+            if (oldTrack) { lobbyStream.removeTrack(oldTrack); oldTrack.stop(); }
+            lobbyStream.addTrack(newTrack);
+            document.getElementById('previewVideo').srcObject = lobbyStream;
+        } catch (e) { showToast('Could not switch device', 'error'); }
+    }
+
+    function toggleLobbyMedia(type) {
+        if (!lobbyStream) return;
+        if (type === 'mic') {
+            isMicOn = !isMicOn;
+            lobbyStream.getAudioTracks().forEach(t => t.enabled = isMicOn);
+            document.getElementById('lobbyMicText').textContent = isMicOn ? 'Mute Mic' : 'Unmute Mic';
+            document.getElementById('toggleLobbyMic').classList.toggle('btn-outline-danger', !isMicOn);
+        } else {
+            isCamOn = !isCamOn;
+            lobbyStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
+            document.getElementById('lobbyCamText').textContent = isCamOn ? 'Turn Off Camera' : 'Turn On Camera';
+            document.getElementById('previewVideo').style.display = isCamOn ? 'block' : 'none';
+            document.getElementById('camOffPlaceholder').style.display = isCamOn ? 'none' : 'block';
+        }
+    }
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    //  Join
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    async function startConsultation() {
+        const btn = document.getElementById('btnJoinRoom');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span> Connectingâ€¦';
+        if (micMeterRAF) cancelAnimationFrame(micMeterRAF);
+
+        // socket.io + mediasoup-client are vendored and load synchronously with
+        // the page; if a global is missing the vendor file didn't load at all.
+        if (typeof io === 'undefined' || !window.mediasoupClient) {
+            showToast('The video engine failed to load. Please hard-refresh the page (Ctrl+Shift+R).', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-door-open me-2"></i> Join Consultation';
+            return;
+        }
+
+        document.getElementById('roomCodeDisplay').textContent = `Room: ${roomId}`;
+
+        call = new AMHVideoCall({
+            signalingUrl, roomId, role: myRole, name: myName, token: roomToken,
+            callbacks: {
+                onLocalStream: (s) => attachLocalTile(s),
+                onLocalScreen: (s) => { screenOwnerId = 'self'; isScreenSharing = true; updateScreenUI(); attachScreenTile('self', s); },
+                onLocalScreenEnded: () => { isScreenSharing = false; if (screenOwnerId === 'self') screenOwnerId = null; updateScreenUI(); removeTile('self-screen'); },
+                onRemotePeer: (sid, p) => onRemotePeer(sid, p),
+                onRemoteScreenEnded: (sid) => { if (screenOwnerId === sid) screenOwnerId = null; updateScreenUI(); removeTile(sid + '-screen'); },
+                onPeerJoined: (info) => { upsertRoster(info); showToast(`${info.name} joined`, 'info'); },
+                onPeerLeft: (sid) => { roster.delete(sid); removeTile(sid); removeTile(sid + '-screen'); if (screenOwnerId === sid) { screenOwnerId = null; updateScreenUI(); } renderRoster(); relayout(); },
+                onRoster: (r) => { (r.peers || []).forEach(upsertRoster); renderWaiting(r.waiting || []); renderRoster(); },
+                onWaiting: () => showWaiting(),
+                onAdmitted: () => { hideWaiting(); enterWorkspace(); showToast('You have been admitted', 'success'); },
+                onAdmissionDenied: () => { document.getElementById('waitingOverlay').classList.remove('active'); document.getElementById('deniedOverlay').classList.add('active'); },
+                onPatientWaiting: (peer) => { showToast(`${peer.name} is in the waiting room`, 'info'); if (!chatOpen) togglePanel('participants'); },
+                onCallStarted: (startedAt) => startTimer(startedAt),
+                onCallEnded: () => endCall({ remote: true }),
+                onPeerMedia: (sid, kind, enabled) => { const r = roster.get(sid) || {}; if (kind === 'audio') r.micOn = enabled; if (kind === 'video') r.camOn = enabled; roster.set(sid, r); updateTileStatus(sid); renderRoster(); },
+                onActiveSpeaker: (sid) => setActiveSpeaker(sid),
+                onSignal: (sig) => handleSignal(sig),
+                onChat: (msg) => renderChat(msg),
+                onQuality: (sid, score) => setQuality(sid === 'self' ? 'self' : sid, score),
+                onConnectionStateChange: (state) => setConnState(state),
+                onError: (e) => { console.error(e); showToast(e.message || 'Connection error', 'error'); },
+            },
+        });
+
+        try {
+            setConnState('connecting');
+            const res = await call.join();               // resolves after admit if patient was waiting
+            if (lobbyStream && lobbyStream.getTracks().length) {
+                await call.useExistingStream(lobbyStream); // reuse lobby capture â€” no second permission prompt
+            } else {
+                await call.startLocalMedia({ video: isCamOn, audio: isMicOn }).catch(() => {
+                    showToast('Joined without camera/microphone. Others can still present to you.', 'info');
+                });
+                lobbyStream = call.localStream;
+            }
+            call.toggleMic(isMicOn);
+            call.toggleCamera(isCamOn);
+            hideWaiting();
+            enterWorkspace();
+            setConnState('connected');
+        } catch (e) {
+            console.error('join failed', e);
+            showToast(e.message || 'Could not connect to the consultation server.', 'error');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-door-open me-2"></i> Join Consultation';
+            call = null;
+        }
+    }
+
+    function enterWorkspace() {
+        document.getElementById('lobbyContainer').style.display = 'none';
+        document.getElementById('videoConsultStage').classList.add('active');
+        upsertRoster({ socketId: 'self', name: myName + ' (You)', role: myRole, media: { audio: isMicOn, video: isCamOn } });
+        attachLocalTile(lobbyStream);
+        renderRoster();
+        relayout();
+        bindShortcuts();
+    }
+
+    function showWaiting() { document.getElementById('waitingOverlay').classList.add('active'); }
+    function hideWaiting() { document.getElementById('waitingOverlay').classList.remove('active'); }
+    function leaveFromWaiting() { call?.leave(); location.href = 'dashboard.html'; }
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    //  Tiles / layout
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    function makeTile(id, { name, mirror, contain }) {
+        const el = document.createElement('div');
+        el.className = 'video-tile';
+        el.dataset.id = id;
+        el.innerHTML = `
+            <video autoplay playsinline${id.startsWith('self') ? ' muted' : ''} class="${mirror ? 'mirror' : ''} ${contain ? 'contain' : ''}"></video>
+            <div class="tile-avatar"><div class="circle">${initials(name)}</div><div style="font-size:.8rem;">${esc(name)}</div></div>
+            <div class="tile-top">
+                <div class="tile-quality q-good"><i></i><i></i><i></i></div>
+                <div class="tile-hand"><i class="fas fa-hand"></i></div>
+            </div>
+            <button class="tile-pin-btn" title="Pin / spotlight"><i class="fas fa-thumbtack"></i></button>
+            <div class="tile-label"><span class="lbl-name">${esc(name)}</span> <i class="fas fa-microphone-slash" style="display:none;"></i></div>`;
+        el.querySelector('.tile-pin-btn').onclick = (e) => { e.stopPropagation(); pinTile(id); };
+        el.ondblclick = () => pinTile(id);
+        tiles.set(id, { el, video: el.querySelector('video'), avatar: el.querySelector('.tile-avatar') });
+        return tiles.get(id);
+    }
+
+    function attachLocalTile(stream) {
+        let t = tiles.get('self') || makeTile('self', { name: myName + ' (You)', mirror: true });
+        if (stream) t.video.srcObject = stream;
+        const hasVideo = !!stream && stream.getVideoTracks().some(tr => tr.enabled && tr.readyState === 'live');
+        t.avatar.style.display = (hasVideo && isCamOn) ? 'none' : 'flex';
+        relayout();
+        updateTileStatus('self');
+    }
+
+    function attachScreenTile(ownerId, stream) {
+        const id = ownerId + '-screen';
+        const name = ownerId === 'self' ? 'Your screen' : ((roster.get(ownerId)?.name || 'Participant') + "'s screen");
+        let t = tiles.get(id) || makeTile(id, { name, contain: true });
+        t.video.srcObject = stream;
+        t.avatar.style.display = 'none';
+        layout = 'spotlight';
+        pinnedId = id;
+        relayout();
+    }
+
+    function onRemotePeer(sid, p) {
+        upsertRoster({ socketId: sid, ...p.info });
+        // camera stream
+        if (p.stream && p.stream.getTracks().length) {
+            let t = tiles.get(sid) || makeTile(sid, { name: roster.get(sid)?.name || 'Participant' });
+            if (t.video.srcObject !== p.stream) t.video.srcObject = p.stream;
+            const hasVideo = p.stream.getVideoTracks().length > 0;
+            t.avatar.style.display = hasVideo ? 'none' : 'flex';
+        }
+        // screen stream
+        if (p.hasScreen) {
+            screenOwnerId = sid;
+            updateScreenUI();
+            attachScreenTile(sid, p.screenStream);
+        }
+        updateTileStatus(sid);
+        renderRoster();
+        relayout();
+    }
+
+    function removeTile(id) {
+        const t = tiles.get(id);
+        if (t) { t.el.remove(); tiles.delete(id); }
+        if (pinnedId === id) { pinnedId = null; if (id.endsWith('-screen')) layout = 'grid'; }
+        relayout();
+    }
+
+    function pinTile(id) {
+        if (pinnedId === id) { pinnedId = null; layout = 'grid'; }
+        else { pinnedId = id; layout = 'spotlight'; }
+        relayout();
+    }
+
+    function toggleLayout() {
+        layout = layout === 'grid' ? 'spotlight' : 'grid';
+        if (layout === 'spotlight' && !pinnedId) pinnedId = screenOwnerId ? screenOwnerId + '-screen' : (firstRemoteTileId() || 'self');
+        relayout();
+    }
+
+    function firstRemoteTileId() {
+        for (const id of tiles.keys()) if (id !== 'self' && !id.endsWith('-screen')) return id;
+        return null;
+    }
+
+    function relayout() {
+        const area = document.getElementById('stageArea');
+        const allIds = [...tiles.keys()];
+        document.getElementById('layoutToggleBtn').innerHTML = layout === 'grid'
+            ? '<i class="fas fa-table-cells-large"></i>' : '<i class="fas fa-square"></i>';
+
+        // auto spotlight if someone is presenting
+        let spotId = pinnedId;
+        if (screenOwnerId && tiles.has(screenOwnerId + '-screen') && !pinnedId) { spotId = screenOwnerId + '-screen'; layout = 'spotlight'; }
+
+        if (layout === 'spotlight' && spotId && tiles.has(spotId)) {
+            area.className = 'stage-spotlight';
+            area.dataset.count = allIds.length;
+            area.innerHTML = '';
+            const main = document.createElement('div'); main.className = 'spot-main';
+            const strip = document.createElement('div'); strip.className = 'spot-strip';
+            allIds.forEach(id => {
+                const t = tiles.get(id);
+                t.el.classList.toggle('pinned', id === spotId);
+                (id === spotId ? main : strip).appendChild(t.el);
+            });
+            area.appendChild(main);
+            if (allIds.length > 1) area.appendChild(strip);
+        } else {
+            layout = 'grid';
+            area.className = 'stage-grid';
+            area.dataset.count = allIds.length || 1;
+            area.innerHTML = '';
+            allIds.forEach(id => { tiles.get(id).el.classList.remove('pinned'); area.appendChild(tiles.get(id).el); });
+        }
+        applyActiveSpeakerClasses();
+    }
+
+    function updateScreenUI() {
+        const flag = document.getElementById('presentingFlag');
+        if (screenOwnerId) {
+            const who = screenOwnerId === 'self' ? 'You are' : ((roster.get(screenOwnerId)?.name || 'Someone') + ' is');
+            flag.textContent = `${who} presenting`;
+            flag.style.display = 'block';
+        } else {
+            flag.style.display = 'none';
+        }
+        document.getElementById('screenShareBtn').classList.toggle('active', isScreenSharing);
+    }
+
+    // â”€â”€ roster / participants â”€â”€
+    function upsertRoster(info) {
+        if (!info || !info.socketId) return;
+        const r = roster.get(info.socketId) || {};
+        r.name = info.name || r.name || 'Participant';
+        r.role = info.role || r.role;
+        if (info.media) { r.micOn = info.media.audio; r.camOn = info.media.video; }
+        if (info.handRaised != null) r.handRaised = info.handRaised;
+        roster.set(info.socketId, r);
+        const tn = tiles.get(info.socketId);
+        if (tn) { tn.el.querySelector('.lbl-name').textContent = r.name; tn.avatar.lastElementChild.textContent = r.name; }
+    }
+
+    function renderRoster() {
+        const list = document.getElementById('participantList');
+        list.innerHTML = '';
+        const ids = ['self', ...[...roster.keys()].filter(id => id !== 'self')];
+        let n = 0;
+        ids.forEach(id => {
+            const r = roster.get(id); if (!r) return;
+            n++;
+            const row = document.createElement('div');
+            row.className = 'participant-row';
+            const canPin = tiles.has(id);
+            row.innerHTML = `
+                <div class="pr-avatar">${initials(r.name)}</div>
+                <div class="pr-name">${esc(r.name)}${r.role === 'doctor' ? ' Â· Dr' : ''}</div>
+                <div class="pr-icons">
+                    ${r.handRaised ? '<i class="fas fa-hand text-warning"></i>' : ''}
+                    <i class="fas ${r.micOn === false ? 'fa-microphone-slash text-danger' : 'fa-microphone'}"></i>
+                    <i class="fas ${r.camOn === false ? 'fa-video-slash text-danger' : 'fa-video'}"></i>
+                    ${canPin ? `<i class="fas fa-thumbtack" role="button" style="cursor:pointer" onclick="pinTile('${id}')"></i>` : ''}
+                </div>`;
+            list.appendChild(row);
+        });
+        document.getElementById('panelParticipantCount').textContent = n;
+        const badge = document.getElementById('participantCount');
+        badge.textContent = n;
+        badge.style.display = n > 1 ? 'flex' : 'none';
+    }
+
+    function renderWaiting(waiting) {
+        const block = document.getElementById('waitingRoomBlock');
+        const listEl = document.getElementById('waitingRoomList');
+        if (myRole !== 'doctor' || !waiting.length) { block.style.display = 'none'; listEl.innerHTML = ''; return; }
+        block.style.display = 'block';
+        listEl.innerHTML = '';
+        waiting.forEach(w => {
+            const d = document.createElement('div');
+            d.className = 'waiting-person';
+            d.innerHTML = `<div class="pr-avatar">${initials(w.name)}</div>
+                <div class="wp-name">${esc(w.name)}</div>
+                <button class="btn btn-sm btn-teal text-white py-0 px-2" onclick="admit('${w.socketId}')">Admit</button>
+                <button class="btn btn-sm btn-outline-light py-0 px-2" onclick="decline('${w.socketId}')">Decline</button>`;
+            listEl.appendChild(d);
+        });
+    }
+    function admit(sid) { call?.admitPatient(sid); showToast('Patient admitted', 'success'); }
+    function decline(sid) { call?.rejectPatient(sid); }
+
+    // â”€â”€ status / quality / speaker â”€â”€
+    function updateTileStatus(id) {
+        const t = tiles.get(id); if (!t) return;
+        const r = id === 'self' ? { micOn: isMicOn, camOn: isCamOn } : (roster.get(id) || {});
+        const micSlash = t.el.querySelector('.tile-label .fa-microphone-slash');
+        if (micSlash) micSlash.style.display = r.micOn === false ? 'inline' : 'none';
+        if (!id.endsWith('-screen')) {
+            const hasLiveVideo = t.video.srcObject && t.video.srcObject.getVideoTracks().some(v => v.readyState === 'live' && v.enabled);
+            t.avatar.style.display = (r.camOn === false || !hasLiveVideo) ? 'flex' : 'none';
+        }
+        const hand = t.el.querySelector('.tile-hand');
+        if (hand) hand.classList.toggle('show', !!r.handRaised);
+    }
+
+    function setQuality(id, score) {
+        const r = roster.get(id) || {}; r.quality = score; roster.set(id, r);
+        const t = tiles.get(id === 'self' ? 'self' : id); if (!t) return;
+        const q = t.el.querySelector('.tile-quality');
+        q.classList.remove('q-good', 'q-fair', 'q-poor');
+        q.classList.add(score >= 8 ? 'q-good' : score >= 5 ? 'q-fair' : 'q-poor');
+    }
+
+    function setActiveSpeaker(sid) {
+        activeSpeakerId = sid;
+        applyActiveSpeakerClasses();
+    }
+    function applyActiveSpeakerClasses() {
+        tiles.forEach((t, id) => t.el.classList.toggle('speaking', id === activeSpeakerId && id !== 'self'));
+    }
+
+    function setConnState(state) {
+        const badge = document.getElementById('connBadge');
+        const text = document.getElementById('connBadgeText');
+        const banner = document.getElementById('networkBanner');
+        badge.classList.remove('warn', 'err');
+        if (state === 'connected') { text.textContent = 'Connected Â· Encrypted'; banner.classList.remove('show'); }
+        else if (state === 'connecting') { text.textContent = 'Connectingâ€¦'; badge.classList.add('warn'); }
+        else if (state === 'reconnecting') { text.textContent = 'Reconnectingâ€¦'; badge.classList.add('warn'); banner.classList.add('show', 'info'); document.getElementById('networkBannerText').textContent = 'Connection lost â€” reconnectingâ€¦'; }
+        else if (state === 'disconnected') { text.textContent = 'Disconnected'; badge.classList.add('err'); }
+    }
+
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    //  Controls
+    // â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+    function toggleMic() {
+        isMicOn = !isMicOn;
+        call?.toggleMic(isMicOn);
+        const b = document.getElementById('micBtn');
+        b.classList.toggle('active', isMicOn); b.classList.toggle('muted', !isMicOn);
+        b.innerHTML = isMicOn ? '<i class="fas fa-microphone"></i>' : '<i class="fas fa-microphone-slash"></i>';
+        upsertRoster({ socketId: 'self', media: { audio: isMicOn, video: isCamOn } });
+        updateTileStatus('self'); renderRoster();
+    }
+    function toggleCam() {
+        isCamOn = !isCamOn;
+        call?.toggleCamera(isCamOn);
+        const b = document.getElementById('camBtn');
+        b.classList.toggle('active', isCamOn); b.classList.toggle('muted', !isCamOn);
+        b.innerHTML = isCamOn ? '<i class="fas fa-video"></i>' : '<i class="fas fa-video-slash"></i>';
+        upsertRoster({ socketId: 'self', media: { audio: isMicOn, video: isCamOn } });
+        updateTileStatus('self'); renderRoster();
+    }
+    async function toggleScreenShare() {
+        if (!call) return;
+        if (!isScreenSharing) {
+            try { await call.shareScreen(); }
+            catch (e) { if (e.name !== 'NotAllowedError') showToast('Screen share failed', 'error'); }
+        } else {
+            call.stopScreenShare();
+        }
+    }
+    function toggleReactionPopover() { document.getElementById('reactionPopover').classList.toggle('show'); }
+    function sendReaction(emoji) {
+        document.getElementById('reactionPopover').classList.remove('show');
+        call?.sendReaction(emoji);
+        flyReaction(emoji);
+    }
+    function flyReaction(emoji) {
+        const layer = document.getElementById('reactionLayer');
+        const s = document.createElement('div');
+        s.className = 'reaction-fly';
+        s.textContent = emoji;
+        s.style.left = (15 + Math.random() * 70) + '%';
+        layer.appendChild(s);
+        setTimeout(() => s.remove(), 2700);
+    }
+    function toggleHand() {
+        isHandRaised = !isHandRaised;
+        call?.raiseHand(isHandRaised);
+        document.getElementById('handBtn').classList.toggle('active', isHandRaised);
+        upsertRoster({ socketId: 'self', handRaised: isHandRaised });
+        updateTileStatus('self'); renderRoster();
+        showToast(isHandRaised ? 'Hand raised' : 'Hand lowered', 'info');
+    }
+
+    function handleSignal(sig) {
+        if (sig.from === call?.selfSocketId) return;
+        if (sig.type === 'reaction') { flyReaction(sig.data.emoji); }
+        else if (sig.type === 'raise-hand') {
+            upsertRoster({ socketId: sig.from, handRaised: sig.data.raised, name: sig.name });
+            updateTileStatus(sig.from); renderRoster();
+            if (sig.data.raised) showToast(`${sig.name} raised their hand`, 'info');
+        } else if (sig.type === 'spotlight') {
+            if (sig.data.socketId && tiles.has(sig.data.socketId)) { pinnedId = sig.data.socketId; layout = 'spotlight'; relayout(); }
+        }
+    }
+
+    // â”€â”€ panels â”€â”€
+    function togglePanel(which) {
+        const chat = document.getElementById('chatPanel');
+        const parts = document.getElementById('participantsPanel');
+        const target = which === 'chat' ? chat : parts;
+        const other = which === 'chat' ? parts : chat;
+        other.classList.remove('active');
+        const nowOpen = !target.classList.contains('active');
+        target.classList.toggle('active', nowOpen);
+        document.getElementById('chatBtn').classList.toggle('active', which === 'chat' && nowOpen);
+        document.getElementById('participantsBtn').classList.toggle('active', which === 'participants' && nowOpen);
+        chatOpen = which === 'chat' && nowOpen;
+        if (chatOpen) { chatUnread = 0; updateChatBadge(); document.getElementById('chatInput').focus(); }
+        setTimeout(relayout, 50);
+    }
+    function updateChatBadge() {
+        const b = document.getElementById('chatUnread');
+        b.textContent = chatUnread; b.style.display = chatUnread > 0 ? 'flex' : 'none';
+    }
+
+    // â”€â”€ chat â”€â”€
+    function sendChatMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        call?.sendChat(text);
+        input.value = '';
+    }
+    function renderChat(msg) {
+        const c = document.getElementById('chatMsgContainer');
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + (msg.mine ? 'me' : '');
+        const time = msg.time ? new Date(msg.time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+        div.innerHTML = `<div class="sender"><span>${esc(msg.senderName || 'Participant')}</span><span>${time}</span></div><div>${esc(msg.message)}</div>`;
+        c.appendChild(div);
+        c.scrollTop = c.scrollHeight;
+        if (!msg.mine && !chatOpen) { chatUnread++; updateChatBadge(); }
+    }
+
+    // â”€â”€ timer â”€â”€
+    function startTimer(startedAt) {
+        callStartMs = startedAt || Date.now();
+        if (callTimerInterval) clearInterval(callTimerInterval);
+        const tick = () => {
+            const s = Math.max(0, Math.floor((Date.now() - callStartMs) / 1000));
+            const str = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+            document.getElementById('callTimer').textContent = str;
+            document.getElementById('endedDuration').textContent = str;
+        };
+        tick();
+        callTimerInterval = setInterval(tick, 1000);
+        if (!statsInterval) statsInterval = setInterval(pollStats, 3000);
+    }
+
+    async function pollStats() {
+        if (!call) return;
+        const s = await call.getStats();
+        const line = document.getElementById('statsLine');
+        if (line) line.textContent = `${s.rtt ?? 'â€“'} ms Â· ${s.outboundKbps} kbps Â· ${s.packetLossPct}% loss`;
+        const banner = document.getElementById('networkBanner');
+        if (!call._reconnecting) {
+            const poor = (s.rtt && s.rtt > 350) || s.packetLossPct > 8;
+            banner.classList.toggle('show', poor);
+            banner.classList.toggle('info', false);
+            if (poor) document.getElementById('networkBannerText').textContent = 'Weak connection â€” video quality reduced';
+        }
+    }
+
+    // â”€â”€ recording (client-side, local only) â”€â”€
+    async function toggleRecording() {
+        const btn = document.getElementById('recordBtn');
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.stop();
+            return;
+        }
+        try {
+            // Composite: primary video track + mixed audio (local mic + all remote audio)
+            const primary = document.querySelector('.spot-main video') || tiles.get(firstRemoteTileId())?.video || tiles.get('self').video;
+            const canvasStream = (primary.captureStream ? primary.captureStream() : primary.mozCaptureStream());
+            recAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const dest = recAudioCtx.createMediaStreamDestination();
+            const addAudio = (stream) => { if (stream && stream.getAudioTracks().length) recAudioCtx.createMediaStreamSource(stream).connect(dest); };
+            addAudio(lobbyStream);
+            call?.remotePeers?.forEach(p => addAudio(p.stream));
+            const mixed = new MediaStream([...canvasStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+            recordedChunks = [];
+            mediaRecorder = new MediaRecorder(mixed, { mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm' });
+            mediaRecorder.ondataavailable = (e) => { if (e.data.size) recordedChunks.push(e.data); };
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `consultation-${appointmentId || roomId}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.webm`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 10000);
+                recAudioCtx?.close(); recAudioCtx = null;
+                btn.classList.remove('active'); btn.innerHTML = '<i class="fas fa-circle"></i>';
+                showToast('Recording saved to your device', 'success');
+            };
+            mediaRecorder.start(1000);
+            btn.classList.add('active');
+            btn.innerHTML = '<span class="rec-dot"></span>';
+            showToast('Recording started (saved locally on stop)', 'info');
+        } catch (e) {
+            console.error(e);
+            showToast('Recording not supported in this browser', 'error');
+        }
+    }
+
+    // â”€â”€ device switching mid-call â”€â”€
+    async function applyDeviceChange(kind, deviceId) {
+        if (!deviceId) return;
+        try {
+            if (kind === 'video') { await call?.switchCamera(deviceId); showToast('Camera switched', 'success'); }
+            else if (kind === 'audio') { await call?.switchMic(deviceId); showToast('Microphone switched', 'success'); }
+            else if (kind === 'output') {
+                const setSink = (v) => v.setSinkId && v.setSinkId(deviceId).catch(() => {});
+                tiles.forEach(t => setSink(t.video));
+            }
+        } catch (e) { showToast('Could not switch device', 'error'); }
+    }
+
+    // â”€â”€ misc â”€â”€
+    function toggleFullscreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+    }
+    function copyInvite() {
+        const url = `${location.origin}${location.pathname}${appointmentId ? '?appointment=' + encodeURIComponent(appointmentId) : ''}`;
+        navigator.clipboard.writeText(url).then(() => showToast('Invite link copied', 'success')).catch(() => showToast(url, 'info'));
+    }
+
+    let shortcutsBound = false;
+    function bindShortcuts() {
+        if (shortcutsBound) return; shortcutsBound = true;
+        document.addEventListener('keydown', (e) => {
+            if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+            const k = e.key.toLowerCase();
+            if (k === 'm') toggleMic();
+            else if (k === 'v') toggleCam();
+            else if (k === 's') toggleScreenShare();
+            else if (k === 'c') togglePanel('chat');
+            else if (k === 'e') confirmEndCall();
+        });
+    }
+
+    // â”€â”€ end â”€â”€
+    function confirmEndCall() {
+        const isDoctor = myRole === 'doctor';
+        const msg = isDoctor
+            ? 'End this consultation for everyone?'
+            : 'Leave this consultation?';
+        if (confirm(msg)) endCall({ forEveryone: isDoctor });
+    }
+
+    // forEveryone: doctor ends the session for all participants (emits end-call).
+    // remote: the other side ended it â€” just tear down locally.
+    // default (patient leaving): disconnect only; the doctor stays and sees us leave.
+    function endCall({ forEveryone = false, remote = false } = {}) {
+        if (callTimerInterval) clearInterval(callTimerInterval);
+        if (statsInterval) { clearInterval(statsInterval); statsInterval = null; }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+        try { (forEveryone && !remote) ? call?.endCall() : call?.leave(); } catch (e) {}
+        lobbyStream?.getTracks().forEach(t => t.stop());
+
+        document.getElementById('videoConsultStage').classList.remove('active');
+        document.getElementById('waitingOverlay').classList.remove('active');
+        document.getElementById('endedStage').classList.add('active');
+        document.getElementById('endedSessionId').textContent = appointmentId || roomId;
+
+        const wrap = document.getElementById('endedActionButtons');
+        const isDoctor = myRole === 'doctor';
+        const returnUrl = isDoctor ? 'doctor-dashboard.html' : 'dashboard.html';
+        let html = `<a href="${returnUrl}" class="btn btn-outline-teal rounded-pill py-2"><i class="fas fa-gauge-high me-1"></i> Return to Dashboard</a>`;
+        if (isDoctor && appointmentId) {
+            html = `<a href="doctor-dashboard.html?prescribe=${encodeURIComponent(appointmentId)}" class="btn btn-teal text-white rounded-pill py-2 fw-bold"><i class="fas fa-file-prescription me-1"></i> Create Prescription</a>` + html;
+        }
+        if (!isDoctor && appointmentId) {
+            html += `<a href="dashboard.html?review=${encodeURIComponent(appointmentId)}" class="btn btn-link text-teal text-decoration-none">Leave a review</a>`;
+        }
+        wrap.innerHTML = html;
+        if (remote) showToast('The consultation was ended', 'info');
+    }
+
+    window.addEventListener('beforeunload', () => { try { call?.leave(); } catch (e) {} });
+    </script>
+</body>
+</html>

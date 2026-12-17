@@ -375,6 +375,17 @@ const fastFinderDoctors = [
         featured: true
     },
     {
+        name: "Dr. Subrata Saha",
+        qualification: "MBBS, MD (Radio-Diagnosis), DMRD, FICR",
+        specialization: "Radiology & Imaging Specialist",
+        hospital: "Aspiring Medinovate Multispeciality Hospital",
+        location: "Bangalore",
+        timing: "09:00 AM - 01:00 PM & 05:00 PM - 08:00 PM",
+        days: "Mon - Sat",
+        category: "radiology",
+        featured: true
+    },
+    {
         name: "Dr. Rajesh Murthy",
         qualification: "MBBS, DMRD, FRCR (London)",
         specialization: "Radiology & Ultrasonology",

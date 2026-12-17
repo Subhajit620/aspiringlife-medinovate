@@ -1,0 +1,397 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/backend/config/config.php';
+require_once is_file(__DIR__ . '/backend/config/database.php')
+    ? __DIR__ . '/backend/config/database.php'
+    : __DIR__ . '/backend/config/database.recover.php';
+require_once __DIR__ . '/backend/models/Collections.php';
+
+$scheme = requestScheme();
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
+$reqUri = $_SERVER['REQUEST_URI'] ?? '/';
+$subDir = preg_replace('#/(blog/.*|blog-post\.html.*)$#i', '', parse_url($reqUri, PHP_URL_PATH) ?: '/');
+$baseHref = rtrim((string) $subDir, '/') . '/';
+$siteOrigin = $scheme . '://' . $host . $baseHref;
+
+$slug = trim((string) ($_GET['slug'] ?? ''));
+$blog = null;
+$related = [];
+$globalSeo = [];
+
+try {
+    $seoDoc = DB::collection(Collections::SETTINGS)->findOne(['_id' => 'global_seo']);
+    if (is_array($seoDoc)) $globalSeo = $seoDoc;
+} catch (\Throwable $e) {}
+
+if ($slug !== '') {
+    try {
+        $col = DB::collection(Collections::BLOGS);
+        $blog = $col->findOne(['slug' => $slug, 'status' => 'published']);
+        if ($blog) {
+            $col->updateOne(['_id' => $blog['_id']], ['$inc' => ['views' => 1]]);
+            $related = $col->find(
+                ['status' => 'published', 'slug' => ['$ne' => $slug], 'category' => $blog['category'] ?? ''],
+                ['sort' => ['published_at' => -1], 'limit' => 3, 'projection' => ['content' => 0]]
+            )->toArray();
+        }
+    } catch (\Throwable $e) {
+        error_log('[blog-post.html] ' . $e->getMessage());
+    }
+}
+
+if (!$blog) {
+    http_response_code(404);
+}
+
+$titleSuffix = (string) ($globalSeo['title_suffix'] ?? ' | Aspiring Medinovate Healthcare');
+$siteName = (string) ($globalSeo['site_name'] ?? 'Aspiring Medinovate Healthcare');
+$defaultOgImg = (string) ($globalSeo['default_og_image'] ?? 'image/banner.png');
+
+$title = $blog ? (string) ($blog['title'] ?? 'Article') : 'Article Not Found';
+$metaTitle = $blog ? ((string) ($blog['meta_title'] ?? '') ?: $title) . $titleSuffix : ('Article Not Found' . $titleSuffix);
+$metaDesc = $blog ? ((string) ($blog['meta_description'] ?? '') ?: (string) ($blog['excerpt'] ?? '')) : 'The requested health article could not be found.';
+$metaKeywords = $blog ? (string) ($blog['meta_keywords'] ?? '') : '';
+$robots = $blog ? ((string) ($blog['robots'] ?? ($globalSeo['default_robots'] ?? 'index, follow'))) : 'noindex, nofollow';
+$canonical = $blog
+    ? (!empty($blog['canonical_url']) ? (string) $blog['canonical_url'] : ($siteOrigin . 'blog/' . rawurlencode($slug)))
+    : ($siteOrigin . 'blog.html');
+$coverRel = $blog && !empty($blog['cover_image']) ? (string) $blog['cover_image'] : $defaultOgImg;
+$ogImageRel = ($blog && !empty($blog['og_image'])) ? (string) $blog['og_image'] : $coverRel;
+$ogImageAbs = preg_match('#^https?://#i', $ogImageRel) ? $ogImageRel : ($siteOrigin . ltrim($ogImageRel, '/'));
+$coverAbs = preg_match('#^https?://#i', $coverRel) ? $coverRel : ($siteOrigin . ltrim($coverRel, '/'));
+$coverAlt = $blog && !empty($blog['cover_image_alt']) ? (string) $blog['cover_image_alt'] : $title;
+$author = $blog ? (string) ($blog['author_name'] ?? 'Aspiring Medinovate Editorial Team') : '';
+$reviewedBy = $blog ? (string) ($blog['reviewed_by'] ?? '') : '';
+$category = $blog ? (string) ($blog['category'] ?? 'Medical Tourism') : '';
+$tags = ($blog && is_array($blog['tags'] ?? null)) ? $blog['tags'] : [];
+$faqItems = ($blog && is_array($blog['faq_items'] ?? null)) ? $blog['faq_items'] : [];
+$customJsonLd = $blog ? trim((string) ($blog['custom_jsonld'] ?? '')) : '';
+$twitterCard = $blog ? (string) ($blog['twitter_card'] ?? 'summary_large_image') : 'summary_large_image';
+$twitterTitle = $blog ? ((string) ($blog['twitter_title'] ?? '') ?: $title) : $title;
+$twitterDesc = $blog ? ((string) ($blog['twitter_description'] ?? '') ?: $metaDesc) : $metaDesc;
+$readMin = $blog ? (int) ($blog['reading_time_min'] ?? 2) : 1;
+
+$pubObj = $blog ? ($blog['published_at'] ?? $blog['created_at'] ?? null) : null;
+$updObj = $blog ? ($blog['updated_at'] ?? $pubObj) : null;
+$pubIso = ($pubObj instanceof \MongoDB\BSON\UTCDateTime) ? $pubObj->toDateTime()->format(DATE_ATOM) : date(DATE_ATOM);
+$updIso = ($updObj instanceof \MongoDB\BSON\UTCDateTime) ? $updObj->toDateTime()->format(DATE_ATOM) : $pubIso;
+$pubFmt = ($pubObj instanceof \MongoDB\BSON\UTCDateTime) ? $pubObj->toDateTime()->format('F d, Y') : date('F d, Y');
+
+$schemaType = $blog ? (string) ($blog['schema_type'] ?? 'MedicalWebPage') : 'WebPage';
+$articleSchema = $blog ? [
+    '@context' => 'https://schema.org',
+    '@type' => $schemaType,
+    'headline' => $title,
+    'description' => $metaDesc,
+    'image' => [$coverAbs],
+    'datePublished' => $pubIso,
+    'dateModified' => $updIso,
+    'author' => ['@type' => 'Person', 'name' => $author],
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => $siteName,
+        'logo' => ['@type' => 'ImageObject', 'url' => $siteOrigin . 'image/Medical-Logo.webp'],
+    ],
+    'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical],
+    'keywords' => $metaKeywords,
+    'articleSection' => $category,
+] : null;
+
+if ($articleSchema && $reviewedBy !== '') {
+    $articleSchema['reviewedBy'] = ['@type' => 'Person', 'name' => $reviewedBy];
+}
+
+$faqSchema = null;
+if ($faqItems) {
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => array_map(fn ($item) => [
+            '@type' => 'Question',
+            'name' => (string) ($item['q'] ?? ''),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string) ($item['a'] ?? '')],
+        ], $faqItems),
+    ];
+}
+
+$breadcrumbSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $siteOrigin . 'index.html'],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => $siteOrigin . 'blog.html'],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $title, 'item' => $canonical],
+    ],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="<?= htmlspecialchars($baseHref, ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <title><?= htmlspecialchars($metaTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <meta name="description" content="<?= htmlspecialchars($metaDesc, ENT_QUOTES, 'UTF-8') ?>">
+    <?php if ($metaKeywords !== ''): ?>
+    <meta name="keywords" content="<?= htmlspecialchars($metaKeywords, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endif; ?>
+    <meta name="robots" content="<?= htmlspecialchars($robots, ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="canonical" href="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="theme-color" content="#0d9488">
+
+    <?php if (!empty($globalSeo['google_verification'])): ?>
+    <meta name="google-site-verification" content="<?= htmlspecialchars((string) $globalSeo['google_verification'], ENT_QUOTES, 'UTF-8') ?>">
+    <?php endif; ?>
+    <?php if (!empty($globalSeo['bing_verification'])): ?>
+    <meta name="msvalidate.01" content="<?= htmlspecialchars((string) $globalSeo['bing_verification'], ENT_QUOTES, 'UTF-8') ?>">
+    <?php endif; ?>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="<?= htmlspecialchars($blog ? ((string) ($blog['og_title'] ?? '') ?: $title) : $title, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($blog ? ((string) ($blog['og_description'] ?? '') ?: $metaDesc) : $metaDesc, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($ogImageAbs, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:site_name" content="<?= htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="article:published_time" content="<?= htmlspecialchars($pubIso, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="article:modified_time" content="<?= htmlspecialchars($updIso, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="article:section" content="<?= htmlspecialchars($category, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="<?= htmlspecialchars($twitterCard, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:title" content="<?= htmlspecialchars($twitterTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($twitterDesc, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:image" content="<?= htmlspecialchars($ogImageAbs, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- JSON-LD Structured Data -->
+    <?php if ($articleSchema): ?>
+    <script type="application/ld+json"><?= json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php endif; ?>
+    <?php if ($faqSchema): ?>
+    <script type="application/ld+json"><?= json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php endif; ?>
+    <script type="application/ld+json"><?= json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php if ($customJsonLd !== ''): ?>
+    <script type="application/ld+json"><?= $customJsonLd ?></script>
+    <?php endif; ?>
+    <?php if (!empty($globalSeo['ga4_id'])): $ga4 = htmlspecialchars((string) $globalSeo['ga4_id'], ENT_QUOTES, 'UTF-8'); ?>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=<?= $ga4 ?>"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= $ga4 ?>');</script>
+    <?php endif; ?>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/translate.js"></script>
+    <style>
+        .article-hero {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 55%, #14b8a6 100%);
+            color: #fff;
+            padding: 3.5rem 0 3rem;
+        }
+        .article-cover {
+            width: 100%;
+            max-height: 460px;
+            object-fit: cover;
+            border-radius: 1rem;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+        }
+        .article-body {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #1e293b;
+        }
+        .article-body h2 {
+            font-size: 1.55rem;
+            color: #0f172a;
+            margin: 2rem 0 0.85rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid rgba(20, 184, 166, 0.2);
+        }
+        .article-body h3 {
+            font-size: 1.25rem;
+            color: #0f766e;
+            margin: 1.5rem 0 0.65rem;
+        }
+        .article-body blockquote {
+            border-left: 4px solid #14b8a6;
+            background: #f0fdfa;
+            padding: 1rem 1.25rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            margin: 1.5rem 0;
+            color: #0f766e;
+            font-style: italic;
+        }
+        .article-body ul, .article-body ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .article-body a {
+            color: #0d9488;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+        .article-body {
+            overflow-wrap: anywhere;
+        }
+        .article-body img, .article-body table {
+            max-width: 100%;
+            height: auto;
+        }
+        @media (max-width: 767.98px) {
+            .article-hero { padding: 2.25rem 0 1.75rem; }
+            .article-hero h1 { font-size: 1.55rem; line-height: 1.3; }
+            .article-cover { max-height: 240px; border-radius: 0.75rem; }
+            .article-body { font-size: 0.98rem; line-height: 1.75; }
+            .article-body h2 { font-size: 1.3rem; }
+            .article-body h3 { font-size: 1.1rem; }
+        }
+        @media (max-width: 575.98px) {
+            article .btn { width: 100%; }
+            article .d-flex.gap-2 { width: 100%; flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <?php
+    $navActive = 'blog';
+    include __DIR__ . '/partials/topbar.html';
+    include __DIR__ . '/partials/nav.html';
+    ?>
+
+    <?php if (!$blog): ?>
+    <main class="py-5 my-5">
+        <div class="container text-center">
+            <i class="fas fa-file-circle-question fa-4x mb-3" style="color:#14b8a6;"></i>
+            <h1 class="fw-bold mb-3">Article Not Found</h1>
+            <p class="text-muted mb-4">This blog post may have been moved or unpublished.</p>
+            <a href="blog.html" class="btn btn-gradient-teal rounded-pill px-4">Back to All Articles</a>
+        </div>
+    </main>
+    <?php else: ?>
+    <header class="article-hero">
+        <div class="container" style="max-width: 960px;">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb mb-0 small">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                    <li class="breadcrumb-item"><a href="blog.html" class="text-white-50">Blog</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page"><?= htmlspecialchars($category, ENT_QUOTES, 'UTF-8') ?></li>
+                </ol>
+            </nav>
+            <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-2 mb-3"><?= htmlspecialchars($category, ENT_QUOTES, 'UTF-8') ?></span>
+            <h1 class="display-6 fw-bold mb-3"><?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?></h1>
+            <div class="d-flex flex-wrap align-items-center gap-3 small opacity-90">
+                <span><i class="fas fa-user-md me-1"></i><?= htmlspecialchars($author, ENT_QUOTES, 'UTF-8') ?></span>
+                <?php if ($reviewedBy !== ''): ?>
+                <span>·</span>
+                <span><i class="fas fa-circle-check me-1"></i>Medically reviewed by <?= htmlspecialchars($reviewedBy, ENT_QUOTES, 'UTF-8') ?></span>
+                <?php endif; ?>
+                <span>·</span>
+                <span><i class="far fa-calendar me-1"></i><time datetime="<?= htmlspecialchars($pubIso, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($pubFmt, ENT_QUOTES, 'UTF-8') ?></time></span>
+                <span>·</span>
+                <span><i class="far fa-clock me-1"></i><?= $readMin ?> min read</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5 bg-light">
+        <div class="container" style="max-width: 960px;">
+            <article class="bg-white rounded-4 shadow-sm p-4 p-md-5 mb-5">
+                <figure class="mb-4">
+                    <img src="<?= htmlspecialchars($coverRel, ENT_QUOTES, 'UTF-8') ?>"
+                         alt="<?= htmlspecialchars($coverAlt, ENT_QUOTES, 'UTF-8') ?>"
+                         class="article-cover">
+                </figure>
+
+                <div class="article-body">
+                    <?= (string) ($blog['content'] ?? '') ?>
+                </div>
+
+                <?php if ($faqItems): ?>
+                <section class="mt-5 pt-4 border-top" aria-label="Frequently Asked Questions">
+                    <h2 class="h4 fw-bold mb-3" style="color:#0f172a;"><i class="fas fa-circle-question me-2" style="color:#0d9488;"></i>Frequently Asked Questions</h2>
+                    <div class="accordion" id="blogFaqAccordion">
+                        <?php foreach ($faqItems as $idx => $faq): ?>
+                        <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
+                            <h3 class="accordion-header">
+                                <button class="accordion-button<?= $idx > 0 ? ' collapsed' : '' ?> fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#blogFaq<?= $idx ?>">
+                                    <?= htmlspecialchars((string) ($faq['q'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                                </button>
+                            </h3>
+                            <div id="blogFaq<?= $idx ?>" class="accordion-collapse collapse<?= $idx === 0 ? ' show' : '' ?>" data-bs-parent="#blogFaqAccordion">
+                                <div class="accordion-body text-muted small" style="line-height:1.7;">
+                                    <?= nl2br(htmlspecialchars((string) ($faq['a'] ?? ''), ENT_QUOTES, 'UTF-8')) ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+                <?php endif; ?>
+
+                <?php if ($tags): ?>
+                <div class="mt-4 pt-4 border-top d-flex flex-wrap align-items-center gap-2">
+                    <span class="small fw-semibold text-muted me-1"><i class="fas fa-tags me-1"></i>Topics:</span>
+                    <?php foreach ($tags as $tag): ?>
+                    <a href="blog.html?q=<?= rawurlencode((string) $tag) ?>" class="badge rounded-pill text-decoration-none px-3 py-2" style="background:rgba(20,184,166,0.1); color:#0d9488;">
+                        #<?= htmlspecialchars((string) $tag, ENT_QUOTES, 'UTF-8') ?>
+                    </a>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+
+                <div class="mt-4 pt-4 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h3 class="h6 fw-bold mb-1">Need a Personalized Medical Opinion?</h3>
+                        <p class="small text-muted mb-0">Consult top specialists in India online or plan your medical travel with our coordinators.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a href="book-appointment.html" class="btn btn-gradient-teal rounded-pill px-4">Book Consultation</a>
+                        <a href="contact.html" class="btn btn-outline-secondary rounded-pill px-4">Free Cost Estimate</a>
+                    </div>
+                </div>
+            </article>
+
+            <?php if ($related): ?>
+            <section aria-label="Related articles">
+                <h2 class="h4 fw-bold mb-4">Related Health Articles</h2>
+                <div class="row g-4">
+                    <?php foreach ($related as $r): ?>
+                    <div class="col-md-4">
+                        <div class="bg-white rounded-4 shadow-sm p-3 h-100 d-flex flex-column">
+                            <span class="badge align-self-start rounded-pill mb-2" style="background:rgba(20,184,166,0.12); color:#0d9488;">
+                                <?= htmlspecialchars((string) ($r['category'] ?? 'Medical Tourism'), ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                            <h3 class="h6 fw-bold mb-2">
+                                <a href="blog/<?= rawurlencode((string) $r['slug']) ?>" class="text-dark text-decoration-none">
+                                    <?= htmlspecialchars((string) $r['title'], ENT_QUOTES, 'UTF-8') ?>
+                                </a>
+                            </h3>
+                            <p class="small text-muted mb-3 flex-grow-1"><?= htmlspecialchars((string) ($r['excerpt'] ?? ''), ENT_QUOTES, 'UTF-8') ?></p>
+                            <a href="blog/<?= rawurlencode((string) $r['slug']) ?>" class="small fw-semibold" style="color:#0d9488;">Read More <i class="fas fa-arrow-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+            <?php endif; ?>
+        </div>
+    </main>
+    <?php endif; ?>
+
+    <footer class="py-4 bg-dark text-white-50 text-center small">
+        <div class="container">
+            &copy; <?= date('Y') ?> Aspiring Medinovate Healthcare Pvt Ltd. All rights reserved. ·
+            <a href="blog.html" class="text-white-50">All Articles</a> ·
+            <a href="sitemap.xml" class="text-white-50">Sitemap</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

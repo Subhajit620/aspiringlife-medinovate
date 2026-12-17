@@ -1,10 +1,12 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
     <meta name="description" content="Complete your profile at Aspiring Medinovate Healthcare to get personalized medical tourism services.">
-    <title>My Account – Aspiring Medinovate Healthcare</title>
+    <title>My Account â€“ Aspiring Medinovate Healthcare</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -24,7 +26,7 @@
             overflow-x: hidden;
         }
 
-        /* ── Top Bar ── */
+        /* â”€â”€ Top Bar â”€â”€ */
         .account-topbar {
             background: #ffffff;
             border-bottom: 1px solid #e2e8f0;
@@ -105,7 +107,7 @@
 
         .btn-save:disabled { opacity: 0.65; transform: none; cursor: not-allowed; }
 
-        /* ── Layout ── */
+        /* â”€â”€ Layout â”€â”€ */
         .account-layout {
             max-width: 960px;
             margin: 32px auto;
@@ -119,7 +121,7 @@
             margin-bottom: 24px;
         }
 
-        /* ── Cards ── */
+        /* â”€â”€ Cards â”€â”€ */
         .form-card {
             background: #ffffff;
             border-radius: 16px;
@@ -139,7 +141,7 @@
             border-bottom: 2px solid #e2e8f0;
         }
 
-        /* ── Profile Photo ── */
+        /* â”€â”€ Profile Photo â”€â”€ */
         .photo-section {
             display: flex;
             align-items: center;
@@ -190,7 +192,7 @@
 
         .btn-add-photo:hover { color: #0d9488; text-decoration: underline; }
 
-        /* ── Form Controls ── */
+        /* â”€â”€ Form Controls â”€â”€ */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -279,7 +281,7 @@
 
         .form-input.prefilled { background: #f1f5f9; color: #475569; }
 
-        /* ── Alert ── */
+        /* â”€â”€ Alert â”€â”€ */
         .save-alert {
             display: none;
             padding: 14px 20px;
@@ -295,10 +297,10 @@
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* ── Photo hidden input ── */
+        /* â”€â”€ Photo hidden input â”€â”€ */
         #photoInput { display: none; }
 
-        /* ── Divider ── */
+        /* â”€â”€ Divider â”€â”€ */
         .form-divider { height: 1px; background: #f1f5f9; margin: 4px 0 20px; }
     </style>
 </head>
@@ -639,10 +641,9 @@
         </div>
     </div>
 
+    <script src="js/api-client.js"></script>
     <script>
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCEEu9gd3fm51-FdwLPz3u15XLpoTaqd2D-EVnlmMsixGcfA6yFDKIcblJIz3JcS37Ow/exec';
-
-        // ── Load session user ────────────────────────────────────────────────
+        // â”€â”€ Load session user â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         let currentUser = null;
         let avatarChanged = false;
         try {
@@ -650,18 +651,31 @@
         } catch(e) {}
 
         if (!currentUser || !currentUser.mobile) {
-            // Not logged in – send back to home
+            // Not logged in â€“ send back to home
             window.location.replace('index.html');
             throw new Error('Not logged in'); // Stop further script execution
         }
 
-        // ── Populate nav & name field ────────────────────────────────────────
+        // The cached flag above can outlive the real server session (idle
+        // timeout, a cleared cookie) â€” confirm it's still valid. Without this,
+        // every API call below (profile-get.php, profile-save.php) would just
+        // 401 silently and the page would half-work instead of sending the
+        // user back to log in again.
+        AMH_API.apiFetch('/auth/me.php').then(me => {
+            if (!me.success || me.data.role !== 'patient') {
+                sessionStorage.removeItem('amh_user');
+                sessionStorage.removeItem('amh_avatar');
+                window.location.replace('index.html');
+            }
+        }).catch(() => {});
+
+        // â”€â”€ Populate nav & name field â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         document.getElementById('navName').textContent    = currentUser.name || 'My Account';
         document.getElementById('navInitial').textContent = (currentUser.name || 'U')[0].toUpperCase();
         document.getElementById('fieldName').value        = currentUser.name  || '';
         document.getElementById('fieldPhone').value       = currentUser.mobile || '';
 
-        // ── Photo preview ────────────────────────────────────────────────────
+        // â”€â”€ Photo preview â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function previewPhoto(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -686,7 +700,7 @@
             img.style.display = 'block';
         }
 
-        // ── File Upload Handler ──────────────────────────────────────────────
+        // â”€â”€ File Upload Handler â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function handleFileUpload(event, targetId) {
             const file = event.target.files[0];
             if (!file) return;
@@ -697,17 +711,12 @@
             reader.readAsDataURL(file);
         }
 
-        // ── Load existing profile ────────────────────────────────────────────
+        // â”€â”€ Load existing profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         async function loadProfile() {
             try {
-                const res = await fetch(APPS_SCRIPT_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify({ action: 'getProfile', mobile: currentUser.mobile })
-                });
-                const data = await res.json();
-                if (data.success && data.profile) {
-                    const p = data.profile;
+                const res = await AMH_API.apiFetch('/patient/profile-get.php');
+                if (res.success && res.data && res.data.profile) {
+                    const p = res.data.profile;
                     if (p.Name)        document.getElementById('fieldName').value        = p.Name;
                     if (p.Email)       document.getElementById('fieldEmail').value       = p.Email;
                     if (p.Gender)      document.getElementById('fieldGender').value      = p.Gender;
@@ -747,16 +756,12 @@
                         document.getElementById('postSurgeryReportLinkWrap').style.display = 'block';
                         document.getElementById('postSurgeryReportLink').href = p.PostSurgeryReportLink;
                     }
-                    
-                    // Note: AvatarLink is returned by getProfile but we might not load it directly 
-                    // into img.src due to Google Drive viewer CORS limits. 
-                    // Session storage still holds the local cache if previously selected.
                 }
             } catch (err) { console.warn('Could not load profile:', err); }
         }
         loadProfile();
 
-        // ── Form Validation ──────────────────────────────────────────────────
+        // â”€â”€ Form Validation â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         function validateEmail(email) {
             return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
         }
@@ -791,12 +796,12 @@
 
             if (!isValid && firstInvalid) {
                 firstInvalid.focus();
-                showAlert('⚠ Please fill all required fields correctly (marked in red).', false);
+                showAlert('âš  Please fill all required fields correctly (marked in red).', false);
             }
             return isValid;
         }
 
-        // ── Save Profile ─────────────────────────────────────────────────────
+        // â”€â”€ Save Profile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
         async function saveProfile() {
             if (!validateForm()) return;
 
@@ -805,8 +810,6 @@
             const name = document.getElementById('fieldName').value.trim();
 
             const payload = {
-                action:     'saveProfile',
-                mobile:     currentUser.mobile,
                 name:       name,
                 email:      document.getElementById('fieldEmail').value.trim(),
                 gender:     document.getElementById('fieldGender').value,
@@ -837,38 +840,32 @@
                 consultationTime: document.getElementById('fieldConsultationTime').value,
                 shortHistory: document.getElementById('fieldShortHistory').value.trim(),
                 longHistory: document.getElementById('fieldLongHistory').value.trim(),
-                historyReportBase64: document.getElementById('historyReportBase64').value,
-                postSurgeryReportBase64: document.getElementById('postSurgeryReportBase64').value,
-                avatarBase64: avatarChanged ? sessionStorage.getItem('amh_avatar') : '',
+                historyReportLink: document.getElementById('historyReportBase64').value,
+                postSurgeryReportLink: document.getElementById('postSurgeryReportBase64').value,
             };
 
-            // Update session name immediately
-            currentUser.name = name;
-            currentUser.hasProfile = true;
-            sessionStorage.setItem('amh_user', JSON.stringify(currentUser));
-
             try {
-                const res = await fetch(APPS_SCRIPT_URL, {
+                const res = await AMH_API.apiFetch('/patient/profile-save.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify(payload)
+                    body: payload
                 });
-                const data = await res.json();
 
-                if (data.success) {
-                    showAlert('✅ Profile saved! Redirecting to your dashboard...', true);
+                if (res.success) {
+                    currentUser.name = name;
+                    currentUser.hasProfile = true;
+                    sessionStorage.setItem('amh_user', JSON.stringify(currentUser));
+                    showAlert('âœ… Profile saved! Redirecting to your dashboard...', true);
+                    setTimeout(() => {
+                        window.location.replace('dashboard.html');
+                    }, 1200);
                 } else {
-                    showAlert('⚠ Could not sync to server, but redirecting to dashboard...', true);
+                    showAlert('âš  ' + (res.message || 'Could not save profile.'), false);
+                    setButtons(false);
                 }
             } catch (err) {
-                // Even if server fails, we still go to dashboard
-                showAlert('✅ Profile saved locally! Redirecting to your dashboard...', true);
+                showAlert('âš  Connection error while saving profile. Please try again.', false);
+                setButtons(false);
             }
-
-            // Always redirect to dashboard after 1.5s
-            setTimeout(() => {
-                window.location.replace('dashboard.html');
-            }, 1500);
         }
 
         function setButtons(loading) {

@@ -414,7 +414,14 @@ function showHospitalModal(hospital) {
     `;
     
     $('#hospitalModalContent').html(modalContent);
-    $('#hospitalModal').modal('show');
+    // Same Bootstrap 4-vs-5 jQuery plugin mismatch as doctors.js's
+    // showDoctorModal() — this page loads Bootstrap 5.3.2, which has no
+    // `.modal()` jQuery plugin, so this call always threw and the modal
+    // never opened.
+    const hospitalModalEl = document.getElementById('hospitalModal');
+    if (hospitalModalEl && window.bootstrap) {
+        bootstrap.Modal.getOrCreateInstance(hospitalModalEl).show();
+    }
 }
 
 // Get accreditation text

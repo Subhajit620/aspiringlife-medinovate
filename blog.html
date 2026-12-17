@@ -1,0 +1,273 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/backend/config/config.php';
+require_once is_file(__DIR__ . '/backend/config/database.php')
+    ? __DIR__ . '/backend/config/database.php'
+    : __DIR__ . '/backend/config/database.recover.php';
+require_once __DIR__ . '/backend/models/Collections.php';
+
+$scheme = requestScheme();
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
+$scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+$baseHref = ($scriptDir === '' ? '' : $scriptDir) . '/';
+$siteOrigin = $scheme . '://' . $host . $baseHref;
+
+$activeCategory = trim((string) ($_GET['category'] ?? ''));
+$searchQuery = trim((string) ($_GET['q'] ?? ''));
+
+$blogs = [];
+$categories = [];
+try {
+    $col = DB::collection(Collections::BLOGS);
+    $filter = ['status' => 'published'];
+    if ($activeCategory !== '') {
+        $filter['category'] = $activeCategory;
+    }
+    if ($searchQuery !== '') {
+        $rx = preg_quote($searchQuery, '/');
+        $filter['$or'] = [
+            ['title' => ['$regex' => $rx, '$options' => 'i']],
+            ['excerpt' => ['$regex' => $rx, '$options' => 'i']],
+            ['meta_keywords' => ['$regex' => $rx, '$options' => 'i']],
+            ['category' => ['$regex' => $rx, '$options' => 'i']],
+        ];
+    }
+    $blogs = $col->find($filter, [
+        'sort' => ['is_featured' => -1, 'published_at' => -1, 'created_at' => -1],
+        'limit' => 30,
+        'projection' => ['content' => 0],
+    ])->toArray();
+
+    $categories = array_values(array_filter($col->distinct('category', ['status' => 'published'])));
+    sort($categories);
+} catch (\Throwable $e) {
+    error_log('[blog.html] ' . $e->getMessage());
+}
+
+$pageTitle = $activeCategory !== ''
+    ? "{$activeCategory} Articles — Health & Medical Tourism Blog | Aspiring Medinovate"
+    : 'Health & Medical Tourism Blog | Aspiring Medinovate Healthcare';
+$pageDesc = 'Expert medical tourism guides, treatment cost insights, doctor advice, and patient recovery stories from Aspiring Medinovate Healthcare in India.';
+$canonicalUrl = $siteOrigin . 'blog.html' . ($activeCategory !== '' ? '?category=' . rawurlencode($activeCategory) : '');
+
+$blogSchema = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Blog',
+    'name' => 'Aspiring Medinovate Healthcare Blog',
+    'description' => $pageDesc,
+    'url' => $canonicalUrl,
+    'publisher' => [
+        '@type' => 'Organization',
+        'name' => 'Aspiring Medinovate Healthcare Pvt Ltd',
+        'logo' => ['@type' => 'ImageObject', 'url' => $siteOrigin . 'image/Medical-Logo.webp'],
+    ],
+];
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="<?= htmlspecialchars($baseHref, ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?></title>
+    <meta name="description" content="<?= htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="theme-color" content="#0d9488">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($siteOrigin . 'image/banner.png', ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:site_name" content="Aspiring Medinovate Healthcare">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($pageDesc, ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json"><?= json_encode($blogSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/translate.js"></script>
+    <style>
+        .blog-hero {
+            background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+            color: #fff;
+            padding: 4.5rem 0 3.5rem;
+        }
+        .blog-card {
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px rgba(13, 148, 136, 0.14);
+        }
+        .blog-card-img {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+        .blog-cat-pill {
+            display: inline-block;
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid rgba(13, 148, 136, 0.25);
+            color: #0d9488;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+        .blog-cat-pill:hover, .blog-cat-pill.active {
+            background: linear-gradient(135deg, #0d9488, #14b8a6);
+            color: #fff !important;
+            border-color: transparent;
+        }
+        @media (max-width: 767.98px) {
+            .blog-hero { padding: 2.5rem 0 2rem; }
+            .blog-hero h1 { font-size: 1.75rem; }
+            .blog-hero .lead { font-size: 0.96rem; }
+            .blog-card-img { height: 185px; }
+        }
+        @media (max-width: 479.98px) {
+            .blog-hero form { flex-direction: column; border-radius: 1rem !important; gap: 0.5rem !important; }
+            .blog-hero form button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <?php
+    $navActive = 'blog';
+    include __DIR__ . '/partials/topbar.html';
+    include __DIR__ . '/partials/nav.html';
+    ?>
+
+    <header class="blog-hero">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="mb-3">
+                <ol class="breadcrumb mb-0 small">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                    <li class="breadcrumb-item active text-white" aria-current="page">Blog</li>
+                </ol>
+            </nav>
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-white bg-opacity-20 text-white rounded-pill px-3 py-2 mb-3">
+                        <i class="fas fa-book-medical me-1"></i>Medical Insights &amp; Patient Guides
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">Health &amp; Medical Tourism Blog</h1>
+                    <p class="lead mb-0 opacity-90">Doctor-reviewed treatment guides, cost breakdowns, hospital insights, and recovery tips for international &amp; domestic patients.</p>
+                </div>
+                <div class="col-lg-5">
+                    <form method="GET" action="blog.html" class="d-flex gap-2 bg-white p-2 rounded-pill shadow">
+                        <input type="search" name="q" value="<?= htmlspecialchars($searchQuery, ENT_QUOTES, 'UTF-8') ?>"
+                               class="form-control border-0 rounded-pill ps-3" placeholder="Search articles, treatments, keywords...">
+                        <button type="submit" class="btn btn-gradient-teal rounded-pill px-4 fw-semibold">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-5 bg-light">
+        <div class="container">
+            <?php if ($categories): ?>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+                <a href="blog.html" class="blog-cat-pill<?= $activeCategory === '' ? ' active' : '' ?>">All Articles</a>
+                <?php foreach ($categories as $cat): ?>
+                <a href="blog.html?category=<?= rawurlencode((string) $cat) ?>" class="blog-cat-pill<?= $activeCategory === $cat ? ' active' : '' ?>">
+                    <?= htmlspecialchars((string) $cat, ENT_QUOTES, 'UTF-8') ?>
+                </a>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+
+            <?php if (!$blogs): ?>
+            <div class="text-center py-5 bg-white rounded-4 shadow-sm p-5">
+                <i class="fas fa-newspaper fa-3x mb-3" style="color:#14b8a6;"></i>
+                <h2 class="h4 fw-bold">No Published Articles Found</h2>
+                <p class="text-muted mb-4">Check back soon for new health guides, or explore our medical specialties and doctors.</p>
+                <a href="doctors.html" class="btn btn-gradient-teal rounded-pill px-4">Explore Doctors</a>
+            </div>
+            <?php else: ?>
+            <div class="row g-4">
+                <?php foreach ($blogs as $b):
+                    $bSlug = (string) ($b['slug'] ?? '');
+                    $bTitle = (string) ($b['title'] ?? 'Untitled');
+                    $bExcerpt = (string) ($b['excerpt'] ?? '');
+                    $bCat = (string) ($b['category'] ?? 'Medical Tourism');
+                    $bAuthor = (string) ($b['author_name'] ?? 'Aspiring Medinovate');
+                    $bCover = !empty($b['cover_image']) ? (string) $b['cover_image'] : 'image/banner.png';
+                    $bAlt = !empty($b['cover_image_alt']) ? (string) $b['cover_image_alt'] : $bTitle;
+                    $bRead = (int) ($b['reading_time_min'] ?? 2);
+                    $bDateObj = ($b['published_at'] ?? $b['created_at'] ?? null);
+                    $bDateIso = ($bDateObj instanceof \MongoDB\BSON\UTCDateTime) ? $bDateObj->toDateTime()->format(DATE_ATOM) : date(DATE_ATOM);
+                    $bDateFmt = ($bDateObj instanceof \MongoDB\BSON\UTCDateTime) ? $bDateObj->toDateTime()->format('M d, Y') : date('M d, Y');
+                ?>
+                <div class="col-md-6 col-lg-4">
+                    <article class="blog-card">
+                        <a href="blog/<?= rawurlencode($bSlug) ?>" class="d-block position-relative">
+                            <img src="<?= htmlspecialchars($bCover, ENT_QUOTES, 'UTF-8') ?>"
+                                 alt="<?= htmlspecialchars($bAlt, ENT_QUOTES, 'UTF-8') ?>"
+                                 class="blog-card-img" loading="lazy">
+                            <span class="badge position-absolute top-0 start-0 m-3 rounded-pill px-3 py-2" style="background:rgba(13,148,136,0.92);">
+                                <?= htmlspecialchars($bCat, ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        </a>
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="small text-muted mb-2 d-flex align-items-center gap-2 flex-wrap">
+                                <span><i class="far fa-calendar me-1"></i><time datetime="<?= htmlspecialchars($bDateIso, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($bDateFmt, ENT_QUOTES, 'UTF-8') ?></time></span>
+                                <span>·</span>
+                                <span><i class="far fa-clock me-1"></i><?= $bRead ?> min read</span>
+                            </div>
+                            <h2 class="h5 fw-bold mb-2">
+                                <a href="blog/<?= rawurlencode($bSlug) ?>" class="text-dark text-decoration-none"><?= htmlspecialchars($bTitle, ENT_QUOTES, 'UTF-8') ?></a>
+                            </h2>
+                            <p class="text-muted small mb-4 flex-grow-1"><?= htmlspecialchars($bExcerpt, ENT_QUOTES, 'UTF-8') ?></p>
+                            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                                <small class="text-muted fw-medium"><i class="fas fa-user-md me-1 text-teal"></i><?= htmlspecialchars($bAuthor, ENT_QUOTES, 'UTF-8') ?></small>
+                                <a href="blog/<?= rawurlencode($bSlug) ?>" class="fw-semibold small" style="color:#0d9488;">
+                                    Read Article <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+        </div>
+    </main>
+
+    <footer class="py-4 bg-dark text-white-50 text-center small">
+        <div class="container">
+            &copy; <?= date('Y') ?> Aspiring Medinovate Healthcare Pvt Ltd. All rights reserved. ·
+            <a href="index.html" class="text-white-50">Home</a> ·
+            <a href="doctors.html" class="text-white-50">Doctors</a> ·
+            <a href="contact.html" class="text-white-50">Contact</a> ·
+            <a href="sitemap.xml" class="text-white-50">Sitemap</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

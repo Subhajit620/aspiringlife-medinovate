@@ -1,0 +1,22 @@
+{
+  "name": "aspiring-medinovate-healthcare",
+  "version": "2.0.0",
+  "description": "Aspiring Medinovate Healthcare — Premium Doctor Appointment & Telemedicine Platform",
+  "private": true,
+  "scripts": {
+    "seed:admin": "php backend/database/seed_admin.php",
+    "seed": "php backend/database/seed.php",
+    "signaling": "cd video-signaling && npm start",
+    "start": "php -S 0.0.0.0:8000 router.php"
+  },
+  "keywords": [
+    "healthcare",
+    "doctor-appointment",
+    "telemedicine",
+    "webrtc",
+    "mediasoup",
+    "mongodb-atlas"
+  ],
+  "author": "Aspiring Medinovate Healthcare",
+  "license": "UNLICENSED"
+}

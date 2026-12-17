@@ -1,0 +1,33 @@
+<?php
+// Shared top contact bar — identical on every page, no per-page variables.
+// Included via: include __DIR__ . '/partials/topbar.html';
+?>
+    <!-- Top Bar -->
+    <div class="top-bar bg-gradient-teal text-white">
+        <div class="container">
+            <div class="top-bar-inner d-flex align-items-center justify-content-between gap-2">
+                <div class="top-bar-contacts d-flex align-items-center gap-3">
+                    <a href="tel:+919051773700" class="top-bar-link text-white text-decoration-none">
+                        <i class="fas fa-phone-alt"></i>
+                        <span class="top-bar-phone-text">+91 90517 73700</span>
+                    </a>
+                    <a href="mailto:aspiring.designing@gmail.com"
+                        class="top-bar-link text-white text-decoration-none d-none d-lg-inline-flex">
+                        <i class="fas fa-envelope"></i>
+                        <span>aspiring.designing@gmail.com</span>
+                    </a>
+                </div>
+                <div class="top-bar-actions d-flex align-items-center gap-2">
+                    <a href="#" class="btn btn-sm btn-outline-light rounded-pill top-bar-btn fw-medium login-trigger">
+                        <i class="fas fa-sign-in-alt me-1"></i>Login
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-light rounded-pill top-bar-btn fw-medium register-trigger">
+                        <i class="fas fa-user-plus me-1"></i>Register
+                    </a>
+                    <a href="#" class="btn btn-sm rounded-pill top-bar-btn fw-bold lang-toggle-btn">
+                        Bangla
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>

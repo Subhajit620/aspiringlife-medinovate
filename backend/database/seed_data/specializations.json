@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "gynecology-gynecology-obstetrics",
+    "name": "Gynecology & Obstetrics",
+    "department_slug": "gynecology"
+  },
+  {
+    "slug": "laparoscopic-bariatric-laparoscopic-surgery",
+    "name": "Bariatric & Laparoscopic Surgery",
+    "department_slug": "laparoscopic"
+  },
+  {
+    "slug": "maxillofacial-cranio-maxillofacial-surgery",
+    "name": "Cranio-Maxillofacial Surgery",
+    "department_slug": "maxillofacial"
+  },
+  {
+    "slug": "gynecology-gynecology-obstetrics-infertility",
+    "name": "Gynecology, Obstetrics & Infertility",
+    "department_slug": "gynecology"
+  },
+  {
+    "slug": "radiology-radiology-ultrasonology",
+    "name": "Radiology & Ultrasonology",
+    "department_slug": "radiology"
+  },
+  {
+    "slug": "transplant-liver-transplant-hepatobiliary-surgery",
+    "name": "Liver Transplant & Hepatobiliary Surgery",
+    "department_slug": "transplant"
+  },
+  {
+    "slug": "spine-spine-surgery",
+    "name": "Spine Surgery",
+    "department_slug": "spine"
+  },
+  {
+    "slug": "plastic-plastic-aesthetic-surgery",
+    "name": "Plastic & Aesthetic Surgery",
+    "department_slug": "plastic"
+  },
+  {
+    "slug": "cardiology-cardiology",
+    "name": "Cardiology",
+    "department_slug": "cardiology"
+  },
+  {
+    "slug": "dermatology-dermatology",
+    "name": "Dermatology",
+    "department_slug": "dermatology"
+  },
+  {
+    "slug": "ent-ent-specialist",
+    "name": "ENT Specialist",
+    "department_slug": "ent"
+  },
+  {
+    "slug": "gastroenterology-gastroenterology",
+    "name": "Gastroenterology",
+    "department_slug": "gastroenterology"
+  },
+  {
+    "slug": "spine-orthopedic-spine-surgeon",
+    "name": "Orthopedic Spine Surgeon",
+    "department_slug": "spine"
+  },
+  {
+    "slug": "orthopedic-orthopedic-surgery",
+    "name": "Orthopedic Surgery",
+    "department_slug": "orthopedic"
+  },
+  {
+    "slug": "cardiology-cardio-thoracic-vascular-surgery",
+    "name": "Cardio Thoracic Vascular Surgery",
+    "department_slug": "cardiology"
+  },
+  {
+    "slug": "orthopedic-orthopedics-sports-medicine",
+    "name": "Orthopedics & Sports Medicine",
+    "department_slug": "orthopedic"
+  },
+  {
+    "slug": "urology-urology-andrology-robotics",
+    "name": "Urology/Andrology / Robotics",
+    "department_slug": "urology"
+  },
+  {
+    "slug": "nephrology-nephrology",
+    "name": "Nephrology",
+    "department_slug": "nephrology"
+  },
+  {
+    "slug": "oncology-medical-oncology",
+    "name": "Medical Oncology",
+    "department_slug": "oncology"
+  },
+  {
+    "slug": "oncology-surgical-oncology",
+    "name": "Surgical Oncology",
+    "department_slug": "oncology"
+  },
+  {
+    "slug": "gynecology-gynaecology-uro-gynaecology-gyn-oncology-robotics",
+    "name": "Gynaecology / Uro - Gynaecology / Gyn- Oncology / Robotics",
+    "department_slug": "gynecology"
+  },
+  {
+    "slug": "orthopedic-orthopaedics",
+    "name": "Orthopaedics",
+    "department_slug": "orthopedic"
+  },
+  {
+    "slug": "neurology-neurology",
+    "name": "Neurology",
+    "department_slug": "neurology"
+  },
+  {
+    "slug": "spine-neuro-surgery",
+    "name": "Neuro Surgery",
+    "department_slug": "spine"
+  },
+  {
+    "slug": "pulmonology-pulmonology",
+    "name": "Pulmonology",
+    "department_slug": "pulmonology"
+  },
+  {
+    "slug": "gastroenterology-medical-gastroenterology",
+    "name": "Medical Gastroenterology",
+    "department_slug": "gastroenterology"
+  },
+  {
+    "slug": "gastroenterology-surgical-gastroenterology-general-surgery-robotics",
+    "name": "Surgical Gastroenterology / General Surgery / Robotics",
+    "department_slug": "gastroenterology"
+  },
+  {
+    "slug": "medicine-internal-medicine",
+    "name": "Internal Medicine",
+    "department_slug": "medicine"
+  },
+  {
+    "slug": "endocrinology-endocrinology",
+    "name": "Endocrinology",
+    "department_slug": "endocrinology"
+  },
+  {
+    "slug": "dental-dental-science",
+    "name": "Dental Science",
+    "department_slug": "dental"
+  },
+  {
+    "slug": "ent-ent",
+    "name": "ENT",
+    "department_slug": "ent"
+  },
+  {
+    "slug": "ophthalmology-ophthalmology",
+    "name": "Ophthalmology",
+    "department_slug": "ophthalmology"
+  },
+  {
+    "slug": "vascular-vascular-surgery",
+    "name": "Vascular Surgery",
+    "department_slug": "vascular"
+  },
+  {
+    "slug": "critical-critical-care",
+    "name": "Critical Care",
+    "department_slug": "critical"
+  },
+  {
+    "slug": "emergency-emergency",
+    "name": "Emergency",
+    "department_slug": "emergency"
+  },
+  {
+    "slug": "psychiatry-psychiatry",
+    "name": "Psychiatry",
+    "department_slug": "psychiatry"
+  }
+]

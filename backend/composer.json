@@ -1,0 +1,25 @@
+{
+    "name": "aspiring-medinovate/booking-backend",
+    "description": "PHP 8+ / MongoDB Atlas backend for the Doctor Appointment Booking & Video Consultation System",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-mongodb": "*",
+        "mongodb/mongodb": "^2.0",
+        "phpmailer/phpmailer": "^6.9",
+        "vlucas/phpdotenv": "^5.6",
+        "firebase/php-jwt": "^7.1",
+        "dompdf/dompdf": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "models/",
+            "App\\Includes\\": "includes/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

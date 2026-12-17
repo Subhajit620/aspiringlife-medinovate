@@ -1,8 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     // ─────────────────────────────────────────────────────────────────────────
-    // Google Apps Script Web App URL
+    // Backend: PHP + MongoDB (see /backend). Replaces the old Google Apps
+    // Script endpoint, whose doPost() was broken (POST always failed while
+    // GET worked — every login/register attempt silently failed). Same
+    // request/response shape is kept below so nothing else in this file
+    // (or the HTML forms) needed to change.
     // ─────────────────────────────────────────────────────────────────────────
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxCEEu9gd3fm51-FdwLPz3u15XLpoTaqd2D-EVnlmMsixGcfA6yFDKIcblJIz3JcS37Ow/exec';
 
     const authOverlay  = document.getElementById('authOverlay');
     const loginCard    = document.getElementById('loginCard');
@@ -192,43 +195,63 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // ─── Trigger Listeners ────────────────────────────────────────────────────
-    loginTrigger.forEach(btn => btn.addEventListener('click', (e) => {
-        e.preventDefault(); 
+    loginTrigger.forEach(btn => btn.addEventListener('click', async (e) => {
+        e.preventDefault();
         const saved = sessionStorage.getItem('amh_user');
         if (saved) {
             try {
                 const user = JSON.parse(saved);
-                window.location.href = user.hasProfile ? 'dashboard.html' : 'account-setup.html';
-                return;
+                // sessionStorage can outlive the real server session (idle
+                // timeout, a cleared cookie, logging in elsewhere) — confirm
+                // with the backend before trusting it. Skipping this used to
+                // send people straight into dashboard.html only to have its
+                // own (real) session check immediately bounce them back out.
+                const me = await AMH_API.apiFetch('/auth/me.php').catch(() => ({ success: false }));
+                if (me.success && me.data.role === 'patient') {
+                    window.location.href = user.hasProfile ? 'dashboard.html' : 'account-setup.html';
+                    return;
+                }
+                sessionStorage.removeItem('amh_user');
+                sessionStorage.removeItem('amh_avatar');
+                resetNavbarToLoggedOut();
             } catch (err) {}
         }
         openModal('login');
     }));
 
     registerTrigger.forEach(btn => btn.addEventListener('click', (e) => {
-        e.preventDefault(); 
+        e.preventDefault();
         if (sessionStorage.getItem('amh_user')) {
             sessionStorage.removeItem('amh_user');
             sessionStorage.removeItem('amh_avatar');
+            // Best-effort: also end the real server-side session. Client state
+            // is already cleared above regardless of whether this succeeds.
+            AMH_API.apiFetch('/auth/logout.php', { method: 'POST' }).catch(() => {});
             window.location.href = 'index.html';
             return;
         }
         openModal('register');
     }));
 
-    closeBtn.addEventListener('click', closeModal);
-    authOverlay.addEventListener('click', (e) => {
-        if (e.target === authOverlay) closeModal();
-    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (authOverlay) {
+        authOverlay.addEventListener('click', (e) => {
+            if (e.target === authOverlay) closeModal();
+        });
+    }
 
     // ─── Card Swap ───────────────────────────────────────────────────────────
-    loginCard.addEventListener('click', () => {
-        if (loginCard.classList.contains('form-tiny')) setLoginActive();
-    });
+    if (loginCard) {
+        loginCard.addEventListener('click', () => {
+            if (loginCard.classList.contains('form-tiny')) setLoginActive();
+        });
+    }
 
-    registerCard.addEventListener('click', () => {
-        if (registerCard.classList.contains('form-tiny')) setRegisterActive();
-    });
+    if (registerCard) {
+        registerCard.addEventListener('click', () => {
+            if (registerCard.classList.contains('form-tiny')) setRegisterActive();
+        });
+    }
 
     // ─── Stop propagation for interactive elements ────────────────────────────
     document.querySelectorAll('.auth-card input, .auth-card button, .auth-card a')
@@ -305,19 +328,15 @@ document.addEventListener('DOMContentLoaded', () => {
             setButtonLoading(submitBtn, true, originalText);
 
             try {
-                const response = await fetch(APPS_SCRIPT_URL, {
+                const result = await AMH_API.apiFetch('/auth/patient-register.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify({
-                        action:   'register',
+                    body: {
                         name:     nameInput.value.trim(),
                         mobile:   phoneInput.value.trim(),
                         password: passInput.value,
                         promo:    promoOptIn
-                    })
+                    }
                 });
-
-                const result = await response.json();
                 showMessage(registerForm, result.message, result.success);
 
                 if (result.success) {
@@ -326,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     setTimeout(() => setLoginActive(), 2000);
                 }
             } catch (err) {
-                showMessage(registerForm, '⚠ Connection failed. Please try again.', false);
+                showMessage(registerForm, '⚠ ' + (err.message || 'Connection failed. Please try again.'), false);
             } finally {
                 setButtonLoading(submitBtn, false, originalText);
             }
@@ -356,17 +375,13 @@ document.addEventListener('DOMContentLoaded', () => {
             setButtonLoading(submitBtn, true, originalText);
 
             try {
-                const response = await fetch(APPS_SCRIPT_URL, {
+                const result = await AMH_API.apiFetch('/auth/patient-login.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: JSON.stringify({
-                        action:   'login',
+                    body: {
                         mobile:   mobileInput.value.trim(),
                         password: passInput.value
-                    })
+                    }
                 });
-
-                const result = await response.json();
 
                 if (result.success) {
                     // ── Save session FIRST, then navigate ─────────────────────
@@ -396,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     setButtonLoading(submitBtn, false, originalText);
                 }
             } catch (err) {
-                showMessage(loginForm, '⚠ Connection failed. Please try again.', false);
+                showMessage(loginForm, '⚠ ' + (err.message || 'Connection failed. Please try again.'), false);
                 setButtonLoading(submitBtn, false, originalText);
             }
         });
@@ -413,6 +428,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelectorAll('.register-trigger').forEach(btn => {
             btn.innerHTML = '<i class="fas fa-sign-out-alt me-1"></i>Logout';
+        });
+    }
+
+    // Undoes the above — used when a cached "logged in" flag turns out to be
+    // stale (real server session expired/missing), so the nav goes back to
+    // Login/Register instead of showing a name for a session that's gone.
+    function resetNavbarToLoggedOut() {
+        document.querySelectorAll('.login-trigger').forEach(btn => {
+            btn.innerHTML = '<i class="fas fa-sign-in-alt me-1"></i>Login';
+            btn.style.background = '';
+        });
+        document.querySelectorAll('.register-trigger').forEach(btn => {
+            btn.innerHTML = '<i class="fas fa-user-plus me-1"></i>Register';
         });
     }
 

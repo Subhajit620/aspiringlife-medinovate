@@ -32,19 +32,21 @@ $(document).ready(function () {
     };
 
     try {
-      const response = await fetch("https://script.google.com/macros/s/AKfycbx2oTFhzhKwahfFIzH9-cTv5HOICff0_nhP3yCFmkpdk866-rqugF5IhrnnHU3DOOSPAw/exec", {
-        method: "POST",
-        mode: "no-cors", // 👈 important for Google Apps Script
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(data)
-      });
+      // Previously posted to a Google Apps Script endpoint with mode:'no-cors',
+      // which gives an opaque response — the old code assumed success
+      // unconditionally, so a failed/rejected submission still showed a green
+      // checkmark to the visitor. This now goes to the real backend (see
+      // /backend/api/contact/submit.php) and reflects what actually happened.
+      const result = typeof AMH_API !== 'undefined'
+        ? await AMH_API.apiFetch('/contact/submit.php', { method: 'POST', body: data })
+        : { success: false, message: 'Contact form is temporarily unavailable.' };
 
-      // Since 'no-cors' gives an opaque response, we assume success
-      $("#contactForm")[0].reset();
-      formResponse.html("<span style='color:green;'>✅ Your request has been submitted successfully!</span>");
-
+      if (result.success) {
+        $("#contactForm")[0].reset();
+        formResponse.html("<span style='color:green;'>✅ " + (result.message || 'Your request has been submitted successfully!') + "</span>");
+      } else {
+        formResponse.html("<span style='color:red;'>❌ " + (result.message || 'Something went wrong. Please try again later.') + "</span>");
+      }
     } catch (error) {
       console.error("❌ Error while submitting:", error);
       formResponse.html("<span style='color:red;'>❌ Something went wrong. Please try again later.</span>");

@@ -8,16 +8,27 @@ document.addEventListener('DOMContentLoaded', function() {
     mirror: false
   });
 
-  // Navbar scroll effect
+  // Navbar scroll effect (glassmorphism shrink on scroll)
   const navbar = document.getElementById('mainNav');
   if (navbar) {
-    window.addEventListener('scroll', function() {
-      if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
+    const updateNavbarScrollState = () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    };
+    updateNavbarScrollState();
+    window.addEventListener('scroll', updateNavbarScrollState, { passive: true });
+
+    // Auto-close the mobile menu after a nav link is tapped
+    const navbarCollapseEl = document.getElementById('navbarNav');
+    if (navbarCollapseEl && window.bootstrap) {
+      const bsCollapse = window.bootstrap.Collapse.getOrCreateInstance(navbarCollapseEl, { toggle: false });
+      navbarCollapseEl.querySelectorAll('.nav-link-modern:not(.dropdown-toggle), .dropdown-item').forEach(link => {
+        link.addEventListener('click', () => {
+          if (navbarCollapseEl.classList.contains('show')) {
+            bsCollapse.hide();
+          }
+        });
+      });
+    }
   }
 
   // Counter animation for stats
@@ -106,15 +117,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Enhanced carousel controls
   const heroCarousel = document.getElementById('heroCarousel');
-  if (heroCarousel) {
-    // Pause carousel on hover
-    heroCarousel.addEventListener('mouseenter', function() {
-      this.querySelector('.carousel').carousel('pause');
-    });
-    
-    heroCarousel.addEventListener('mouseleave', function() {
-      this.querySelector('.carousel').carousel('cycle');
-    });
+  if (heroCarousel && window.bootstrap) {
+    // #heroCarousel IS the carousel element itself (not a wrapper around
+    // one), and this site uses Bootstrap 5 — which dropped the jQuery
+    // `.carousel('pause')` plugin API in favor of a real Carousel instance.
+    // The old code did `this.querySelector('.carousel')`, which always
+    // returned null (no such descendant exists) and threw on every hover.
+    const carouselInstance = bootstrap.Carousel.getOrCreateInstance(heroCarousel);
+    heroCarousel.addEventListener('mouseenter', () => carouselInstance.pause());
+    heroCarousel.addEventListener('mouseleave', () => carouselInstance.cycle());
   }
 
   // Smooth scrolling for anchor links
@@ -311,63 +322,7 @@ document.addEventListener('DOMContentLoaded', function() {
         visaObserver.observe(step);
     });
 
-    // Air ambulance emergency contact
-    const emergencyBtn = document.createElement('div');
-    emergencyBtn.innerHTML = `
-        <a href="tel:+919051773700" class="emergency-call-btn">
-            <i class="fas fa-ambulance"></i>
-            <span>Emergency Air Ambulance</span>
-        </a>
-    `;
-    document.body.appendChild(emergencyBtn);
 
-    // Add emergency button styles
-    const emergencyStyles = `
-        .emergency-call-btn {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            background: linear-gradient(45deg, #dc3545, #e74c3c);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.4);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-        
-        .emergency-call-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.6);
-            color: white;
-        }
-        
-        .emergency-call-btn i {
-            font-size: 1.2rem;
-        }
-        
-        @media (max-width: 768px) {
-            .emergency-call-btn {
-                bottom: 180px;
-                left: 20px;
-                padding: 10px 16px;
-                font-size: 0.9rem;
-            }
-            
-            .emergency-call-btn span {
-                display: none;
-            }
-        }
-    `;
-    
-    const styleSheet = document.createElement('style');
-    styleSheet.textContent = emergencyStyles;
-    document.head.appendChild(styleSheet);
 });
 
 // Doctors Fast-Finder is now globally loaded via translate.js so that it works seamlessly on all 14 pages!

@@ -1,0 +1,152 @@
+[
+  {
+    "slug": "gynecology",
+    "name": "Gynecology & Obstetrics",
+    "icon": "fa-baby",
+    "sort_order": 0
+  },
+  {
+    "slug": "laparoscopic",
+    "name": "Laparoscopic & Bariatric Surgery",
+    "icon": "fa-user-md",
+    "sort_order": 1
+  },
+  {
+    "slug": "maxillofacial",
+    "name": "Maxillofacial Surgery",
+    "icon": "fa-tooth",
+    "sort_order": 2
+  },
+  {
+    "slug": "radiology",
+    "name": "Radiology & Imaging",
+    "icon": "fa-x-ray",
+    "sort_order": 3
+  },
+  {
+    "slug": "transplant",
+    "name": "Organ Transplant",
+    "icon": "fa-lungs",
+    "sort_order": 4
+  },
+  {
+    "slug": "spine",
+    "name": "Spine & Neurosurgery",
+    "icon": "fa-bone",
+    "sort_order": 5
+  },
+  {
+    "slug": "plastic",
+    "name": "Cosmetic & Plastic Surgery",
+    "icon": "fa-cut",
+    "sort_order": 6
+  },
+  {
+    "slug": "cardiology",
+    "name": "Cardiology",
+    "icon": "fa-heartbeat",
+    "sort_order": 7
+  },
+  {
+    "slug": "dermatology",
+    "name": "Dermatology",
+    "icon": "fa-hand-dots",
+    "sort_order": 8
+  },
+  {
+    "slug": "ent",
+    "name": "ENT",
+    "icon": "fa-deaf",
+    "sort_order": 9
+  },
+  {
+    "slug": "gastroenterology",
+    "name": "Gastroenterology",
+    "icon": "fa-stomach",
+    "sort_order": 10
+  },
+  {
+    "slug": "orthopedic",
+    "name": "Orthopedics",
+    "icon": "fa-bone",
+    "sort_order": 11
+  },
+  {
+    "slug": "urology",
+    "name": "Urology",
+    "icon": "fa-kidneys",
+    "sort_order": 12
+  },
+  {
+    "slug": "nephrology",
+    "name": "Nephrology",
+    "icon": "fa-kidneys",
+    "sort_order": 13
+  },
+  {
+    "slug": "oncology",
+    "name": "Oncology",
+    "icon": "fa-ribbon",
+    "sort_order": 14
+  },
+  {
+    "slug": "neurology",
+    "name": "Neurology",
+    "icon": "fa-brain",
+    "sort_order": 15
+  },
+  {
+    "slug": "pulmonology",
+    "name": "Pulmonology",
+    "icon": "fa-lungs",
+    "sort_order": 16
+  },
+  {
+    "slug": "medicine",
+    "name": "Internal Medicine",
+    "icon": "fa-stethoscope",
+    "sort_order": 17
+  },
+  {
+    "slug": "endocrinology",
+    "name": "Endocrinology",
+    "icon": "fa-syringe",
+    "sort_order": 18
+  },
+  {
+    "slug": "dental",
+    "name": "Dental Science",
+    "icon": "fa-tooth",
+    "sort_order": 19
+  },
+  {
+    "slug": "ophthalmology",
+    "name": "Ophthalmology",
+    "icon": "fa-eye",
+    "sort_order": 20
+  },
+  {
+    "slug": "vascular",
+    "name": "Vascular Surgery",
+    "icon": "fa-heart",
+    "sort_order": 21
+  },
+  {
+    "slug": "critical",
+    "name": "Critical Care",
+    "icon": "fa-briefcase-medical",
+    "sort_order": 22
+  },
+  {
+    "slug": "emergency",
+    "name": "Emergency Medicine",
+    "icon": "fa-truck-medical",
+    "sort_order": 23
+  },
+  {
+    "slug": "psychiatry",
+    "name": "Psychiatry",
+    "icon": "fa-brain",
+    "sort_order": 24
+  }
+]

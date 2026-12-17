@@ -1,0 +1,669 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="image/Medical-Logo.webp" type="image/webp">
+    <meta name="description" content="Book a physical, online or emergency consultation with our specialists in a few simple steps.">
+    <title>Book Appointment - Aspiring Medinovate Healthcare</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style-bootstrap.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/translate.js"></script>
+
+    <style>
+        .booking-shell { max-width: 900px; margin: 20px auto 80px; padding: 0 16px; }
+
+        /* â”€â”€ Progress tracker: always tells the patient where they are â”€â”€ */
+        .progress-tracker {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            max-width: 640px; margin: 0 auto 32px; position: relative;
+        }
+        .progress-tracker::before {
+            content: ''; position: absolute; top: 16px; left: 0; right: 0; height: 3px;
+            background: #e2e8f0; z-index: 0;
+        }
+        .progress-step {
+            position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center;
+            flex: 1; text-align: center;
+        }
+        .progress-circle {
+            width: 32px; height: 32px; border-radius: 50%; background: white; border: 3px solid #e2e8f0;
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem;
+            color: #94a3b8; transition: all 0.25s ease;
+        }
+        .progress-step.done .progress-circle { background: var(--gradient-teal); border-color: transparent; color: white; }
+        .progress-step.active .progress-circle { border-color: #0d9488; color: #0d9488; box-shadow: 0 0 0 4px rgba(13,148,136,0.12); }
+        .progress-label { font-size: 0.7rem; font-weight: 600; color: #94a3b8; margin-top: 6px; max-width: 70px; line-height: 1.2; }
+        .progress-step.active .progress-label, .progress-step.done .progress-label { color: #0f172a; }
+        @media (max-width: 576px) { .progress-label { display: none; } }
+
+        .booking-step {
+            background: white; border-radius: 18px; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            padding: 28px; margin-bottom: 20px; border: 1px solid #f1f5f9; scroll-margin-top: 90px;
+        }
+        .booking-step h5 { font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+        .booking-step .step-sub { font-size: 0.9rem; color: #64748b; margin-bottom: 18px; }
+        .step-number {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; border-radius: 50%;
+            background: var(--gradient-teal); color: white; font-weight: 700; font-size: 0.85rem;
+            margin-right: 8px;
+        }
+        .selected-pill {
+            display: inline-flex; align-items: center; gap: 6px; background: rgba(13,148,136,0.08);
+            color: #0d9488; font-weight: 600; font-size: 0.78rem; padding: 4px 12px; border-radius: 999px; margin-left: 8px;
+        }
+        .change-link { font-size: 0.78rem; font-weight: 600; color: #64748b; text-decoration: underline; cursor: pointer; border: none; background: none; margin-left: 8px; }
+        .change-link:hover { color: #0d9488; }
+
+        .dept-chip {
+            display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
+            border: 1px solid #e2e8f0; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+            transition: all 0.2s; background: #f8fafc; margin: 0 8px 8px 0;
+        }
+        .dept-chip:hover { border-color: #99f6e4; }
+        .dept-chip.selected { background: var(--gradient-teal); color: white; border-color: transparent; }
+
+        .doctor-pick-card {
+            border: 2px solid #f1f5f9; border-radius: 14px; padding: 14px; cursor: pointer; transition: all 0.2s; height: 100%;
+        }
+        .doctor-pick-card:hover { border-color: #99f6e4; }
+        .doctor-pick-card.selected { border-color: #0d9488; background: rgba(13,148,136,0.04); }
+        .doctor-pick-avatar {
+            width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: white; background: var(--gradient-teal); flex-shrink: 0;
+        }
+
+        .type-option {
+            border: 2px solid #f1f5f9; border-radius: 14px; padding: 18px 12px; cursor: pointer; text-align: center; transition: all 0.2s; height: 100%;
+        }
+        .type-option:hover { border-color: #99f6e4; }
+        .type-option.selected { border-color: #0d9488; background: rgba(13,148,136,0.05); }
+        .type-option i { font-size: 1.5rem; color: #0d9488; margin-bottom: 8px; display: block; }
+        .type-option .type-title { font-weight: 700; margin-bottom: 3px; }
+        .type-option .type-desc { font-size: 0.76rem; color: #64748b; line-height: 1.3; }
+
+        .slot-group-label { font-size: 0.78rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; margin: 14px 0 8px; }
+        .slot-btn {
+            border: 1px solid #e2e8f0; background: white; border-radius: 8px; padding: 9px 4px; font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; transition: all 0.15s;
+        }
+        .slot-btn:hover { border-color: #0d9488; }
+        .slot-btn.selected { background: var(--gradient-teal); color: white; border-color: transparent; }
+
+        .field-hint { font-size: 0.76rem; color: #94a3b8; margin-top: 3px; }
+        .field-error-text { font-size: 0.76rem; color: #dc2626; margin-top: 3px; display: none; }
+        .is-invalid ~ .field-error-text, .form-control.is-invalid + .field-error-text { display: block; }
+
+        .summary-card { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px; padding: 18px; }
+        .summary-card .summary-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 0.9rem; }
+        .summary-card .summary-row i { color: #0d9488; width: 20px; text-align: center; }
+
+        .next-steps-list { text-align: left; max-width: 420px; margin: 18px auto 0; }
+        .next-steps-list li { margin-bottom: 8px; font-size: 0.9rem; color: #475569; }
+
+        #successBox { display: none; text-align: center; padding: 50px 20px; }
+        #successBox .icon { font-size: 3.5rem; color: #0d9488; margin-bottom: 14px; }
+        .gate-box { text-align: center; padding: 60px 20px; }
+
+        .skeleton-line { background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 8px; height: 44px; }
+        @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    </style>
+    <?php $seoTitle = 'Book Appointment - Aspiring Medinovate Healthcare'; $seoDescription = 'Book a physical, online or emergency consultation with our specialists in a few simple steps.'; include __DIR__ . '/partials/seo-head.php'; ?>
+</head>
+
+<body>
+    <?php
+    $navExtraItem = ['label' => 'Book Appointment', 'href' => 'book-appointment.html'];
+    include __DIR__ . '/partials/topbar.html';
+    include __DIR__ . '/partials/nav.html';
+    ?>
+
+    <div class="booking-shell">
+        <div class="text-center mb-4" data-aos="fade-up">
+            <h1 class="h2 fw-bold">Book Your Appointment</h1>
+            <p class="text-muted">It only takes a few steps. The doctor confirms your exact time before it's final.</p>
+        </div>
+
+        <!-- Progress tracker (shown once the patient is past the login gate) -->
+        <div class="progress-tracker" id="progressTracker" style="display:none;">
+            <div class="progress-step" data-step="1"><div class="progress-circle">1</div><div class="progress-label">Care Type</div></div>
+            <div class="progress-step" data-step="2"><div class="progress-circle">2</div><div class="progress-label">Doctor</div></div>
+            <div class="progress-step" data-step="3"><div class="progress-circle">3</div><div class="progress-label">Visit Type</div></div>
+            <div class="progress-step" data-step="4"><div class="progress-circle">4</div><div class="progress-label">Date & Time</div></div>
+            <div class="progress-step" data-step="5"><div class="progress-circle">5</div><div class="progress-label">Your Details</div></div>
+            <div class="progress-step" data-step="6"><div class="progress-circle">6</div><div class="progress-label">Confirm</div></div>
+        </div>
+
+        <!-- Not logged in -->
+        <div class="gate-box booking-step" id="gateBox" style="display:none;">
+            <i class="fas fa-user-lock mb-3" style="font-size: 2.5rem; color: #94a3b8;"></i>
+            <h5>Please log in to book an appointment</h5>
+            <p class="text-muted">Just takes a moment â€” this way your appointment is saved to your account so you (and the doctor) can find it later.</p>
+            <a href="#" class="btn btn-gradient-teal rounded-pill px-4 login-trigger">Login / Register</a>
+        </div>
+
+        <!-- Booking form -->
+        <div id="bookingForm" style="display:none;">
+
+            <div class="booking-step" id="deptStep">
+                <h5><span class="step-number">1</span>What kind of care do you need?<span class="selected-pill" id="deptSelectedPill" style="display:none;"></span></h5>
+                <div class="step-sub">Tap the area of medicine that matches your concern.</div>
+                <div id="departmentChips"><div class="skeleton-line" style="max-width:500px;"></div></div>
+            </div>
+
+            <div class="booking-step" id="doctorStep" style="display:none;">
+                <h5><span class="step-number">2</span>Pick a doctor<span class="selected-pill" id="doctorSelectedPill" style="display:none;"></span><button type="button" class="change-link" id="changeDoctorBtn" style="display:none;" onclick="scrollToStep('doctorStep')">Change</button></h5>
+                <div class="step-sub" id="doctorStepSub">Here are the specialists available for this.</div>
+                <div class="row g-3" id="doctorCards"></div>
+            </div>
+
+            <div class="booking-step" id="typeStep" style="display:none;">
+                <h5><span class="step-number">3</span>How would you like to be seen?<span class="selected-pill" id="typeSelectedPill" style="display:none;"></span></h5>
+                <div class="step-sub">Choose whichever is easiest for you.</div>
+                <div class="row g-3">
+                    <div class="col-4">
+                        <div class="type-option" data-type="physical">
+                            <i class="fas fa-hospital-user"></i>
+                            <div class="type-title">In Person</div>
+                            <div class="type-desc">Visit the hospital/clinic</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="type-option" data-type="online">
+                            <i class="fas fa-video"></i>
+                            <div class="type-title">Video Call</div>
+                            <div class="type-desc">Consult from home</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="type-option" data-type="emergency">
+                            <i class="fas fa-truck-medical"></i>
+                            <div class="type-title">Urgent</div>
+                            <div class="type-desc">We'll fit you in ASAP</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-step" id="slotStep" style="display:none;">
+                <h5><span class="step-number">4</span>Choose a date and time<span class="selected-pill" id="slotSelectedPill" style="display:none;"></span></h5>
+                <div class="step-sub">Consultation fee: <strong id="slotFee">â€”</strong></div>
+                <label class="form-label small fw-semibold">Which day works for you?</label>
+                <input type="date" class="form-control mb-3" id="apptDate" style="max-width:220px;">
+                <div id="slotStatus" class="text-muted small mb-2"></div>
+                <div class="row g-2" id="slotGrid"></div>
+            </div>
+
+            <div class="booking-step" id="detailsStep" style="display:none;">
+                <h5><span class="step-number">5</span>A few details about you</h5>
+                <div class="step-sub">So the doctor knows who's coming and why.</div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Full Name</label>
+                        <input type="text" class="form-control" id="patientName">
+                        <div class="field-error-text" id="err-patientName">Please enter your name.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Mobile Number</label>
+                        <input type="tel" class="form-control" id="patientMobile" placeholder="10-digit mobile number">
+                        <div class="field-error-text" id="err-patientMobile">Please enter a mobile number so we can reach you.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Email <span class="text-muted fw-normal">(optional)</span></label>
+                        <input type="email" class="form-control" id="patientEmail">
+                        <div class="field-hint">We'll send your confirmation here if you add it.</div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-semibold">Medical Report <span class="text-muted fw-normal">(optional)</span></label>
+                        <input type="file" class="form-control" id="reportFile" accept=".pdf,.jpg,.jpeg,.png,.webp">
+                        <div class="field-hint">PDF or photo, if you have a report to share ahead of time.</div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label small fw-semibold">What's going on? Describe your symptoms</label>
+                        <textarea class="form-control" id="healthProblem" rows="3" placeholder="e.g. Chest pain for 2 days, shortness of breath"></textarea>
+                        <div class="field-error-text" id="err-healthProblem">Please tell the doctor briefly what's bothering you.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-step" id="confirmStep" style="display:none;">
+                <h5><span class="step-number">6</span>Review and confirm</h5>
+                <div class="step-sub">Double-check everything below, then submit your request.</div>
+                <div class="summary-card mb-3" id="confirmSummary"></div>
+                <div id="bookMsg"></div>
+                <button class="btn btn-gradient-teal rounded-pill px-4 w-100 py-2" id="submitBookingBtn" onclick="submitBooking()">
+                    <i class="fas fa-calendar-check me-2"></i>Confirm Appointment
+                </button>
+                <div class="field-hint text-center mt-2">This sends a request to the doctor â€” nothing is charged yet, and they'll confirm the exact time.</div>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div class="booking-step" id="successBox">
+            <div class="icon"><i class="fas fa-circle-check"></i></div>
+            <h4 class="fw-bold">Your appointment request is in!</h4>
+            <p class="text-muted">Here's what happens next:</p>
+            <ol class="next-steps-list">
+                <li><i class="fas fa-bell text-warning me-2"></i>The doctor reviews and confirms your requested time.</li>
+                <li><i class="fas fa-envelope text-primary me-2"></i>You'll get a notification (and email, if you added one) once it's confirmed.</li>
+                <li><i class="fas fa-calendar-check text-success me-2"></i>You can check its status anytime from <strong>My Dashboard</strong>.</li>
+            </ol>
+            <div class="d-inline-block text-start bg-light rounded-4 p-4 mt-3">
+                <div><strong>Appointment ID:</strong> <span id="successApptId"></span></div>
+                <div><strong>Queue Number:</strong> <span id="successQueue"></span></div>
+                <div><strong>Fee:</strong> â‚¹<span id="successFee"></span></div>
+            </div>
+            <div class="mt-4">
+                <a href="dashboard.html" class="btn btn-gradient-teal rounded-pill px-4">Go to My Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (shared with the rest of the site) -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="close-auth" id="closeAuth"><i class="fas fa-times"></i></div>
+            <div class="auth-card form-main" id="loginCard">
+                <div class="form-content">
+                    <div class="auth-header"><h2>Welcome Back</h2><p>Please enter your details to login</p></div>
+                    <form id="loginForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Mobile number</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="loginPassword" autocomplete="off" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" data-target="loginPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-auth">Login</button>
+                        <div class="security-text"><i class="fas fa-shield-alt me-1"></i> Your data is 100% secure & encrypted</div>
+                    </form>
+                </div>
+            </div>
+            <div class="auth-card form-tiny" id="registerCard">
+                <div class="form-content">
+                    <div class="auth-header"><h2>Create Account</h2><p>Join us for better healthcare journey</p></div>
+                    <form id="registerForm" autocomplete="off">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control-modern" autocomplete="off" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone no.</label>
+                            <input type="tel" class="form-control-modern" autocomplete="off" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Create Password</label>
+                            <div class="password-wrapper">
+                                <input type="password" class="form-control-modern" id="registerPassword" placeholder="Min 8 chars, upper, number & symbol" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" data-target="registerPassword" title="Show/Hide password"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="strength-wrapper" id="strengthWrapper" style="display:none;">
+                                <div class="strength-bar"><span></span><span></span><span></span><span></span></div>
+                                <span class="strength-label" id="strengthLabel"></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-auth">Register</button>
+                        <div class="security-text"><i class="fas fa-lock me-1"></i> SECURE 256-bit SSL connection</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let selectedDepartment = null;   // { id, name }
+        let selectedDoctor = null;       // { id, name, fee }
+        let selectedType = null;         // 'physical' | 'online' | 'emergency'
+        let selectedSlot = null;         // 'HH:MM'
+        let currentPatient = null;
+
+        const TYPE_LABELS = { physical: 'In Person', online: 'Video Call', emergency: 'Urgent' };
+
+        const params = new URLSearchParams(window.location.search);
+        const preselectedDoctorId = params.get('doctor');
+
+        (async function init() {
+            const me = await AMH_API.apiFetch('/auth/me.php').catch(() => ({ success: false }));
+            if (!me.success || me.data.role !== 'patient') {
+                document.getElementById('gateBox').style.display = 'block';
+                return;
+            }
+            currentPatient = me.data;
+            document.getElementById('bookingForm').style.display = 'block';
+            document.getElementById('progressTracker').style.display = 'flex';
+            document.getElementById('patientName').value = me.data.name || '';
+
+            setProgress(1);
+            loadDepartments();
+
+            if (preselectedDoctorId) {
+                // Skip straight to doctor selection if we arrived from a specific doctor's profile/card.
+                selectDoctorById(preselectedDoctorId);
+            }
+        })();
+
+        // â”€â”€ Progress tracker â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function setProgress(currentStep) {
+            document.querySelectorAll('.progress-step').forEach(el => {
+                const n = Number(el.dataset.step);
+                el.classList.toggle('done', n < currentStep);
+                el.classList.toggle('active', n === currentStep);
+            });
+        }
+
+        function scrollToStep(elId) {
+            document.getElementById(elId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Hides + clears every step AFTER `fromStep` (1-indexed) whenever an
+        // earlier choice changes â€” so the patient never ends up confirming a
+        // booking that doesn't match what they last picked.
+        function resetFrom(fromStep) {
+            const stepEls = { 3: 'typeStep', 4: 'slotStep', 5: 'detailsStep', 6: 'confirmStep' };
+            for (let s = fromStep; s <= 6; s++) {
+                if (stepEls[s]) document.getElementById(stepEls[s]).style.display = 'none';
+            }
+            if (fromStep <= 3) { selectedType = null; document.getElementById('typeSelectedPill').style.display = 'none'; document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected')); }
+            if (fromStep <= 4) { selectedSlot = null; document.getElementById('slotSelectedPill').style.display = 'none'; document.getElementById('slotGrid').innerHTML = ''; }
+            setProgress(fromStep);
+        }
+
+        // â”€â”€ Step 1: Department â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        async function loadDepartments() {
+            const res = await AMH_API.apiFetch('/departments/list.php').catch(() => null);
+            const departments = res?.data?.departments || [];
+            document.getElementById('departmentChips').innerHTML = departments.map(d => `
+                <span class="dept-chip" data-id="${d.id}" onclick="selectDepartment('${d.id}', '${d.name.replace(/'/g, "\\'")}', this)"><i class="fas ${d.icon || 'fa-stethoscope'}"></i>${d.name}</span>
+            `).join('') || '<p class="text-muted small">No departments available right now â€” please try again shortly.</p>';
+        }
+
+        function selectDepartment(id, name, el) {
+            const changed = selectedDepartment?.id !== id;
+            selectedDepartment = { id, name };
+            document.querySelectorAll('.dept-chip').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+
+            const pill = document.getElementById('deptSelectedPill');
+            pill.textContent = name;
+            pill.style.display = 'inline-flex';
+
+            if (changed) {
+                selectedDoctor = null;
+                document.getElementById('doctorSelectedPill').style.display = 'none';
+                document.getElementById('changeDoctorBtn').style.display = 'none';
+                resetFrom(3);
+            }
+            loadDoctorsForDepartment(id);
+            setProgress(2);
+        }
+
+        // â”€â”€ Step 2: Doctor â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        async function loadDoctorsForDepartment(departmentId) {
+            const step = document.getElementById('doctorStep');
+            step.style.display = 'block';
+            document.getElementById('doctorCards').innerHTML = '<div class="col-12"><div class="skeleton-line"></div></div>';
+            const res = await AMH_API.apiFetch(`/doctors/list.php?department_id=${departmentId}&limit=12`).catch(() => null);
+            const doctors = res?.data?.doctors || [];
+            document.getElementById('doctorStepSub').textContent = doctors.length
+                ? `${doctors.length} specialist${doctors.length === 1 ? '' : 's'} available for this â€” tap one to continue.`
+                : 'No specialists are available for this area right now.';
+            document.getElementById('doctorCards').innerHTML = doctors.map(d => `
+                <div class="col-md-6">
+                    <div class="doctor-pick-card" data-id="${d.id}" onclick="selectDoctor('${d.id}', '${d.name.replace(/'/g, "\\'")}', ${d.consultation_fee}, this)">
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="doctor-pick-avatar">${(d.name||'Dr').split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2)}</div>
+                            <div>
+                                <div class="fw-bold">${d.name}</div>
+                                <div class="small text-muted">${d.specialization} Â· ${d.hospital}</div>
+                                <div class="small text-primary fw-semibold">â‚¹${d.consultation_fee} consultation Â· <i class="fas fa-star text-warning"></i> ${d.rating}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('') || '<p class="text-muted small">No doctors found in this department â€” try a different one above.</p>';
+            scrollToStep('doctorStep');
+        }
+
+        async function selectDoctorById(id) {
+            const res = await AMH_API.apiFetch(`/doctors/get.php?id=${id}`).catch(() => null);
+            if (!res?.success) return;
+            const d = res.data.doctor;
+            document.getElementById('doctorStep').style.display = 'block';
+            document.getElementById('doctorStepSub').textContent = 'You picked this doctor from their profile page.';
+            document.getElementById('doctorCards').innerHTML = `
+                <div class="col-md-6">
+                    <div class="doctor-pick-card selected" data-id="${d.id}">
+                        <div class="d-flex gap-3 align-items-center">
+                            <div class="doctor-pick-avatar">${(d.name||'Dr').split(' ').filter(w=>/^[A-Z]/.test(w)).map(w=>w[0]).join('').slice(0,2)}</div>
+                            <div>
+                                <div class="fw-bold">${d.name}</div>
+                                <div class="small text-muted">${d.specialization} Â· ${d.hospital}</div>
+                                <div class="small text-primary fw-semibold">â‚¹${d.consultation_fee} consultation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            selectDoctor(d.id, d.name, d.consultation_fee, document.querySelector('.doctor-pick-card'));
+        }
+
+        function selectDoctor(id, name, fee, el) {
+            const changed = selectedDoctor?.id !== id;
+            selectedDoctor = { id, name, fee };
+            document.querySelectorAll('.doctor-pick-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+
+            const pill = document.getElementById('doctorSelectedPill');
+            pill.textContent = name;
+            pill.style.display = 'inline-flex';
+            document.getElementById('changeDoctorBtn').style.display = 'inline';
+
+            if (changed) resetFrom(3);
+            document.getElementById('typeStep').style.display = 'block';
+            setProgress(3);
+            scrollToStep('typeStep');
+        }
+
+        // â”€â”€ Step 3: Visit type â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        document.querySelectorAll('.type-option').forEach(el => {
+            el.addEventListener('click', () => {
+                const changed = selectedType !== el.dataset.type;
+                document.querySelectorAll('.type-option').forEach(o => o.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedType = el.dataset.type;
+
+                const pill = document.getElementById('typeSelectedPill');
+                pill.textContent = TYPE_LABELS[selectedType];
+                pill.style.display = 'inline-flex';
+
+                if (changed) resetFrom(4);
+                document.getElementById('slotStep').style.display = 'block';
+                setProgress(4);
+
+                const dateInput = document.getElementById('apptDate');
+                if (!dateInput.value) {
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    dateInput.value = tomorrow.toISOString().slice(0, 10);
+                }
+                dateInput.min = new Date().toISOString().slice(0, 10);
+                loadSlots();
+                scrollToStep('slotStep');
+            });
+        });
+
+        // â”€â”€ Step 4: Date & time slot â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        document.getElementById('apptDate').addEventListener('change', () => { resetFrom(5); loadSlots(); });
+
+        async function loadSlots() {
+            if (!selectedDoctor) return;
+            const date = document.getElementById('apptDate').value;
+            const statusEl = document.getElementById('slotStatus');
+            statusEl.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Checking available times...';
+            document.getElementById('slotGrid').innerHTML = '';
+            const res = await AMH_API.apiFetch(`/doctors/slots.php?doctor_id=${selectedDoctor.id}&date=${date}`).catch(() => null);
+
+            if (!res?.success) { statusEl.textContent = 'Could not load times â€” please try another date.'; return; }
+            document.getElementById('slotFee').textContent = 'â‚¹' + res.data.fee;
+            const grid = document.getElementById('slotGrid');
+
+            if (res.data.working === false) {
+                statusEl.textContent = res.data.note || 'The doctor is not available on this day â€” please try another date.';
+                grid.innerHTML = '';
+                return;
+            }
+
+            const slots = res.data.slots || [];
+            if (!slots.length) {
+                statusEl.textContent = res.data.note || 'No open times on this day â€” please try another date.';
+                grid.innerHTML = '';
+                return;
+            }
+            statusEl.textContent = 'Pick a time below:';
+
+            // Group split-shift slots so morning vs evening clinics read clearly.
+            const groups = [
+                { label: 'Morning', match: (h) => h < 12 },
+                { label: 'Afternoon', match: (h) => h >= 12 && h < 17 },
+                { label: 'Evening', match: (h) => h >= 17 },
+            ];
+            grid.innerHTML = groups.map(g => {
+                const inGroup = slots.filter(s => g.match(parseInt(s.slice(0, 2), 10)));
+                if (!inGroup.length) return '';
+                return `<div class="col-12"><div class="slot-group-label">${g.label}</div></div>` +
+                    inGroup.map(s => `
+                        <div class="col-4 col-md-2"><button type="button" class="slot-btn w-100" onclick="selectSlot('${s}', this)">${s}</button></div>
+                    `).join('');
+            }).join('');
+        }
+
+        function selectSlot(slot, el) {
+            selectedSlot = slot;
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            el.classList.add('selected');
+
+            const pill = document.getElementById('slotSelectedPill');
+            pill.textContent = `${document.getElementById('apptDate').value} at ${slot}`;
+            pill.style.display = 'inline-flex';
+
+            document.getElementById('detailsStep').style.display = 'block';
+            setProgress(5);
+            scrollToStep('detailsStep');
+        }
+
+        // â”€â”€ Step 5 â†’ 6: keep the confirm summary in sync as details are typed â”€â”€
+        ['patientName', 'patientMobile', 'patientEmail', 'healthProblem'].forEach(id => {
+            document.getElementById(id).addEventListener('input', maybeShowConfirmStep);
+        });
+
+        function maybeShowConfirmStep() {
+            const name = document.getElementById('patientName').value.trim();
+            const mobile = document.getElementById('patientMobile').value.trim();
+            const problem = document.getElementById('healthProblem').value.trim();
+            const confirmStep = document.getElementById('confirmStep');
+
+            if (name && mobile && problem) {
+                confirmStep.style.display = 'block';
+                setProgress(6);
+                updateSummary();
+            } else {
+                confirmStep.style.display = 'none';
+            }
+        }
+
+        function updateSummary() {
+            document.getElementById('confirmSummary').innerHTML = `
+                <div class="summary-row"><i class="fas fa-user-md"></i> <strong>${selectedDoctor.name}</strong> â€” ${selectedDepartment.name}</div>
+                <div class="summary-row"><i class="fas fa-calendar"></i> ${document.getElementById('apptDate').value} at ${selectedSlot}</div>
+                <div class="summary-row"><i class="fas fa-stethoscope"></i> ${TYPE_LABELS[selectedType]} consultation</div>
+                <div class="summary-row"><i class="fas fa-indian-rupee-sign"></i> Fee: â‚¹${selectedDoctor.fee}</div>
+                <div class="summary-row"><i class="fas fa-user"></i> ${document.getElementById('patientName').value.trim()} Â· ${document.getElementById('patientMobile').value.trim()}</div>
+            `;
+        }
+
+        // â”€â”€ Submit â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+        function markFieldError(id, hasError) {
+            const field = document.getElementById(id);
+            const err = document.getElementById('err-' + id);
+            field.classList.toggle('is-invalid', hasError);
+            if (err) err.style.display = hasError ? 'block' : 'none';
+        }
+
+        async function submitBooking() {
+            const btn = document.getElementById('submitBookingBtn');
+            const msgBox = document.getElementById('bookMsg');
+            msgBox.innerHTML = '';
+
+            const name = document.getElementById('patientName').value.trim();
+            const mobile = document.getElementById('patientMobile').value.trim();
+            const healthProblem = document.getElementById('healthProblem').value.trim();
+
+            markFieldError('patientName', !name);
+            markFieldError('patientMobile', !mobile);
+            markFieldError('healthProblem', !healthProblem);
+
+            if (!selectedDoctor || !selectedType || !selectedSlot) {
+                msgBox.innerHTML = '<div class="text-danger small"><i class="fas fa-circle-exclamation me-1"></i>Please go back and finish choosing a doctor, visit type and time slot first.</div>';
+                return;
+            }
+            if (!name || !mobile || !healthProblem) {
+                msgBox.innerHTML = '<div class="text-danger small"><i class="fas fa-circle-exclamation me-1"></i>Please fill in the highlighted fields above.</div>';
+                scrollToStep('detailsStep');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending your request...';
+
+            const form = new FormData();
+            form.append('doctor_id', selectedDoctor.id);
+            form.append('type', selectedType);
+            form.append('appointment_date', document.getElementById('apptDate').value);
+            form.append('time_slot', selectedSlot);
+            form.append('patient_name', name);
+            form.append('patient_mobile', mobile);
+            form.append('patient_email', document.getElementById('patientEmail').value.trim());
+            form.append('health_problem', healthProblem);
+            const file = document.getElementById('reportFile').files[0];
+            if (file) form.append('report', file);
+
+            const res = await AMH_API.apiFetch('/appointments/book.php', {
+                method: 'POST', isForm: true, body: form,
+            }).catch(() => ({ success: false, message: 'Could not reach the server â€” please check your connection and try again.' }));
+
+            if (!res.success) {
+                msgBox.innerHTML = `<div class="text-danger small"><i class="fas fa-circle-exclamation me-1"></i>${res.message || 'Booking failed â€” please try again.'}</div>`;
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-calendar-check me-2"></i>Confirm Appointment';
+                return;
+            }
+
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('progressTracker').style.display = 'none';
+            document.getElementById('successBox').style.display = 'block';
+            document.getElementById('successApptId').textContent = res.data.appointment_id;
+            document.getElementById('successQueue').textContent = res.data.queue_number;
+            document.getElementById('successFee').textContent = res.data.fee;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

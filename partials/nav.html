@@ -1,0 +1,127 @@
+<?php
+/**
+ * Shared main navigation — one copy instead of the 20 near-duplicates this
+ * used to be. The including page sets a few plain variables beforehand to
+ * control highlighting; everything else (structure, links, Doctor Login /
+ * Admin) is identical everywhere by construction.
+ *
+ *   $navActive           = 'home' | 'doctors' | 'procedures' | 'accommodation'
+ *                         | 'amenities' | 'about' | 'contact' | '' (default)
+ *   $navActiveProcedure  = 'cardiology' | 'orthopedics' | 'oncology'
+ *                         | 'organ-transplant' | 'cosmetic-surgery'
+ *                         | 'ivf-treatment' | '' (default) — only meaningful
+ *                         when $navActive === 'procedures'
+ *   $navActiveAmenity    = 'tourist' | 'team-member' | '' (default) — only
+ *                         meaningful when $navActive === 'amenities'
+ *   $navExtraItem        = ['label' => string, 'href' => string] | null —
+ *                         a one-off page-specific link (e.g. book-appointment.html
+ *                         and consult.html each add themselves), shown right
+ *                         after "Doctors on board".
+ *
+ * Include via: include __DIR__ . '/partials/nav.html';
+ */
+$navActive = $navActive ?? '';
+$navActiveProcedure = $navActiveProcedure ?? '';
+$navActiveAmenity = $navActiveAmenity ?? '';
+$navExtraItem = $navExtraItem ?? null;
+$__active = fn (string $key): string => $navActive === $key ? ' active' : '';
+$__activeProc = fn (string $key): string => $navActiveProcedure === $key ? ' active' : '';
+$__activeAmenity = fn (string $key): string => $navActiveAmenity === $key ? ' active' : '';
+?>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-xl navbar-light bg-white sticky-top shadow-elegant" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-container">
+                    <img src="image/Medical-Logo.webp" alt="Aspiring Medinovate Logo" class="navbar-logo">
+                </div>
+                <div class="brand-text">
+                    <div class="fw-bold text-dark brand-name">Aspiring Medinovate</div>
+                    <small class="text-muted brand-tagline">Healthcare Pvt Ltd</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-bars" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-xl-center nav-primary-list">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('home') ?>" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('doctors') ?>" href="doctors.html">Doctors on board</a>
+                    </li>
+<?php if ($navExtraItem): ?>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern active" href="<?= htmlspecialchars($navExtraItem['href'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($navExtraItem['label'], ENT_QUOTES, 'UTF-8') ?></a>
+                    </li>
+<?php endif; ?>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle<?= $__active('procedures') ?>" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Procedures
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item<?= $__activeProc('cardiology') ?>" href="cardiology.html"><i
+                                        class="fas fa-heartbeat text-danger me-2"></i>Cardiology</a></li>
+                            <li><a class="dropdown-item<?= $__activeProc('orthopedics') ?>" href="Orthopedics.html"><i
+                                        class="fas fa-bone text-primary me-2"></i>Orthopedics</a></li>
+                            <li><a class="dropdown-item<?= $__activeProc('oncology') ?>" href="Oncology.html"><i
+                                        class="fas fa-ribbon text-warning me-2"></i>Oncology</a></li>
+                            <li><a class="dropdown-item<?= $__activeProc('organ-transplant') ?>" href="Organ-Transplant.html"><i
+                                        class="fas fa-lungs text-success me-2"></i>Organ Transplant</a></li>
+                            <li><a class="dropdown-item<?= $__activeProc('cosmetic-surgery') ?>" href="Cosmetic-Surgery.html"><i
+                                        class="fas fa-cut text-info me-2"></i>Cosmetic Surgery</a></li>
+                            <li><a class="dropdown-item<?= $__activeProc('ivf-treatment') ?>" href="IVF-Treatment.html"><i
+                                        class="fas fa-baby text-pink me-2"></i>IVF Treatment</a></li>
+                            <!-- <li><a class="dropdown-item" href="Neurology.html"><i class="fas fa-brain text-secondary me-2"></i>Neurology</a></li>
+                            <li><a class="dropdown-item" href="Ophthalmology.html"><i class="fas fa-eye text-pink me-2"></i>Ophthalmology</a></li> -->
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item dropdown-item-cta fw-semibold text-primary" href="procedures.html">View All
+                                    Procedures <i class="fas fa-arrow-right ms-auto"></i></a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('accommodation') ?>" href="accommodation.html">Accommodation Facilities</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-modern dropdown-toggle<?= $__active('amenities') ?>" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Amenities
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-modern shadow-lg">
+                            <li><a class="dropdown-item<?= $__activeAmenity('tourist') ?>" href="tourist.html"><i
+                                        class="fas fa-map-marked-alt text-primary me-2"></i>Tourist Place</a></li>
+                            <li><a class="dropdown-item<?= $__activeAmenity('team-member') ?>" href="team-member.html"><i
+                                        class="fas fa-users text-success me-2"></i>Team Members</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('blog') ?>" href="blog.html">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('about') ?>" href="about-us.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-modern<?= $__active('contact') ?>" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-divider d-none d-xl-block" aria-hidden="true"></li>
+                    <li class="nav-item nav-portal-item">
+                        <a class="nav-link nav-link-modern nav-link-doctor" href="doctor-login.html"><i class="fas fa-user-doctor me-1"></i>Doctor Login</a>
+                    </li>
+                    <li class="nav-item nav-portal-item">
+                        <a class="nav-link nav-link-modern text-danger fw-bold" href="admin-login.html"><i class="fas fa-lock me-1"></i>Admin</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>

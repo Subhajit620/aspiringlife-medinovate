@@ -1,0 +1,25 @@
+# ── Environment & Secrets ───────────────────────────────────────────
+.env
+.env.*
+*.env
+backend/.env
+backend/.env.*
+video-signaling/.env
+video-signaling/.env.*
+
+# ── Dependencies ────────────────────────────────────────────────────────
+node_modules/
+*/node_modules/
+backend/vendor/
+
+# ── Uploads & Runtime ───────────────────────────────────────────────────
+backend/uploads/*
+!backend/uploads/reports/.gitkeep
+!backend/uploads/prescriptions/.gitkeep
+!backend/uploads/blogs/.gitkeep
+
+# ── OS / Editor Cruft ───────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+

@@ -1,14 +1,41 @@
+# Pages here are still named .html for existing links/SEO, but now include
+# shared header/nav partials (see /partials) via PHP — so .html files need to
+# actually run through the PHP interpreter, not be served as static text.
+AddType application/x-httpd-php .html
+
+Options -Indexes
+
+# Block direct web access to dotfiles (.env, .git, .htaccess) and config/package files
+<FilesMatch "(^\.|composer\.(json|lock)|package(-lock)?\.json|router\.php|\.example(\.conf)?$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 RewriteEngine On
 
-# 1. index.html ko root pe redirect kare
-RewriteCond %{THE_REQUEST} \s/index\.html [NC]
-RewriteRule ^index\.html$ / [R=301,L]
+# Block direct web access to internal backend folders and video-signaling service
+RewriteRule ^backend/(config|database|includes|models|uploads|vendor)(/|$) - [F,L,NC]
+RewriteRule ^video-signaling(/|$) - [F,L,NC]
+RewriteRule ^partials(/|$) - [F,L,NC]
 
-# 2. kisi bhi .html ko clean URL pe redirect kare
-RewriteCond %{THE_REQUEST} \s/([^.]+)\.html [NC]
-RewriteRule ^ /%1 [R=301,L]
+# Exclude backend API routes and physical files/directories
+RewriteCond %{REQUEST_URI} ^/backend/api [NC]
+RewriteRule ^ - [L]
 
-# 3. clean URL ko internally .html file se map kare
-RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Dynamic XML sitemap, robots.txt & SEO-friendly blog article URLs (/blog/<slug>)
+RewriteRule ^sitemap\.xml$ sitemap.php [NC,L]
+RewriteRule ^robots\.txt$ robots.php [NC,L]
+RewriteRule ^blog/([a-zA-Z0-9-]+)/?$ blog-post.html?slug=$1 [QSA,NC,L]
+
+# Clean URL mapping for HTML pages
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^([^\.]+)$ $1.html [NC,L]

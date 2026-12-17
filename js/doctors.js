@@ -1,5 +1,50 @@
-// Doctors data - In a real application, this would come from an API
+// Doctors data - now backed by /backend/api/doctors/list.php (MongoDB), with
+// this static array kept only as an offline fallback (see $(document).ready below).
 const doctorsData = [];
+
+// Converts a /backend/api/doctors/list.php record into the shape the rest of
+// this file (createDoctorCard, showDoctorModal, filterDoctors, …) expects —
+// keeps that legacy shape (specialty/experience-as-string/education[]/…)
+// isolated to this one function instead of spreading through the backend API.
+function mapApiDoctorToLegacyShape(doc, index) {
+    const initials = (doc.name || 'Dr')
+        .split(' ')
+        .filter(w => /^[A-Z]/.test(w))
+        .map(w => w[0])
+        .join('')
+        .slice(0, 2) || 'DR';
+
+    // The 67 doctors seeded into MongoDB (backend/database/seed.php) were
+    // ported from this same file's `fastFinderDoctors` array, which is also
+    // where js/translate.js's "Fast Doctor Finder" widget builds its
+    // `doctors.html?doctor_id=<id>` deep links from. Reuse THAT id (matched
+    // by name) so those links keep resolving once doctorsData is replaced
+    // with API data below — a synthetic id here would silently break them,
+    // since doctors.js's own `?doctor_id=` handler looks doctors up by id.
+    const knownMatch = typeof fastFinderDoctors !== 'undefined'
+        ? fastFinderDoctors.find(d => d.name === doc.name)
+        : null;
+
+    return {
+        id: knownMatch ? knownMatch.id : 1000 + index, // synthetic int id only as a fallback — keeps parseInt()/=== comparisons elsewhere working
+        mongoId: doc.id,  // real MongoDB _id, for anything that needs to call the API back (booking, profile)
+        name: doc.name,
+        specialty: doc.specialization,
+        hospital: doc.hospital,
+        experience: `${doc.experience_years ?? 0}+ Years`,
+        rating: doc.rating ?? 0,
+        reviews: doc.review_count ?? 0,
+        image: `initials:${initials}`,
+        category: doc.category || '',
+        consultationFee: doc.consultation_fee,
+        city: doc.city,
+        description: `${doc.name} specializes in ${doc.specialization} at ${doc.hospital}${doc.city ? ', ' + doc.city : ''}, with ${doc.experience_years ?? 0}+ years of clinical experience.`,
+        specialties: doc.specialization ? [doc.specialization] : [],
+        education: doc.qualification ? doc.qualification.split(',').map(s => s.trim()).filter(Boolean) : [],
+        awards: [],
+        languages: ['English'],
+    };
+}
 
 // Append all 15 specialists from the fast-finder modal to the main doctorsData database array
 doctorsData.push(
@@ -97,6 +142,30 @@ doctorsData.push(
             "Healthcare Leadership Award 2021"
         ],
         languages: ["English", "Kannada", "Hindi", "Malayalam"]
+    },
+    {
+        id: "doc-subrata",
+        name: "Dr. Subrata Saha",
+        specialty: "Radiology & Imaging Specialist",
+        hospital: "Aspiring Medinovate Multispeciality Hospital, Bangalore",
+        experience: "18+ Years",
+        rating: 4.9,
+        reviews: 245,
+        image: "initials:SS",
+        category: "radiology",
+        description: "Senior Consultant Radiologist & Imaging Specialist with 18+ years of expertise in advanced MRI/CT diagnostics, 4D Ultrasonography, Interventional Radiology, and Neuro-Imaging.",
+        specialties: ["MRI & CT Diagnostics", "4D Ultrasound", "Interventional Radiology", "Neuro & Musculoskeletal Imaging"],
+        education: [
+            "MBBS - Medical College Kolkata",
+            "MD - Radio-Diagnosis - AIIMS",
+            "DMRD, FICR - Fellowship in Interventional Radiology"
+        ],
+        awards: [
+            "Excellence in Advanced Diagnostic Imaging 2023",
+            "National Radiology Leadership Medal 2021",
+            "Distinguished Clinical Radiologist 2019"
+        ],
+        languages: ["English", "Bengali", "Hindi", "Kannada"]
     },
     {
         id: 13,
@@ -2292,16 +2361,49 @@ $(document).ready(function() {
 
     // Set current year in footer
     $('#currentYear').text(new Date().getFullYear());
+    function openDoctorFromQuery() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const docIdParam = urlParams.get('doctor_id');
+        if (!docIdParam) return;
+        const targetDoc = [...doctorsData, ...moreDoctors].find(
+            d => String(d.id) === docIdParam || String(d.mongoId || '') === docIdParam
+        );
+        if (targetDoc) {
+            setTimeout(() => {
+                showDoctorModal(targetDoc);
+                const cardEl = $(`.doctor-card[data-id="${targetDoc.id}"]`);
+                if (cardEl.length) {
+                    $('html, body').animate({
+                        scrollTop: cardEl.offset().top - 100
+                    }, 600);
+                }
+            }, 300);
+        }
+    }
 
-    // Load initial doctors
-    loadDoctors(doctorsData);
+    // Fetch doctors from the real PHP+MongoDB backend (see /backend). Falls
+    // back to the static doctorsData registry above if the backend isn't
+    // reachable (e.g. this page opened without the PHP server running), so
+    // the public site never breaks.
+    (typeof AMH_API !== 'undefined' ? AMH_API.apiFetch('/doctors/list.php?limit=200') : Promise.reject('AMH_API not loaded'))
+        .then(result => {
+            if (result.success && result.data && result.data.doctors && result.data.doctors.length > 0) {
+                doctorsData.length = 0;
+                doctorsData.push(...result.data.doctors.map(mapApiDoctorToLegacyShape));
+            }
+            loadDoctors(doctorsData);
+            populateDoctorsDatalists();
+            openDoctorFromQuery();
+        })
+        .catch(err => {
+            console.warn('Failed to load doctors from database, falling back to static registry:', err);
+            loadDoctors(doctorsData);
+            populateDoctorsDatalists();
+            openDoctorFromQuery();
+        });
 
     // Filter functionality
     $('#doctorsLocationInput, #doctorsSpecialtyInput').on('input change', filterDoctors);
-
-    // Populate Datalists for Location and Specialty on page load
-    populateDoctorsDatalists();
-
     // Listen for custom language changes to update search input values, datalists and filtered cards instantly
     window.addEventListener('languageChanged', function(e) {
         const targetLang = e.detail && e.detail.lang ? e.detail.lang : 'en';
@@ -2356,25 +2458,7 @@ $(document).ready(function() {
         $('html, body').animate({scrollTop: 0}, 800);
     });
 
-    // Cross-page direct details modal loading
-    const urlParams = new URLSearchParams(window.location.search);
-    const docIdParam = urlParams.get('doctor_id');
-    if (docIdParam) {
-        const id = parseInt(docIdParam);
-        const targetDoc = [...doctorsData, ...moreDoctors].find(d => d.id === id);
-        if (targetDoc) {
-            setTimeout(() => {
-                showDoctorModal(targetDoc);
-                // Scroll smoothly to the loaded card
-                const cardEl = $(`.doctor-card[data-id="${id}"]`);
-                if (cardEl.length) {
-                    $('html, body').animate({
-                        scrollTop: cardEl.offset().top - 100
-                    }, 600);
-                }
-            }, 500);
-        }
-    }
+    // Cross-page direct details modal loading is triggered after doctor list loads above.
 });
 
 // Load doctors into the page
@@ -2432,8 +2516,11 @@ function createDoctorCard(doctor, index) {
                             <button class="btn btn-light btn-sm rounded-pill me-2 view-profile" data-id="${doctor.id}">
                                 <i class="fas fa-eye me-1"></i>${docBtnProfileText}
                             </button>
-                            <a href="contact.html" class="btn btn-primary btn-sm rounded-pill">
+                            <a href="${doctor.mongoId ? 'book-appointment.html?doctor=' + encodeURIComponent(doctor.mongoId) : 'contact.html'}" class="btn btn-primary btn-sm rounded-pill">
                                 <i class="fas fa-calendar me-1"></i>${docBtnBookText}
+                            </a>
+                            <a href="video-call.html?doctor=${encodeURIComponent(doctor.name)}" class="btn btn-sm rounded-pill text-white ms-1" style="background-color: #0d9488; border-color: #0d9488;">
+                                <i class="fas fa-video me-1"></i>Video
                             </a>
                         </div>
                     </div>
@@ -2714,7 +2801,7 @@ function showDoctorModal(doctor) {
                     </div>
                     
                     <div class="d-flex gap-2">
-                        <a href="contact.html" class="btn btn-primary flex-fill">
+                        <a href="${doctor.mongoId ? 'book-appointment.html?doctor=' + encodeURIComponent(doctor.mongoId) : 'contact.html'}" class="btn btn-primary flex-fill">
                             <i class="fas fa-calendar me-2"></i>${btnBook}
                         </a>
                         <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
@@ -2727,5 +2814,13 @@ function showDoctorModal(doctor) {
     `;
     
     $('#doctorModalContent').html(modalContent);
-    $('#doctorModal').modal('show');
+    // Bootstrap 5 dropped the jQuery `.modal('show')` plugin entirely — this
+    // page loads Bootstrap 5.3.2 (see the `data-bs-dismiss` attribute on the
+    // Close button just above), so that call always threw
+    // "$(...).modal is not a function" and silently killed every "View
+    // Profile" click before the modal ever opened.
+    const doctorModalEl = document.getElementById('doctorModal');
+    if (doctorModalEl && window.bootstrap) {
+        bootstrap.Modal.getOrCreateInstance(doctorModalEl).show();
+    }
 }
