@@ -118,19 +118,23 @@ foreach ($doctorsData as $d) {
 }
 echo "Seeded {$insertedDocs} new doctors (total in seed file: " . count($doctorsData) . "). Default password: Doctor@123\n";
 
-// 4. Default Admin
+// 4. Default Admin (reads ADMIN_NAME, ADMIN_USERNAME, ADMIN_PASSWORD from backend/.env)
+$adminName = trim((string) env('ADMIN_NAME', 'Administrator'));
+$adminUsername = strtolower(trim((string) env('ADMIN_USERNAME', 'admin')));
+$adminPassword = (string) env('ADMIN_PASSWORD', 'admin12345');
+
 $adminsCol = DB::collection(Collections::ADMINS);
-if (!$adminsCol->findOne(['email' => 'admin'])) {
+if (!$adminsCol->findOne(['email' => $adminUsername])) {
     $adminsCol->insertOne([
-        'name' => 'Administrator',
-        'email' => 'admin',
-        'password_hash' => Auth::hashPassword('admin12345'),
+        'name' => $adminName,
+        'email' => $adminUsername,
+        'password_hash' => Auth::hashPassword($adminPassword),
         'role' => 'admin',
         'created_at' => $now,
     ]);
-    echo "Seeded admin account — username: admin / password: admin12345\n";
+    echo "Seeded admin account — username: {$adminUsername} ({$adminName})\n";
 } else {
-    echo "Admin account 'admin' already exists.\n";
+    echo "Admin account '{$adminUsername}' already exists.\n";
 }
 
 echo "Seeding complete.\n";
